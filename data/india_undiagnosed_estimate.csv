@@ -1,0 +1,8 @@
+step,input_study,prevalence_one_in_low,prevalence_one_in_high,people,source_id,location
+population_2018,,,,1296692353,guo2022,supplement appendix 7
+expected_cf_population,Mei-Zahav 2005,21989,21989,58970,guo2022,supplement appendix 7
+expected_cf_population,Powers 1996,40750,40750,31821,guo2022,supplement appendix 7
+expected_cf_population,Kapoor 2006,43321,100323,21429,guo2022,supplement appendix 7
+mean_expected_cf_population,,,,37406,guo2022,supplement appendix 7
+diagnosed_cf_population,,,,600,guo2022,supplement appendix 7
+undiagnosed_cf_population,,,,36806,guo2022,supplement appendix 7

@@ -1,0 +1,31 @@
+country,cited_study,cited_ref,data_source,period_start,period_end,sex,age_group,subgroup_note,n_subjects,median_survival_age_years,ci95_low,ci95_high,source_id,location
+Australia,Ruseckaite 2022,51,Australian CF Data Registry,2005,2009,all,all,,4601,48.9,44.7,53.5,rubin2025,table 1
+Australia,Ruseckaite 2022,51,Australian CF Data Registry,2016,2020,all,all,,4601,56.3,53.0,60.4,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1970,1974,female,all,,3795,19.7,,,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1970,1974,male,all,,3795,26.6,,,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1970,1989,female,all,,3795,21.3,,,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1970,1989,male,all,,3795,29.5,,,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1985,1989,female,all,,3795,27.8,,,rubin2025,table 1
+Canada,Corey 1996,54,Canadian Patient Data Registry,1985,1989,male,all,,3795,36.7,,,rubin2025,table 1
+Canada,Stephenson 2015,53,Canadian CF Registry,1990,1990,all,all,,5787,31.9,28.3,35.2,rubin2025,table 1
+Canada,Stephenson 2015,53,Canadian CF Registry,2008,2012,all,all,,5787,49.7,46.1,52.2,rubin2025,table 1
+Canada,Stephenson 2017,45,Canadian CF Registry,2009,2013,all,all,censored_at_transplant,4662,57.1,,,rubin2025,table 1
+Canada,Stephenson 2017,45,Canadian CF Registry,2009,2013,all,all,includes_post_transplant,4662,50.9,50.5,52.2,rubin2025,table 1
+France,Bellis 2007,52,Observatoire National de la Mucoviscidose,1994,1996,all,all,,,28.1,,,rubin2025,table 1
+France,Bellis 2007,52,Observatoire National de la Mucoviscidose,2001,2003,all,all,,,36.4,,,rubin2025,table 1
+Ireland,Jackson 2011,46,CF Registry of Ireland (patients with death records),1986,1986,all,all,,421,20.1,13.0,34.4,rubin2025,table 1
+Ireland,Jackson 2011,46,CF Registry of Ireland (patients with death records),2008,2008,all,all,,421,35.2,24.5,,rubin2025,table 1
+Japan,Kozawa 2023,55,National epidemiological survey and Japan CF Registry,2012,2012,all,all,,132,18.8,16.6,21.1,rubin2025,table 1
+Japan,Kozawa 2023,55,National epidemiological survey and Japan CF Registry,2022,2022,all,all,,132,25.2,18.7,31.7,rubin2025,table 1
+United States,FitzSimmons 1993/1994,47;48,US CF Foundation Patient Registry,1969,1969,all,all,,7795,14.0,,,rubin2025,table 1
+United States,FitzSimmons 1993/1994,47;48,US CF Foundation Patient Registry,1990,1990,all,all,,17857,27.6,,,rubin2025,table 1
+United States,Jackson 2011,46,US CF Foundation Patient Registry (patients with death records),1986,1986,all,all,,8849,26.7,25.3,28.3,rubin2025,table 1
+United States,Jackson 2011,46,US CF Foundation Patient Registry (patients with death records),2008,2008,all,all,,8849,37.4,35.0,40.1,rubin2025,table 1
+United States,Kulich 2003,50,US CF Foundation Patient Registry,1985,1985,female,all,,31012,31.5,,,rubin2025,table 1
+United States,Kulich 2003,50,US CF Foundation Patient Registry,1985,1985,male,all,,31012,34.5,,,rubin2025,table 1
+United States,Kulich 2003,50,US CF Foundation Patient Registry,1999,1999,female,all,,31012,34.9,,,rubin2025,table 1
+United States,Kulich 2003,50,US CF Foundation Patient Registry,1999,1999,male,all,,31012,37.1,,,rubin2025,table 1
+United States,Ostrenga 2023,49,US CF Foundation Patient Registry linked to National Death Index,1986,1990,all,all,,30788,29.7,,,rubin2025,table 1
+United States,Ostrenga 2023,49,US CF Foundation Patient Registry linked to National Death Index,2013,2017,all,all,,30788,45.8,,,rubin2025,table 1
+United States,Stephenson 2017,45,US CF Foundation Patient Registry,2009,2013,all,all,censored_at_transplant,32699,44.0,,,rubin2025,table 1
+United States,Stephenson 2017,45,US CF Foundation Patient Registry,2009,2013,all,all,includes_post_transplant,32699,40.6,39.1,41.8,rubin2025,table 1

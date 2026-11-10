@@ -1,0 +1,22 @@
+metric,scope,value,low,high,source_id,location
+people_with_cf_estimated,world,162428,144606,186620,guo2022,abstract; section 3.2
+people_with_cf_diagnosed,world,105352,,,guo2022,abstract; section 3.1
+people_with_cf_undiagnosed_estimated,world,57076,,,guo2022,abstract; section 3.2
+people_on_elx_tez_iva,world,19516,,,guo2022,abstract; section 3.3
+people_on_elx_tez_iva,united_states,15152,,,guo2022,section 3.3
+people_on_elx_tez_iva,europe,4364,,,guo2022,section 3.3
+diagnosed_identified_via_registry,world,95835,,,guo2022,section 4
+countries_with_cf_estimate,world,94,,,guo2022,abstract
+countries_with_registry,world,45,,,guo2022,abstract; section 3.1
+countries_with_undiagnosed_estimate,world,49,,,guo2022,section 3.2
+countries_with_no_information,world,64,,,guo2022,section 3.1
+countries_analysed,world,158,,,guo2022,section 2.1
+diagnosed_results_from_registry,world,45,,,guo2022,supplement appendix 3
+diagnosed_results_from_literature,world,31,,,guo2022,supplement appendix 3
+diagnosed_results_from_cf_expert,world,18,,,guo2022,supplement appendix 3
+undiagnosed_results_from_registry_coverage,world,38,,,guo2022,supplement appendix 5
+undiagnosed_results_from_literature,world,8,,,guo2022,supplement appendix 5
+undiagnosed_results_from_cf_expert,world,3,,,guo2022,supplement appendix 5
+records_screened,world,2875,,,guo2022,supplement appendix 3
+cf_experts_contacted,world,51,,,guo2022,supplement appendix 3
+cf_expert_replies,world,28,,,guo2022,supplement appendix 3

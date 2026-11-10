@@ -1,0 +1,6 @@
+generic_name,abbreviation,brand_name,us_approval_year,fev1_change_vs_placebo_pct,cfqr_change_vs_placebo_points,eligibility,pct_cf_population_eligible,estimated_patent_expiry,us_list_price_one_year_usd,source_ids
+ivacaftor,IVA,,2012,,,"Gating mutations (initially G551D)",,,,rubin2025
+lumacaftor/ivacaftor,LUM/IVA,Orkambi,2015,2.8,2.2,"Homozygous F508del",50,2030,272623,guo2022;rubin2025
+tezacaftor/ivacaftor,TEZ/IVA,Symdeko,2018,4.0,5.1,"Homozygous F508del or heterozygous F508del with a residual-function mutation",55,2027,292200,guo2022;rubin2025
+elexacaftor/tezacaftor/ivacaftor,ELX/TEZ/IVA,Trikafta,2019,13.8,22.5,"At least one F508del mutation irrespective of the second mutation",90,2037,311741,guo2022;rubin2025
+vanzacaftor/tezacaftor/deutivacaftor,,,2025,,,,,,,rubin2025

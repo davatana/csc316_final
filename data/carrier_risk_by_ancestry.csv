@@ -1,0 +1,6 @@
+ancestry,birth_prevalence_one_in,carrier_risk_pretest_one_in,carrier_detection_rate_pct_low,carrier_detection_rate_pct_high,carrier_risk_after_negative_test_one_in_low,carrier_risk_after_negative_test_one_in_high,fetal_risk_negative_mother_untested_partner_one_in_low,fetal_risk_negative_mother_untested_partner_one_in_high,fetal_risk_both_partners_negative_one_in_low,fetal_risk_both_partners_negative_one_in_high,source_id,location
+african_american,15100,65,69,69,207,207,53820,53820,171396,171396,brennan2016,table 3
+ashkenazi_jewish,2270,29,97,97,934,934,108344,108344,3489424,3489424,brennan2016,table 3
+asian_american,35100,90,25,25,120,120,43200,43200,57600,57600,brennan2016,table 3
+hispanic_white,13500,46,57,57,105,105,19320,19320,44100,44100,brennan2016,table 3
+non_hispanic_white,2300,29,72,90,100,280,11600,32480,40000,313600,brennan2016,table 3

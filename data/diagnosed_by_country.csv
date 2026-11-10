@@ -1,0 +1,159 @@
+iso3,country,region,diagnosed_patients,population_2018_thousands,diagnosed_prevalence_per_10k,diagnosed_source,supplement_ref,source_id,location
+DZA,Algeria,africa,180,41638,0.043,literature,44,guo2022,supplement appendix 4
+AGO,Angola,africa,,,,no_data,,guo2022,supplement appendix 4
+BEN,Benin,africa,,,,no_data,,guo2022,supplement appendix 4
+BWA,Botswana,africa,,,,no_data,,guo2022,supplement appendix 4
+BFA,Burkina Faso,africa,,,,no_data,,guo2022,supplement appendix 4
+BDI,Burundi,africa,,,,no_data,,guo2022,supplement appendix 4
+CMR,Cameroon,africa,,,,no_data,,guo2022,supplement appendix 4
+CAF,Central African Republic,africa,,,,no_data,,guo2022,supplement appendix 4
+TCD,Chad,africa,,,,no_data,,guo2022,supplement appendix 4
+CIV,Cote d'Ivoire,africa,,,,no_data,,guo2022,supplement appendix 4
+COD,Democratic Republic of the Congo,africa,,,,no_data,,guo2022,supplement appendix 4
+EGY,Egypt,africa,800,99407,0.080,cf_expert,42,guo2022,supplement appendix 4
+GNQ,Equatorial Guinea,africa,,,,no_data,,guo2022,supplement appendix 4
+ERI,Eritrea,africa,,,,no_data,,guo2022,supplement appendix 4
+SWZ,Eswatini,africa,,,,no_data,,guo2022,supplement appendix 4
+ETH,Ethiopia,africa,,,,no_data,,guo2022,supplement appendix 4
+GAB,Gabon,africa,,,,no_data,,guo2022,supplement appendix 4
+GMB,Gambia,africa,,,,no_data,,guo2022,supplement appendix 4
+GHA,Ghana,africa,,,,no_data,,guo2022,supplement appendix 4
+GIN,Guinea,africa,,,,no_data,,guo2022,supplement appendix 4
+GNB,Guinea-Bissau,africa,,,,no_data,,guo2022,supplement appendix 4
+KEN,Kenya,africa,,,,no_data,,guo2022,supplement appendix 4
+LSO,Lesotho,africa,,,,no_data,,guo2022,supplement appendix 4
+LBR,Liberia,africa,,,,no_data,,guo2022,supplement appendix 4
+LBY,Libya,africa,10,6622,0.015,literature,45,guo2022,supplement appendix 4
+MDG,Madagascar,africa,,,,no_data,,guo2022,supplement appendix 4
+MWI,Malawi,africa,,,,no_data,,guo2022,supplement appendix 4
+MLI,Mali,africa,,,,no_data,,guo2022,supplement appendix 4
+MRT,Mauritania,africa,,,,no_data,,guo2022,supplement appendix 4
+MUS,Mauritius,africa,,,,no_data,,guo2022,supplement appendix 4
+MAR,Morocco,africa,73,34868,0.021,cf_expert,47,guo2022,supplement appendix 4
+MOZ,Mozambique,africa,,,,no_data,,guo2022,supplement appendix 4
+NAM,Namibia,africa,,,,no_data,,guo2022,supplement appendix 4
+NER,Niger,africa,,,,no_data,,guo2022,supplement appendix 4
+NGA,Nigeria,africa,,,,no_data,,guo2022,supplement appendix 4
+COG,Republic of the Congo,africa,,,,no_data,,guo2022,supplement appendix 4
+RWA,Rwanda,africa,5,12185,0.004,literature,49,guo2022,supplement appendix 4
+SEN,Senegal,africa,,,,no_data,,guo2022,supplement appendix 4
+SLE,Sierra Leone,africa,,,,no_data,,guo2022,supplement appendix 4
+SOM,Somalia,africa,,,,no_data,,guo2022,supplement appendix 4
+ZAF,South Africa,africa,500,55356,0.090,registry,43,guo2022,supplement appendix 4
+SSD,South Sudan,africa,,,,no_data,,guo2022,supplement appendix 4
+SDN,Sudan,africa,35,43111,0.008,literature,46,guo2022,supplement appendix 4
+TZA,Tanzania,africa,,,,no_data,,guo2022,supplement appendix 4
+TGO,Togo,africa,,,,no_data,,guo2022,supplement appendix 4
+TUN,Tunisia,africa,61,11515,0.053,literature,50,guo2022,supplement appendix 4
+UGA,Uganda,africa,,,,no_data,,guo2022,supplement appendix 4
+ZMB,Zambia,africa,,,,no_data,,guo2022,supplement appendix 4
+ZWE,Zimbabwe,africa,1,14030,0.001,literature,48,guo2022,supplement appendix 4
+AFG,Afghanistan,asia,1,34907,0.000,literature,33,guo2022,supplement appendix 4
+AZE,Azerbaijan,asia,31,10047,0.031,cf_expert,20,guo2022,supplement appendix 4
+BHR,Bahrain,asia,109,1442,0.756,literature,26,guo2022,supplement appendix 4
+BGD,Bangladesh,asia,95,159342,0.006,literature,14,guo2022,supplement appendix 4
+KHM,Cambodia,asia,,,,no_data,,guo2022,supplement appendix 4
+CHN,China,asia,93,1384689,0.001,literature,15,guo2022,supplement appendix 4
+IND,India,asia,600,1296692,0.005,literature,14,guo2022,supplement appendix 4
+IDN,Indonesia,asia,6,268149,0.000,literature,14,guo2022,supplement appendix 4
+IRN,Iran,asia,300,83059,0.036,literature,14,guo2022,supplement appendix 4
+IRQ,Iraq,asia,,,,no_data,,guo2022,supplement appendix 4
+ISR,Israel,asia,589,8407,0.701,registry,1,guo2022,supplement appendix 4
+JPN,Japan,asia,30,125918,0.002,cf_expert,14,guo2022,supplement appendix 4
+JOR,Jordan,asia,202,10458,0.193,literature,28,guo2022,supplement appendix 4
+KAZ,Kazakhstan,asia,144,18737,0.077,cf_expert,19,guo2022,supplement appendix 4
+KWT,Kuwait,asia,,,,no_data,,guo2022,supplement appendix 4
+KGZ,Kyrgyzstan,asia,12,5848,0.021,cf_expert,21,guo2022,supplement appendix 4
+LAO,Laos,asia,,,,no_data,,guo2022,supplement appendix 4
+LBN,Lebanon,asia,22,6094,0.036,literature,30,guo2022,supplement appendix 4
+MYS,Malaysia,asia,60,32426,0.019,cf_expert,14,guo2022,supplement appendix 4
+MNG,Mongolia,asia,,,,no_data,,guo2022,supplement appendix 4
+MMR,Myanmar,asia,,,,no_data,,guo2022,supplement appendix 4
+NPL,Nepal,asia,1,29623,0.000,literature,17,guo2022,supplement appendix 4
+PRK,North Korea,asia,,,,no_data,,guo2022,supplement appendix 4
+OMN,Oman,asia,149,3485,0.428,cf_expert,24,guo2022,supplement appendix 4
+PAK,Pakistan,asia,150,223912,0.007,literature,16,guo2022,supplement appendix 4
+PSE,Palestine,asia,270,4863,0.555,cf_expert,29,guo2022,supplement appendix 4
+PHL,Philippines,asia,,,,no_data,,guo2022,supplement appendix 4
+QAT,Qatar,asia,82,2366,0.347,literature,25,guo2022,supplement appendix 4
+SAU,Saudi Arabia,asia,396,33119,0.120,literature,27,guo2022,supplement appendix 4
+SGP,Singapore,asia,18,5696,0.032,literature,14,guo2022,supplement appendix 4
+KOR,South Korea,asia,80,51300,0.016,cf_expert,14,guo2022,supplement appendix 4
+LKA,Sri Lanka,asia,10,22580,0.004,literature,18,guo2022,supplement appendix 4
+SYR,Syria,asia,25,17739,0.014,literature,31,guo2022,supplement appendix 4
+TJK,Tajikistan,asia,,,,no_data,,guo2022,supplement appendix 4
+THA,Thailand,asia,40,68855,0.006,cf_expert,14,guo2022,supplement appendix 4
+TUR,Turkey,asia,1811,81228,0.223,registry,1,guo2022,supplement appendix 4
+TKM,Turkmenistan,asia,,,,no_data,,guo2022,supplement appendix 4
+ARE,United Arab Emirates,asia,23,9638,0.024,literature,32,guo2022,supplement appendix 4
+UZB,Uzbekistan,asia,,,,no_data,,guo2022,supplement appendix 4
+VNM,Vietnam,asia,,,,no_data,,guo2022,supplement appendix 4
+YEM,Yemen,asia,,,,no_data,,guo2022,supplement appendix 4
+AUS,Australia,australasia,3151,24748,1.273,registry,22,guo2022,supplement appendix 4
+NZL,New Zealand,australasia,501,4780,1.048,registry,23,guo2022,supplement appendix 4
+PNG,Papua New Guinea,australasia,,,,no_data,,guo2022,supplement appendix 4
+ALB,Albania,europe,128,3064,0.418,registry,1,guo2022,supplement appendix 4
+ARM,Armenia,europe,33,3038,0.109,registry,1,guo2022,supplement appendix 4
+AUT,Austria,europe,816,8791,0.928,registry,1,guo2022,supplement appendix 4
+BLR,Belarus,europe,111,9519,0.117,registry,1,guo2022,supplement appendix 4
+BEL,Belgium,europe,1314,11560,1.137,registry,1,guo2022,supplement appendix 4
+BIH,Bosnia and Herzegovina,europe,40,3847,0.104,literature,4,guo2022,supplement appendix 4
+BGR,Bulgaria,europe,193,7057,0.273,registry,1,guo2022,supplement appendix 4
+HRV,Croatia,europe,132,4272,0.309,registry,1,guo2022,supplement appendix 4
+CYP,Cyprus,europe,26,1267,0.205,registry,1,guo2022,supplement appendix 4
+CZE,Czechia,europe,636,10683,0.595,registry,1,guo2022,supplement appendix 4
+DNK,Denmark,europe,528,5809,0.909,registry,1,guo2022,supplement appendix 4
+EST,Estonia,europe,46,1244,0.370,literature,2,guo2022,supplement appendix 4
+FIN,Finland,europe,64,5538,0.116,literature,3,guo2022,supplement appendix 4
+FRA,France,europe,6940,67382,1.030,registry,1,guo2022,supplement appendix 4
+GEO,Georgia,europe,72,4926,0.146,registry,1,guo2022,supplement appendix 4
+DEU,Germany,europe,6361,80383,0.791,registry,1,guo2022,supplement appendix 4
+GRC,Greece,europe,611,10669,0.573,registry,1,guo2022,supplement appendix 4
+HUN,Hungary,europe,498,9810,0.508,registry,1,guo2022,supplement appendix 4
+ISL,Iceland,europe,14,344,0.407,registry,5,guo2022,supplement appendix 4
+IRL,Ireland,europe,1288,5066,2.542,registry,1,guo2022,supplement appendix 4
+ITA,Italy,europe,5531,62187,0.889,registry,1,guo2022,supplement appendix 4
+LVA,Latvia,europe,42,1924,0.218,registry,1,guo2022,supplement appendix 4
+LTU,Lithuania,europe,28,2797,0.100,registry,1,guo2022,supplement appendix 4
+LUX,Luxembourg,europe,39,606,0.644,registry,1,guo2022,supplement appendix 4
+MLT,Malta,europe,,449,,no_data,,guo2022,supplement appendix 4
+MDA,Moldova,europe,64,3433,0.186,registry,1,guo2022,supplement appendix 4
+NLD,Netherlands,europe,1473,17145,0.859,registry,1,guo2022,supplement appendix 4
+MKD,North Macedonia,europe,127,2119,0.599,registry,1,guo2022,supplement appendix 4
+NOR,Norway,europe,294,5371,0.547,registry,1,guo2022,supplement appendix 4
+POL,Poland,europe,917,38412,0.239,registry,1,guo2022,supplement appendix 4
+PRT,Portugal,europe,307,10342,0.297,registry,1,guo2022,supplement appendix 4
+ROU,Romania,europe,224,21464,0.104,registry,1,guo2022,supplement appendix 4
+RUS,Russia,europe,3425,143005,0.240,registry,1,guo2022,supplement appendix 4
+SRB,Serbia,europe,198,7075,0.280,registry,1,guo2022,supplement appendix 4
+SVK,Slovakia,europe,308,5444,0.566,registry,1,guo2022,supplement appendix 4
+SVN,Slovenia,europe,113,2102,0.538,registry,1,guo2022,supplement appendix 4
+ESP,Spain,europe,2320,47262,0.491,registry,1,guo2022,supplement appendix 4
+SWE,Sweden,europe,689,10031,0.687,registry,1,guo2022,supplement appendix 4
+CHE,Switzerland,europe,983,8288,1.186,registry,1,guo2022,supplement appendix 4
+UKR,Ukraine,europe,208,43944,0.047,registry,1,guo2022,supplement appendix 4
+GBR,United Kingdom,europe,10509,65074,1.615,registry,1,guo2022,supplement appendix 4
+CAN,Canada,north_america,4344,37044,1.173,registry,7,guo2022,supplement appendix 4
+CRI,Costa Rica,north_america,110,4985,0.221,cf_expert,13,guo2022,supplement appendix 4
+CUB,Cuba,north_america,296,11116,0.266,literature,10,guo2022,supplement appendix 4
+DOM,Dominican Republic,north_america,61,10298,0.059,literature,11,guo2022,supplement appendix 4
+SLV,El Salvador,north_america,,,,no_data,,guo2022,supplement appendix 4
+GTM,Guatemala,north_america,40,16573,0.024,cf_expert,9,guo2022,supplement appendix 4
+HTI,Haiti,north_america,,,,no_data,,guo2022,supplement appendix 4
+HND,Honduras,north_america,2,9000,0.002,literature,12,guo2022,supplement appendix 4
+JAM,Jamaica,north_america,,,,no_data,,guo2022,supplement appendix 4
+MEX,Mexico,north_america,950,126053,0.075,cf_expert,8,guo2022,supplement appendix 4
+NIC,Nicaragua,north_america,,,,no_data,,guo2022,supplement appendix 4
+PAN,Panama,north_america,,,,no_data,,guo2022,supplement appendix 4
+TTO,Trinidad and Tobago,north_america,,,,no_data,,guo2022,supplement appendix 4
+USA,United States,north_america,31199,326688,0.955,registry,6,guo2022,supplement appendix 4
+ARG,Argentina,south_america,1500,44964,0.334,cf_expert,36,guo2022,supplement appendix 4
+BOL,Bolivia,south_america,,,,no_data,,guo2022,supplement appendix 4
+BRA,Brazil,south_america,6240,209130,0.298,registry,34,guo2022,supplement appendix 4
+CHL,Chile,south_america,734,17922,0.410,cf_expert,35,guo2022,supplement appendix 4
+COL,Colombia,south_america,972,48750,0.199,cf_expert,37,guo2022,supplement appendix 4
+ECU,Ecuador,south_america,62,16489,0.038,literature,40,guo2022,supplement appendix 4
+PRY,Paraguay,south_america,,,,no_data,,guo2022,supplement appendix 4
+PER,Peru,south_america,36,31332,0.011,literature,38,guo2022,supplement appendix 4
+URY,Uruguay,south_america,190,3371,0.564,cf_expert,41,guo2022,supplement appendix 4
+VEN,Venezuela,south_america,300,29626,0.101,literature,39,guo2022,supplement appendix 4

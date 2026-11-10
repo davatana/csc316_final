@@ -1,0 +1,7 @@
+year,median_survival_age_years,era,source_id,location
+1990,29.0,pre_modulator,rubin2025,results p.373
+2011,38.0,pre_modulator,rubin2025,results p.373
+2012,38.6,iva_lum_tez,rubin2025,results p.373
+2018,47.5,iva_lum_tez,rubin2025,results p.373
+2019,48.5,elx_tez_iva,rubin2025,results p.373
+2023,68.0,elx_tez_iva,rubin2025,results p.373

@@ -1,0 +1,41 @@
+country,cited_study,cited_ref,data_source,period_start,period_end,sex,age_group,subgroup_note,n_subjects,median_age_at_death_years,spread_type,spread_low,spread_high,source_id,location
+Brazil,de Azevedo 2023,68,Brazilian CF Register,2009,2009,all,all,,1044,21.4,range,6.3,80.0,rubin2025,table 2
+Brazil,de Azevedo 2023,68,Brazilian CF Register,2018,2018,all,all,,3359,18.4,range,0.3,40.6,rubin2025,table 2
+Brazil,Santo 2021,57,Brazilian Ministry of Health Mortality Database,1999,1999,all,all,,68,7.5,iqr,0.5,24.5,rubin2025,table 2
+Brazil,Santo 2021,57,Brazilian Ministry of Health Mortality Database,1999,2017,all,all,cf_non_underlying_cause,2854,15.5,iqr,0.3,69.5,rubin2025,table 2
+Brazil,Santo 2021,57,Brazilian Ministry of Health Mortality Database,1999,2017,all,all,cf_underlying_cause,2854,23.5,iqr,7.5,65.5,rubin2025,table 2
+Brazil,Santo 2021,57,Brazilian Ministry of Health Mortality Database,2017,2017,all,all,,289,56.5,iqr,18.5,74.5,rubin2025,table 2
+Canada,Stephenson 2015,53,Canadian CF Registry,1990,1990,all,all,,5787,21.7,,,,rubin2025,table 2
+Canada,Stephenson 2015,53,Canadian CF Registry,2012,2012,all,all,,5787,32.0,,,,rubin2025,table 2
+Canada,Stephenson 2017,45,Canadian CF Registry,1990,2013,all,all,,5941,26.6,range,0.0,79.3,rubin2025,table 2
+Canada,Stephenson 2017,45,Canadian CF Registry,2009,2013,all,all,,4662,31.9,range,0.3,79.3,rubin2025,table 2
+England and Wales,Hurley 2014,62,Office of National Statistics death records,2009,2009,all,all,,4622,22.1,iqr,16.6,32.0,rubin2025,table 2
+France,Bellis 2007,52,Observatoire National de la Mucoviscidose,1994,1994,all,all,,2168,14.5,,,,rubin2025,table 2
+France,Bellis 2007,52,Observatoire National de la Mucoviscidose,2003,2003,all,all,,4104,22.0,,,,rubin2025,table 2
+Germany,Stern 2008,64,German CF Quality Assessment project,1995,1995,all,all,,6835,18.5,,,,rubin2025,table 2
+Germany,Stern 2008,64,German CF Quality Assessment project,2005,2005,all,all,,6835,23.7,,,,rubin2025,table 2
+Italy,Alicandro 2015,61,Italian National Institute of Statistics death records,1970,1975,all,under_65,,338,0.5,iqr,0.1,4.0,rubin2025,table 2
+Italy,Alicandro 2015,61,Italian National Institute of Statistics death records,2006,2011,all,under_65,,293,29.0,iqr,21.0,38.0,rubin2025,table 2
+Mexico,Bustamante 2021,60,CF Center at University Hospital Monterrey (single center),2000,2005,all,all,,205,9.6,range,0.1,30.6,rubin2025,table 2
+Mexico,Bustamante 2021,60,CF Center at University Hospital Monterrey (single center),2000,2020,all,all,,205,12.5,range,0.1,43.7,rubin2025,table 2
+Mexico,Bustamante 2021,60,CF Center at University Hospital Monterrey (single center),2016,2020,all,all,,205,15.5,range,0.4,39.3,rubin2025,table 2
+Multi-country (11),Fogarty 2000,66,National death records,1974,1974,all,not_stated,,18182,8.0,,,,rubin2025,table 2
+Multi-country (11),Fogarty 2000,66,National death records,1994,1994,all,not_stated,,18182,21.0,,,,rubin2025,table 2
+South Africa,Zampoli 2022,59,Red Cross War Memorial Children's Hospital (single center),1974,1990,all,pediatric,,288,5.5,iqr,0.5,7.6,rubin2025,table 2
+South Africa,Zampoli 2022,59,Red Cross War Memorial Children's Hospital (single center),2010,2019,all,pediatric,,288,22.5,iqr,19.7,25.2,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,1981,1981,female,under_30,,528,3.8,,,,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,1981,1981,male,under_30,,528,4.4,,,,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,1999,2004,female,under_30,,528,19.0,range,0.0,29.3,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,1999,2004,male,under_30,,528,24.0,range,0.0,28.9,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,2004,2004,female,under_30,,528,17.7,,,,rubin2025,table 2
+Spain,Ramalle-Gomara 2008,63,Instituto Nacional de Estadistica death records,2004,2004,male,under_30,,528,20.1,,,,rubin2025,table 2
+Sweden,Lannefors 2002,65,Clinical and mortality record review,1991,1998,all,all,,628,26.0,range,0.0,72.0,rubin2025,table 2
+United States,Halliburton 1996,67,National Center for Health Statistics death records,1979,1979,all,all,,6500,15.0,,,,rubin2025,table 2
+United States,Halliburton 1996,67,National Center for Health Statistics death records,1991,1991,all,all,,6500,23.0,,,,rubin2025,table 2
+United States,Hurley 2014,62,CDC WONDER death records,2009,2009,all,all,,13239,23.4,iqr,16.4,27.6,rubin2025,table 2
+United States,Singh 2023,58,CDC WONDER death records,1999,1999,all,all,,11068,24.0,iqr,18.0,33.0,rubin2025,table 2
+United States,Singh 2023,58,CDC WONDER death records,2010,2010,all,all,,11068,26.0,iqr,21.0,37.0,rubin2025,text p.373
+United States,Singh 2023,58,CDC WONDER death records,2015,2015,all,all,,11068,30.0,iqr,22.0,42.0,rubin2025,text p.373
+United States,Singh 2023,58,CDC WONDER death records,2020,2020,all,all,,11068,37.0,iqr,25.0,55.0,rubin2025,table 2
+United States,Stephenson 2017,45,US CF Foundation Patient Registry,1990,2013,all,all,,45448,24.9,range,0.0,81.4,rubin2025,table 2
+United States,Stephenson 2017,45,US CF Foundation Patient Registry,2009,2013,all,all,,32699,26.9,range,0.3,76.9,rubin2025,table 2

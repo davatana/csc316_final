@@ -1,0 +1,7 @@
+region,n_countries,diagnosed_patients,n_countries_with_registry,mean_prevalence,sd_prevalence,source_id,location
+africa,9,1665,,0.035,0.03,guo2022,section 3.1.6
+asia,28,5349,2,0.131,0.22,guo2022,section 3.1.5
+australasia,2,3652,2,1.161,0.16,guo2022,section 3.1.4
+europe,40,47650,37,0.548,0.48,guo2022,section 3.1.1
+north_america,7,37002,,0.347,0.46,guo2022,section 3.1.2
+south_america,8,10034,,0.244,0.19,guo2022,section 3.1.3

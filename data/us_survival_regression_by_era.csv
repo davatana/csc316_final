@@ -1,0 +1,4 @@
+era,year_start,year_end,slope_years_per_year,ci95_low,ci95_high,source_id,location
+pre_modulator,1990,2011,0.48,0.43,0.53,rubin2025,results p.373
+iva_lum_tez,2012,2018,1.72,1.10,2.35,rubin2025,results p.373
+elx_tez_iva,2019,2023,4.79,2.29,7.29,rubin2025,results p.373

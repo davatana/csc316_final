@@ -1,0 +1,21 @@
+metric,region,year,value,unit,source_id,location
+vertex_revenue_share,us,2020,78,pct,guo2022,supplement appendix 8
+vertex_revenue_share,us,2019,74,pct,guo2022,supplement appendix 8
+vertex_revenue_share,us,2018,78,pct,guo2022,supplement appendix 8
+vertex_revenue_share,us,2018-2020,76,pct,guo2022,supplement appendix 8
+vertex_revenue_share,eu,2020,18,pct,guo2022,supplement appendix 8
+vertex_revenue_share,eu,2019,21,pct,guo2022,supplement appendix 8
+vertex_revenue_share,eu,2018,18,pct,guo2022,supplement appendix 8
+vertex_revenue_share,eu,2018-2020,19,pct,guo2022,supplement appendix 8
+vertex_revenue_share,other_ex_us,2020,4,pct,guo2022,supplement appendix 8
+vertex_revenue_share,other_ex_us,2019,5,pct,guo2022,supplement appendix 8
+vertex_revenue_share,other_ex_us,2018,5,pct,guo2022,supplement appendix 8
+vertex_revenue_share,other_ex_us,2018-2020,5,pct,guo2022,supplement appendix 8
+trikafta_q4_revenue,total,2020,1091000000,usd,guo2022,supplement appendix 8
+trikafta_q4_revenue_weighted,us,2020,883710000,usd,guo2022,supplement appendix 8
+lowest_3_month_price,us,2020,58322,usd,guo2022,supplement appendix 8
+trikafta_q4_revenue_weighted,eu,2020,208210760,usd,guo2022,supplement appendix 8
+lowest_3_month_price,eu,2020,47713,usd,guo2022,supplement appendix 8
+patients_treated_estimate,us,2020,15152,patients,guo2022,supplement appendix 8
+patients_treated_estimate,eu,2020,4364,patients,guo2022,supplement appendix 8
+patients_treated_estimate,total,2020,19516,patients,guo2022,supplement appendix 8
