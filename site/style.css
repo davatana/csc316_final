@@ -10,6 +10,7 @@
   --band: rgba(11, 11, 11, 0.045);
   --border: rgba(11, 11, 11, 0.10);
   --series-1: #2a78d6;      /* US / primary series */
+  --series-2: #d4691a;      /* general US population */
   --context: #b5b3ab;       /* other-country context dots */
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -26,6 +27,7 @@
     --band: rgba(255, 255, 255, 0.05);
     --border: rgba(255, 255, 255, 0.10);
     --series-1: #3987e5;
+    --series-2: #e8873a;
     --context: #5f5e59;
   }
 }
@@ -41,6 +43,7 @@
   --band: rgba(255, 255, 255, 0.05);
   --border: rgba(255, 255, 255, 0.10);
   --series-1: #3987e5;
+  --series-2: #e8873a;
   --context: #5f5e59;
 }
 
@@ -56,7 +59,111 @@ body {
 .outro { padding: 10vh 16px 20vh; color: var(--text-secondary); font-size: 14px; }
 h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: .2em 0 .4em; }
 
-/* Story sections: text on the left, chart on the right. Nothing is pinned or scroll-driven. */
+.dek { font-size: 19px; color: var(--text-secondary); margin: 0; }
+
+/* Scrollytelling: the chart is pinned and fills most of the screen; step cards scroll past beside it. */
+.scrolly {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.3fr) auto;
+  gap: 32px;
+  max-width: 1500px;
+  margin: 0 auto 12vh;
+  padding: 0 16px;
+}
+.scrolly .graphic {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 4vh;
+  align-self: start;
+  height: 92vh;
+  min-height: 420px;
+}
+.steps { grid-column: 1; grid-row: 1; padding: 30vh 0 40vh; }
+.step {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.step > * { max-width: 420px; }
+.step {
+  opacity: .4;
+  transition: opacity .35s ease;
+}
+.step.is-active { opacity: 1; }
+.step:first-child { min-height: 60vh; }
+.step .kicker {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--series-1);
+}
+.step h2 { font-size: 24px; line-height: 1.2; margin: 0 0 .5em; }
+.step p { margin: 0 0 .8em; }
+.step .note { font-size: 14px; color: var(--text-secondary); }
+.axis-title { fill: var(--text-secondary); font: 12px var(--font); }
+.step:focus { outline: none; }
+
+/* Step navigation: a vertical rail to the right of the chart (a bar along the bottom on phones). */
+.step-nav {
+  grid-column: 3;
+  grid-row: 1;
+  position: sticky;
+  top: calc(50vh - 190px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-left: -16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.step-nav.is-visible { opacity: 1; pointer-events: auto; }
+.step-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.step-nav button { font: 13px var(--font); color: var(--text-secondary); background: transparent; cursor: pointer; }
+.step-nav button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.nav-dot {
+  display: block;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  position: relative;
+}
+.nav-dot::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.nav-dot:hover::after { border-color: var(--text-primary); }
+.nav-dot[aria-current="step"]::after { background: var(--series-1); border-color: var(--series-1); transform: scale(1.25); }
+.nav-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 64px;
+  padding: 6px 4px;
+  font-size: 18px !important;
+  line-height: 1;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.nav-action span { font-size: 11px; line-height: 1.2; }
+.nav-action:hover { background: var(--band); color: var(--text-primary); }
+.nav-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .step, .step-nav { transition: none; } }
+
+/* Story sections: text on the left, chart on the right. (section 2 is not scroll-driven) */
 .story {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -80,6 +187,7 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: .2em 0 .4em; }
   padding: 16px;
 }
 .chart-title { font-weight: 600; font-size: 15px; color: var(--text-primary); margin-bottom: 8px; }
+.chart-title .chart-subtitle { display: block; font-weight: 400; font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 .notes { grid-column: 1; grid-row: 1; }
 .notes p { margin: 0 0 1em; }
 
@@ -118,9 +226,12 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: .2em 0 .4em; }
 .axis .tick line { stroke: var(--grid); }
 .annotation { fill: var(--text-secondary); font: 12px var(--font); }
 .value-label { fill: var(--text-primary); font: 600 13px var(--font); font-variant-numeric: tabular-nums; }
-.legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-top: 4px; min-height: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; line-height: 1.4; color: var(--text-primary); margin-top: 8px; min-height: 20px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.legend .legend-note { color: var(--text-secondary); flex-basis: 100%; }
+.chart svg [tabindex]:focus { outline: none; }
+.chart svg circle[tabindex]:focus-visible { stroke: var(--text-primary); stroke-width: 3; }
+.legend i { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
 
 .tooltip {
   position: fixed;
@@ -141,10 +252,53 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: .2em 0 .4em; }
 .data-table { font-size: 12px; color: var(--text-secondary); margin-top: 8px; max-height: 30%; overflow: auto; }
 .data-table summary { cursor: pointer; }
 .data-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.data-table caption { text-align: left; font-weight: 600; padding: 8px 0 2px; }
 .data-table th, .data-table td { text-align: left; padding: 2px 8px 2px 0; border-bottom: 1px solid var(--grid); }
 
-/* Phone: chart above its text */
+/* Phone: chart pinned at the top, step cards scroll up over its lower edge */
 @media (max-width: 767px) {
+  .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step-nav {
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    flex-direction: row;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  }
+  .step-nav ol { flex-direction: row; gap: 0; }
+  .nav-dot { width: 20px; height: 32px; }
+  .nav-dot::after { inset: 10px 4px; }
+  .nav-action { flex-direction: row; width: auto; gap: 4px; padding: 6px 8px; border: 0; border-radius: 999px; font-size: 15px !important; }
+  .nav-action span { display: none; }
+  .nav-count { display: none; }
+  .scrolly .graphic { grid-column: 1; grid-row: 1; top: 0; height: 74vh; min-height: 420px; padding: 12px; z-index: 0; border-radius: 0 0 12px 12px; }
+  .steps { grid-column: 1; grid-row: 2; position: relative; z-index: 1; padding: 0 0 50vh; }
+  .step {
+    min-height: 0;
+    margin: 0 0 85vh;
+    padding: 16px;
+    opacity: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+  }
+  .step:first-child { min-height: 0; margin-top: 4vh; }
+  .chart-title { font-size: 14px; }
+  .chart-title .chart-subtitle { font-size: 12px; }
+  .legend { gap: 4px 12px; font-size: 13px; }
+  .step > * { max-width: none; }
+  .step p:last-child { margin-bottom: 0; }
+
   .story { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .graphic { grid-column: 1; grid-row: 1; height: 70vh; min-height: 380px; }
   .notes { grid-row: 2; }

@@ -1,10 +1,10 @@
 // Section 2: who benefits. Horizontal bars that change dataset per step.
 // Steps: 0 global cascade · 1 diagnosed by region · 2 diagnosed prevalence by region
-import { showTooltip, hideTooltip, renderTable, onResize, stepControls } from "../lib.js";
+import { showTooltip, hideTooltip, renderTable, onResize, stepControls, prefersReducedMotion } from "../lib.js";
 
 const MARGIN = { top: 8, right: 72, bottom: 8, left: 4 };
 const BAR = 24;          // max bar thickness
-const DURATION = 700;
+const DURATION = prefersReducedMotion() ? 0 : 700;
 const STEP_LABELS = ["Worldwide", "Diagnosed by region", "Prevalence by region"];
 const REGION_LABELS = {
   africa: "Africa", asia: "Asia", australasia: "Australasia",

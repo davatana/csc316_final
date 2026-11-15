@@ -11,21 +11,78 @@
 <body>
   <header class="intro">
     <h1>Cystic fibrosis through the decades</h1>
+    <p class="dek">How long people with cystic fibrosis are expected to live has more than doubled since 1990. Scroll to see when it happened and why.</p>
   </header>
 
-  <!-- Section 1: survival over time -->
-  <section class="story" id="survival">
+  <!-- Section 1: survival over time (scrollytelling: the chart stays pinned, each step changes one thing) -->
+  <section class="scrolly" id="survival">
     <figure class="graphic">
       <figcaption class="chart-title">Median predicted survival age, United States (years)</figcaption>
-      <div class="chart" aria-label="Line chart of US median survival age by year"></div>
+      <div class="chart" aria-label="Line chart of US median survival age for people with CF by year"></div>
       <details class="data-table"><summary>Show data</summary></details>
     </figure>
-    <div class="notes">
-      <p>[Placeholder text, manual copywriting to come] In 1990, half of the people born with CF in the US were expected to live past <strong>29</strong>. Over the next 21 years that rose to <strong>38</strong>, thanks to better care, antibiotics and newborn screening.</p>
-      <p>[Placeholder text, manual copywriting to come] In 2012 the first CFTR modulator, <strong>ivacaftor</strong>, was approved. It helped only about 4–6% of patients. Two more modulators followed in 2015 and 2018, and median survival reached <strong>47.5</strong> by 2018.</p>
-      <p>[Placeholder text, manual copywriting to come] In 2019, <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta) was approved for about 90% of people with CF. Within five years, median survival jumped from 48.5 to <strong>68.0</strong>.</p>
-      <p>[Placeholder text, manual copywriting to come] Measured as years of survival gained per calendar year, the pace went from <strong>0.48</strong> before modulators to <strong>1.72</strong>, then to <strong>4.79</strong> after Trikafta. That is a tenfold speed-up.</p>
-      <p>[Placeholder text, manual copywriting to come] Other countries' registries show the same slow climb before modulators. The grey dots are published estimates from Canada, Australia, Europe and Japan. Hover over one for its details.</p>
+    <div class="steps">
+      <article class="step" data-step="0">
+        <p class="kicker">1990</p>
+        <h2>Where the story starts</h2>
+        <p><em>Median predicted survival age</em> is the age past which half of people with CF would be expected to live, based on that year's registry data. It doesn't count future advances in care.</p>
+        <p>In the United States in 1990, it was <strong>29.0 years</strong>.</p>
+      </article>
+      <article class="step" data-step="1">
+        <p class="kicker">1990–2011</p>
+        <h2>Slow, steady progress</h2>
+        <p>For two decades, care could only manage the symptoms of CF, not the faulty CFTR protein behind them. Survival still crept upward.</p>
+        <p>By 2011 the median reached <strong>38.0 years</strong>, a 9.0-year gain over 21 years. That is about half a year for every calendar year. The dashed line joins the two years; the years in between aren't plotted.</p>
+      </article>
+      <article class="step" data-step="2">
+        <p class="kicker">2012–2018</p>
+        <h2>The first modulators</h2>
+        <p>In 2012 the FDA approved <strong>ivacaftor</strong>, the first drug to target the faulty CFTR protein itself rather than only its symptoms. It only worked for gating mutations such as G551D: about <strong>4%</strong> of people with CF at first, later about 6%.</p>
+        <p>Two combinations followed, marked on the axis: <strong>Orkambi</strong> in 2015 and <strong>Symdeko</strong> in 2018. Each was approved for roughly half of people with CF, but their trial benefit was modest: FEV1, a standard lung-function measure, changed by 2.8% and 4.0% compared with placebo (Guo et al., Table 1). Both had list prices above $270,000 a year.</p>
+      </article>
+      <article class="step" data-step="3">
+        <p class="kicker">2012–2018</p>
+        <h2>Gains speed up</h2>
+        <p>Over these six years, median survival rose from 38.6 to <strong>47.5 years</strong>.</p>
+        <p>That 8.9-year gain nearly matches the 9.0 years gained over the 21 years before.</p>
+      </article>
+      <article class="step" data-step="4">
+        <p class="kicker">2019</p>
+        <h2>Trikafta arrives</h2>
+        <p>In 2019 the FDA approved <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta). It works for people with at least one copy of F508del, the most common CF mutation: up to <strong>90%</strong> of people with CF.</p>
+        <p>Its FEV1 change compared with placebo was <strong>13.8%</strong>, more than three times Symdeko's 4.0%. By 2023, about 70% of everyone in the US registry was taking it, at a list price of $311,741 a year.</p>
+      </article>
+      <article class="step" data-step="5">
+        <p class="kicker">2019–2023</p>
+        <h2>The fastest rise yet</h2>
+        <p>Between 2019 and 2023, median survival climbed from 48.5 to <strong>68.0 years</strong>, a 19.5-year gain. That is more than the 18.5 years gained over the 28 years from 1990 to 2018.</p>
+        <p>The rise coincides with Trikafta. The study's authors, funded by its maker Vertex, call the drug the likely driver. Registry data like this, though, can't rule out other improvements in care.</p>
+      </article>
+      <article class="step" data-step="6">
+        <p class="kicker">Pace of change</p>
+        <h2>Roughly 3×, then 10× faster</h2>
+        <p>The numbers along the bottom are <em>rates</em>, not ages: how many years median survival gained per calendar year in each era. They were <strong>0.48</strong> before modulators, <strong>1.72</strong> with the first modulators and <strong>4.79</strong> since Trikafta.</p>
+        <p>Both modulator eras have only a few years of data, so their 95% confidence intervals are wide: 1.10–2.35 and 2.29–7.29.</p>
+      </article>
+      <article class="step" data-step="7">
+        <p class="kicker">Beyond the US</p>
+        <h2>Other countries</h2>
+        <p>Other countries' registries also rose before modulators, but at different speeds and from different starting points. Canada went from 31.9 years in 1990 to <strong>49.7</strong> in 2008–2012, about twice the US pace. Ireland rose from 20.1 in 1986 to 35.2 in 2008, and Australia reached <strong>56.3</strong> in 2016–2020.</p>
+        <p>Japan is far lower: 18.8 in 2012 and 25.2 in 2022. The studies use different methods, and dots covering several years sit at the end of their period, so compare them loosely. Hover over or tap a grey dot for details.</p>
+      </article>
+      <article class="step" data-step="8">
+        <p class="kicker">Compared with everyone</p>
+        <h2>The gap is closing</h2>
+        <p>The orange line is life expectancy at birth for the whole US population. In 1990 it was 75.4 years, <strong>46.4 years</strong> more than the CF median. By 2023 the gap had narrowed to <strong>10.4 years</strong>: 78.4 versus 68.0.</p>
+        <p>The dip in 2020–2021 falls during the COVID-19 pandemic.</p>
+        <p class="note">The CF line is a median and the orange line is an average, so read the gap as approximate.</p>
+      </article>
+      <article class="step" data-step="9">
+        <p class="kicker">Still a gap</p>
+        <h2>Better, but not a cure</h2>
+        <p>That <strong>10.4-year</strong> gap remains. Modulators target the faulty CFTR protein, not the mutation that causes it.</p>
+        <p>CF remains, in Guo et al.'s words, "a condition requiring a lifetime of treatment." Trikafta's US list price is $311,741 a year, and at least 1 in 10 people with CF aren't eligible for it.</p>
+      </article>
     </div>
   </section>
 
@@ -44,7 +101,7 @@
   </section>
 
   <footer class="outro">
-    <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement.</p>
+    <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement; Arias et al. 2026, <em>United States Life Tables, 2024</em> (CDC National Vital Statistics Reports 75-5).</p>
   </footer>
 
   <div class="tooltip" role="status" aria-live="polite" hidden></div>
