@@ -3,106 +3,422 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cystic fibrosis through the decades</title>
-  <link rel="stylesheet" href="style.css">
+  <title>The world of CF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/survival.css">
+  <link rel="stylesheet" href="css/gap.css">
+  <link rel="stylesheet" href="css/world.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <header class="intro">
-    <h1>Cystic fibrosis through the decades</h1>
-    <p class="dek">How long people with cystic fibrosis are expected to live has more than doubled since 1990. Scroll to see when it happened and why.</p>
+  <header class="topbar">
+    <a class="brand" href="#home" data-go="home" aria-label="The world of CF: storyboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      The world of CF
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Stories">
+      <button type="button" class="tab" role="tab" data-tab="home"><span class="label">Storyboard</span></button>
+      <button type="button" class="tab" role="tab" data-tab="survival" style="--tab-accent: var(--series-1)"><span class="n">01</span><span class="label">Longer lives</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="genes" style="--tab-accent: var(--drug)"><span class="n">02</span><span class="label">Two copies</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="gap" style="--tab-accent: var(--gap)"><span class="n">03</span><span class="label">Him &amp; her</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="world" style="--tab-accent: var(--seq-4)"><span class="n">04</span><span class="label">Around the world</span><i class="tick"></i></button>
+    </nav>
   </header>
 
-  <!-- Section 1: survival over time (scrollytelling: the chart stays pinned, each step changes one thing) -->
-  <section class="scrolly" id="survival">
-    <figure class="graphic">
-      <figcaption class="chart-title">Median predicted survival age, United States (years)</figcaption>
-      <div class="chart" aria-label="Line chart of US median survival age for people with CF by year"></div>
-      <details class="data-table"><summary>Show data</summary></details>
-    </figure>
-    <div class="steps">
-      <article class="step" data-step="0">
-        <p class="kicker">1990</p>
-        <h2>Where the story starts</h2>
-        <p><em>Median predicted survival age</em> is the age past which half of people with CF would be expected to live, based on that year's registry data. It doesn't count future advances in care.</p>
-        <p>In the United States in 1990, it was <strong>29.0 years</strong>.</p>
-      </article>
-      <article class="step" data-step="1">
-        <p class="kicker">1990–2011</p>
-        <h2>Slow, steady progress</h2>
-        <p>For two decades, care could only manage the symptoms of CF, not the faulty CFTR protein behind them. Survival still crept upward.</p>
-        <p>By 2011 the median reached <strong>38.0 years</strong>, a 9.0-year gain over 21 years. That is about half a year for every calendar year. The dashed line joins the two years; the years in between aren't plotted.</p>
-      </article>
-      <article class="step" data-step="2">
-        <p class="kicker">2012–2018</p>
-        <h2>The first modulators</h2>
-        <p>In 2012 the FDA approved <strong>ivacaftor</strong>, the first drug to target the faulty CFTR protein itself rather than only its symptoms. It only worked for gating mutations such as G551D: about <strong>4%</strong> of people with CF at first, later about 6%.</p>
-        <p>Two combinations followed, marked on the axis: <strong>Orkambi</strong> in 2015 and <strong>Symdeko</strong> in 2018. Each was approved for roughly half of people with CF, but their trial benefit was modest: FEV1, a standard lung-function measure, changed by 2.8% and 4.0% compared with placebo (Guo et al., Table 1). Both had list prices above $270,000 a year.</p>
-      </article>
-      <article class="step" data-step="3">
-        <p class="kicker">2012–2018</p>
-        <h2>Gains speed up</h2>
-        <p>Over these six years, median survival rose from 38.6 to <strong>47.5 years</strong>.</p>
-        <p>That 8.9-year gain nearly matches the 9.0 years gained over the 21 years before.</p>
-      </article>
-      <article class="step" data-step="4">
-        <p class="kicker">2019</p>
-        <h2>Trikafta arrives</h2>
-        <p>In 2019 the FDA approved <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta). It works for people with at least one copy of F508del, the most common CF mutation: up to <strong>90%</strong> of people with CF.</p>
-        <p>Its FEV1 change compared with placebo was <strong>13.8%</strong>, more than three times Symdeko's 4.0%. By 2023, about 70% of everyone in the US registry was taking it, at a list price of $311,741 a year.</p>
-      </article>
-      <article class="step" data-step="5">
-        <p class="kicker">2019–2023</p>
-        <h2>The fastest rise yet</h2>
-        <p>Between 2019 and 2023, median survival climbed from 48.5 to <strong>68.0 years</strong>, a 19.5-year gain. That is more than the 18.5 years gained over the 28 years from 1990 to 2018.</p>
-        <p>The rise coincides with Trikafta. The study's authors, funded by its maker Vertex, call the drug the likely driver. Registry data like this, though, can't rule out other improvements in care.</p>
-      </article>
-      <article class="step" data-step="6">
-        <p class="kicker">Pace of change</p>
-        <h2>Roughly 3×, then 10× faster</h2>
-        <p>The numbers along the bottom are <em>rates</em>, not ages: how many years median survival gained per calendar year in each era. They were <strong>0.48</strong> before modulators, <strong>1.72</strong> with the first modulators and <strong>4.79</strong> since Trikafta.</p>
-        <p>Both modulator eras have only a few years of data, so their 95% confidence intervals are wide: 1.10–2.35 and 2.29–7.29.</p>
-      </article>
-      <article class="step" data-step="7">
-        <p class="kicker">Beyond the US</p>
-        <h2>Other countries</h2>
-        <p>Other countries' registries also rose before modulators, but at different speeds and from different starting points. Canada went from 31.9 years in 1990 to <strong>49.7</strong> in 2008–2012, about twice the US pace. Ireland rose from 20.1 in 1986 to 35.2 in 2008, and Australia reached <strong>56.3</strong> in 2016–2020.</p>
-        <p>Japan is far lower: 18.8 in 2012 and 25.2 in 2022. The studies use different methods, and dots covering several years sit at the end of their period, so compare them loosely. Hover over or tap a grey dot for details.</p>
-      </article>
-      <article class="step" data-step="8">
-        <p class="kicker">Compared with everyone</p>
-        <h2>The gap is closing</h2>
-        <p>The orange line is life expectancy at birth for the whole US population. In 1990 it was 75.4 years, <strong>46.4 years</strong> more than the CF median. By 2023 the gap had narrowed to <strong>10.4 years</strong>: 78.4 versus 68.0.</p>
-        <p>The dip in 2020–2021 falls during the COVID-19 pandemic.</p>
-        <p class="note">The CF line is a median and the orange line is an average, so read the gap as approximate.</p>
-      </article>
-      <article class="step" data-step="9">
-        <p class="kicker">Still a gap</p>
-        <h2>Better, but not a cure</h2>
-        <p>That <strong>10.4-year</strong> gap remains. Modulators target the faulty CFTR protein, not the mutation that causes it.</p>
-        <p>CF remains, in Guo et al.'s words, "a condition requiring a lifetime of treatment." Trikafta's US list price is $311,741 a year, and at least 1 in 10 people with CF aren't eligible for it.</p>
-      </article>
+  <!-- ===================== STORYBOARD ===================== -->
+  <main id="home" class="home" role="tabpanel" hidden>
+    <div class="hero">
+      <p class="eyebrow">Cystic fibrosis · four stories</p>
+      <h1>The world of <em>CF</em></h1>
+      <p class="dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Four stories about that change, and about who it has left behind. Pick one and scroll.</p>
+      <a class="cta" href="#survival" data-go="survival">Start with story 1 →</a>
     </div>
-  </section>
 
-  <!-- Section 2: who has access -->
-  <section class="story" id="cascade">
-    <figure class="graphic">
-      <figcaption class="chart-title"></figcaption>
-      <div class="chart" aria-label="Bar chart of people with CF worldwide"></div>
-      <details class="data-table"><summary>Show data</summary></details>
-    </figure>
-    <div class="notes">
-      <p>[Placeholder text, manual copywriting to come] But these gains reach only a few people. An estimated <strong>162,000</strong> people worldwide have CF. About two-thirds are diagnosed, and at the end of 2020 only about <strong>19,500</strong> were taking Trikafta.</p>
-      <p>[Placeholder text, manual copywriting to come] Diagnosed patients are concentrated in Europe and North America, where registries, screening and reimbursement deals exist.</p>
-      <p>[Placeholder text, manual copywriting to come] Diagnosed prevalence is far lower in Asia and Africa. That is likely because many cases are never found, not because CF is absent.</p>
-    </div>
-  </section>
+    <ol class="board">
+      <li><a class="panel-card" href="#survival" data-go="survival" data-chapter="survival" style="--accent: var(--series-1)">
+        <span class="num">STORY 01 · CHANGE</span>
+        <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M14 78 L60 70 L110 58 L140 46 L186 14" fill="none" stroke="var(--series-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="186" cy="14" r="6" fill="var(--series-1)"/><path d="M14 82H190" stroke="var(--axis)" stroke-width="1.5"/></svg></span>
+        <h2>Longer lives</h2>
+        <p>How long people with CF are expected to live has more than doubled since 1990. When it happened, and why.</p>
+        <span class="status"><span class="seen"></span><span class="go"></span></span>
+      </a></li>
+      <li><a class="panel-card" href="#genes" data-go="genes" data-chapter="genes" style="--accent: var(--drug)">
+        <span class="num">STORY 02 · GENES</span>
+        <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true">
+          <rect x="30" y="22" width="12" height="48" rx="6" fill="var(--ink)"/><rect x="48" y="22" width="12" height="48" rx="6" fill="var(--other)"/><line x1="42" x2="48" y1="46" y2="46" stroke="var(--drug)" stroke-width="4"/><circle cx="45" cy="15" r="5" fill="var(--drug)"/>
+          <rect x="90" y="22" width="12" height="48" rx="6" fill="var(--ink)"/><rect x="108" y="22" width="12" height="48" rx="6" fill="var(--ink)"/><line x1="102" x2="108" y1="46" y2="46" stroke="var(--drug)" stroke-width="4"/><circle cx="105" cy="15" r="5" fill="var(--drug)"/>
+          <rect x="150" y="22" width="12" height="48" rx="6" fill="var(--other)"/><rect x="168" y="22" width="12" height="48" rx="6" fill="var(--other)"/></svg></span>
+        <h2>Two copies, one drug</h2>
+        <p>Whether Trikafta works for you depends on the two gene copies you inherited, and how likely those are to qualify depends on your ancestry.</p>
+        <span class="status"><span class="seen"></span><span class="go"></span></span>
+      </a></li>
+      <li><a class="panel-card" href="#gap" data-go="gap" data-chapter="gap" style="--accent: var(--gap)">
+        <span class="num">STORY 03 · SEX</span>
+        <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true">
+          <g transform="translate(78 86) scale(.78)" fill="var(--male)"><circle cx="0" cy="-92.6" r="7.4"/><rect x="-8.2" y="-83" width="16.4" height="37" rx="4"/><rect x="-7.8" y="-49" width="7.2" height="49" rx="2.8"/><rect x="0.6" y="-49" width="7.2" height="49" rx="2.8"/><rect x="-12.6" y="-82" width="3.6" height="31" rx="1.8"/><rect x="9" y="-82" width="3.6" height="31" rx="1.8"/></g>
+          <g transform="translate(122 86) scale(.62)" fill="var(--female)"><path d="M -7.8,-92.2 A 7.8,7.8 0 0 1 7.8,-92.2 L 7.8,-87.5 Q 7.8,-84.6 5,-84.6 L -5,-84.6 Q -7.8,-84.6 -7.8,-87.5 Z"/><path d="M -6,-82.5 L 6,-82.5 Q 8.6,-82.5 9.2,-79.5 L 13.2,-44 Q 13.5,-41.5 11.3,-41.5 L -11.3,-41.5 Q -13.5,-41.5 -13.2,-44 L -9.2,-79.5 Q -8.6,-82.5 -6,-82.5 Z"/><rect x="-5.8" y="-42.5" width="4.6" height="42.5" rx="2.3"/><rect x="1.2" y="-42.5" width="4.6" height="42.5" rx="2.3"/></g>
+          <path d="M20 60 L70 40 L120 34 L180 12" fill="none" stroke="var(--male)" stroke-width="3"/><path d="M20 70 L70 56 L120 44 L180 18" fill="none" stroke="var(--female)" stroke-width="3" stroke-dasharray="6 4"/></svg></span>
+        <h2>Him &amp; her</h2>
+        <p>Both sexes live longer now, but males with CF have stayed ahead. Two figures walk through 40 years of the gap.</p>
+        <span class="status"><span class="seen"></span><span class="go"></span></span>
+      </a></li>
+      <li><a class="panel-card" href="#world" data-go="world" data-chapter="world" style="--accent: var(--seq-4)">
+        <span class="num">STORY 04 · PLACE</span>
+        <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true"><ellipse cx="100" cy="46" rx="80" ry="40" fill="var(--seq-1)" stroke="var(--seq-3)" stroke-width="1.5"/><path d="M40 30 q20 -10 40 4 q10 14 -6 20 q-16 4 -30 -8z" fill="var(--seq-4)"/><path d="M104 22 q26 -6 44 10 q8 16 -14 22 q-24 2 -30 -14z" fill="var(--seq-3)"/><path d="M118 60 q14 -4 22 6 q-4 10 -18 8z" fill="var(--seq-2)"/><circle cx="140" cy="40" r="13" fill="var(--bubble)" stroke="var(--miss)"/><circle cx="76" cy="58" r="7" fill="var(--bubble)" stroke="var(--miss)"/></svg></span>
+        <h2>Around the world</h2>
+        <p>Where CF is found, and where nobody is looking. An interactive map of every country: zoom, search and click.</p>
+        <span class="status"><span class="seen"></span><span class="go"></span></span>
+      </a></li>
+    </ol>
 
-  <footer class="outro">
-    <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement; Arias et al. 2026, <em>United States Life Tables, 2024</em> (CDC National Vital Statistics Reports 75-5).</p>
-  </footer>
+    <p class="takeaway"><strong>The takeaway:</strong> CF has gone from a childhood illness to one people can live with into their sixties, but not equally. Who benefits still depends on your genes, where you live and even your sex.</p>
+  </main>
+
+  <!-- ===================== 01 LONGER LIVES ===================== -->
+  <div id="survival" class="tabpage" role="tabpanel" hidden style="--accent: var(--series-1)">
+    <header class="intro">
+      <p class="eyebrow">Story 01 · Change</p>
+      <h1>Cystic fibrosis through the decades</h1>
+      <p class="dek">How long people with cystic fibrosis are expected to live has more than doubled since 1990. Scroll to see when it happened and why.</p>
+    </header>
+
+    <section class="scrolly">
+      <figure class="graphic">
+        <figcaption class="chart-title">Median predicted survival age, United States (years)</figcaption>
+        <div class="chart" aria-label="Line chart of US median survival age for people with CF by year"></div>
+        <details class="data-table"><summary>Show data</summary></details>
+      </figure>
+      <div class="steps">
+        <article class="step" data-step="0">
+          <p class="kicker">1990</p>
+          <h2>Where the story starts</h2>
+          <p><em>Median predicted survival age</em> is the age past which half of people with CF would be expected to live, based on that year's registry data. It doesn't count future advances in care.</p>
+          <p>In the United States in 1990, it was <strong>29.0 years</strong>.</p>
+        </article>
+        <article class="step" data-step="1">
+          <p class="kicker">1990–2011</p>
+          <h2>Slow, steady progress</h2>
+          <p>For two decades, care could only manage the symptoms of CF, not the faulty CFTR protein behind them. Survival still crept upward.</p>
+          <p>By 2011 the median reached <strong>38.0 years</strong>, a 9.0-year gain over 21 years. That is about half a year for every calendar year. The dashed line joins the two years; the years in between aren't plotted.</p>
+        </article>
+        <article class="step" data-step="2">
+          <p class="kicker">2012–2018</p>
+          <h2>The first modulators</h2>
+          <p>In 2012 the FDA approved <strong>ivacaftor</strong>, the first drug to target the faulty CFTR protein itself rather than only its symptoms. It only worked for gating mutations such as G551D: about <strong>4%</strong> of people with CF at first, later about 6%.</p>
+          <p>Two combinations followed, marked on the axis: <strong>Orkambi</strong> in 2015 and <strong>Symdeko</strong> in 2018. Each was approved for roughly half of people with CF, but their trial benefit was modest: FEV1, a standard lung-function measure, changed by 2.8% and 4.0% compared with placebo (Guo et al., Table 1). Both had list prices above $270,000 a year.</p>
+        </article>
+        <article class="step" data-step="3">
+          <p class="kicker">2012–2018</p>
+          <h2>Gains speed up</h2>
+          <p>Over these six years, median survival rose from 38.6 to <strong>47.5 years</strong>.</p>
+          <p>That 8.9-year gain nearly matches the 9.0 years gained over the 21 years before.</p>
+        </article>
+        <article class="step" data-step="4">
+          <p class="kicker">2019</p>
+          <h2>Trikafta arrives</h2>
+          <p>In 2019 the FDA approved <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta). It works for people with at least one copy of F508del, the most common CF mutation: up to <strong>90%</strong> of people with CF.</p>
+          <p>Its FEV1 change compared with placebo was <strong>13.8%</strong>, more than three times Symdeko's 4.0%. By 2023, about 70% of everyone in the US registry was taking it, at a list price of $311,741 a year.</p>
+        </article>
+        <article class="step" data-step="5">
+          <p class="kicker">2019–2023</p>
+          <h2>The fastest rise yet</h2>
+          <p>Between 2019 and 2023, median survival climbed from 48.5 to <strong>68.0 years</strong>, a 19.5-year gain. That is more than the 18.5 years gained over the 28 years from 1990 to 2018.</p>
+          <p>The rise coincides with Trikafta. The study's authors, funded by its maker Vertex, call the drug the likely driver. Registry data like this, though, can't rule out other improvements in care.</p>
+        </article>
+        <article class="step" data-step="6">
+          <p class="kicker">Pace of change</p>
+          <h2>Roughly 3×, then 10× faster</h2>
+          <p>The numbers along the bottom are <em>rates</em>, not ages: how many years median survival gained per calendar year in each era. They were <strong>0.48</strong> before modulators, <strong>1.72</strong> with the first modulators and <strong>4.79</strong> since Trikafta.</p>
+          <p>Both modulator eras have only a few years of data, so their 95% confidence intervals are wide: 1.10–2.35 and 2.29–7.29.</p>
+        </article>
+        <article class="step" data-step="7">
+          <p class="kicker">Beyond the US</p>
+          <h2>Other countries</h2>
+          <p>Other countries' registries also rose before modulators, but at different speeds and from different starting points. Canada went from 31.9 years in 1990 to <strong>49.7</strong> in 2008–2012, about twice the US pace. Ireland rose from 20.1 in 1986 to 35.2 in 2008, and Australia reached <strong>56.3</strong> in 2016–2020.</p>
+          <p>Japan is far lower: 18.8 in 2012 and 25.2 in 2022. The studies use different methods, and dots covering several years sit at the end of their period, so compare them loosely. Hover over or tap a grey dot for details.</p>
+        </article>
+        <article class="step" data-step="8">
+          <p class="kicker">Compared with everyone</p>
+          <h2>The gap is closing</h2>
+          <p>The orange line is life expectancy at birth for the whole US population. In 1990 it was 75.4 years, <strong>46.4 years</strong> more than the CF median. By 2023 the gap had narrowed to <strong>10.4 years</strong>: 78.4 versus 68.0.</p>
+          <p>The dip in 2020–2021 falls during the COVID-19 pandemic.</p>
+          <p class="note">The CF line is a median and the orange line is an average, so read the gap as approximate.</p>
+        </article>
+        <article class="step" data-step="9">
+          <p class="kicker">Still a gap</p>
+          <h2>Better, but not a cure</h2>
+          <p>That <strong>10.4-year</strong> gap remains. Modulators target the faulty CFTR protein, not the mutation that causes it.</p>
+          <p>CF remains, in Guo et al.'s words, "a condition requiring a lifetime of treatment." Trikafta's US list price is $311,741 a year, and at least 1 in 10 people with CF aren't eligible for it.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="outro">
+      <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement; Arias et al. 2026, <em>United States Life Tables, 2024</em> (CDC National Vital Statistics Reports 75-5).</p>
+      <a class="cta next-tab" href="#genes" data-go="genes">Next: Two copies, one drug →</a>
+    </footer>
+  </div>
+
+  <!-- ===================== 02 TWO COPIES ===================== -->
+  <div id="genes" class="tabpage" role="tabpanel" hidden style="--accent: var(--drug)">
+    <header class="intro">
+      <p class="eyebrow">Story 02 · who a modulator reaches</p>
+      <h1>Two copies, one drug</h1>
+      <p class="dek">Trikafta is said to work for “up to 90%” of people with cystic fibrosis. Whether you're in that 90% depends on the two copies of one gene you inherited, and how likely those copies are to qualify depends on your ancestry.</p>
+      <p class="legend-key" aria-hidden="true">
+        <span><svg width="22" height="28" viewBox="0 0 22 28"><rect x="3" y="3" width="6" height="22" rx="3" class="k-f"/><rect x="13" y="3" width="6" height="22" rx="3" class="k-f"/></svg> F508del copy</span>
+        <span><svg width="22" height="28" viewBox="0 0 22 28"><rect x="3" y="3" width="6" height="22" rx="3" class="k-o"/><rect x="13" y="3" width="6" height="22" rx="3" class="k-o"/></svg> another mutation</span>
+        <span><svg width="22" height="28" viewBox="0 0 22 28"><rect x="3" y="3" width="6" height="22" rx="3" class="k-f"/><rect x="13" y="3" width="6" height="22" rx="3" class="k-o"/><line x1="9" x2="13" y1="14" y2="14" class="k-b"/><circle cx="11" cy="2.5" r="2" class="k-d"/></svg> Trikafta can bind</span>
+      </p>
+    </header>
+
+    <section class="scrolly">
+      <figure class="graphic">
+        <figcaption class="chart-title"></figcaption>
+        <div class="chart" aria-label="Unit chart of 100 people with CF, each drawn as their two CFTR gene copies"></div>
+        <details class="data-table"><summary>Show data</summary></details>
+      </figure>
+      <div class="steps">
+        <article class="step" data-step="0">
+          <p class="kicker">The gene</p>
+          <h2>Everyone with CF has two broken copies</h2>
+          <p>CF is recessive. A person has it only when <strong>both</strong> copies of the CFTR gene, one from each parent, carry a disease-causing mutation.</p>
+          <p>Here are 100 people with CF in the US. Each one is drawn as their two gene copies.</p>
+        </article>
+        <article class="step" data-step="1">
+          <p class="kicker">The common mutation</p>
+          <h2>One mutation dominates</h2>
+          <p>More than 2,000 CFTR mutations are known, but one is far more common than the rest: <strong>F508del</strong>. Across the US it makes up <strong data-v="p:panethnic_us"></strong> of CF gene copies.</p>
+          <p>Dark copies are F508del. Light copies are any other mutation.</p>
+        </article>
+        <article class="step" data-step="2">
+          <p class="kicker">The rule</p>
+          <h2>Trikafta needs just one</h2>
+          <p>Trikafta (elexacaftor/tezacaftor/ivacaftor) works for people with <strong>at least one F508del copy</strong>, whatever the other copy is.</p>
+          <p>That gives <strong data-v="e:panethnic_us"></strong> of these 100 people the small bridge and dot, meaning the drug can bind. That's close to the published “up to 90%”.</p>
+        </article>
+        <article class="step" data-step="3">
+          <p class="kicker">The math</p>
+          <h2>Why two copies help</h2>
+          <p>Think of the two copies as two independent draws. The only way to miss out is for <em>both</em> to be something other than F508del. That's the hatched corner of the square.</p>
+          <p>So eligibility = 1 − (1 − <span data-v="pd:panethnic_us"></span>)² = <strong data-v="ep:panethnic_us"></strong>. With two chances, the eligible share is much bigger than the allele share alone.</p>
+        </article>
+        <article class="step" data-step="4">
+          <p class="kicker">Non-Hispanic white</p>
+          <h2>The group the drug fits best</h2>
+          <p>Among white Americans with CF, F508del is <strong data-v="p:non_hispanic_white"></strong> of copies, so <strong data-v="e:non_hispanic_white"></strong> in 100 are eligible.</p>
+          <p>This is also the group where CF is most common: about 1 in <span data-v="bp:non_hispanic_white"></span> births.</p>
+        </article>
+        <article class="step" data-step="5">
+          <p class="kicker">African American</p>
+          <h2>Fewer than 7 in 10</h2>
+          <p>Among African Americans with CF, F508del is only <strong data-v="p:african_american"></strong> of copies. Squaring the miss rate leaves <strong data-v="n:african_american"></strong> in 100 people with <em>no</em> F508del copy, and no Trikafta.</p>
+        </article>
+        <article class="step" data-step="6">
+          <p class="kicker">Asian American</p>
+          <h2>The rarest, and the least covered</h2>
+          <p>CF is rare in Asian Americans (about 1 in <span data-v="bp:asian_american"></span> births), and F508del is just <strong data-v="p:asian_american"></strong> of their CF copies.</p>
+          <p>Only <strong data-v="e:asian_american"></strong> in 100 qualify. The standard 23-mutation screening panel picks up just <span data-v="panel:asian_american"></span> of their CF copies, and carrier tests catch only <span data-v="det:asian_american"></span> of carriers.</p>
+        </article>
+        <article class="step" data-step="7">
+          <p class="kicker">Ashkenazi Jewish</p>
+          <h2>A different mutation leads</h2>
+          <p>In Ashkenazi Jewish people with CF, the most common copy isn't F508del (<strong data-v="p:ashkenazi_jewish"></strong>) but <strong>W1282X</strong> (<span data-v="w:ashkenazi_jewish"></span>). It's a “stop” mutation: the cell makes no CFTR protein for a modulator to fix.</p>
+          <p>Barely half qualify: <strong data-v="e:ashkenazi_jewish"></strong> in 100.</p>
+        </article>
+        <article class="step" data-step="8">
+          <p class="kicker">Beyond eligibility</p>
+          <h2>And worldwide, most never get it</h2>
+          <p>Eligibility is only the first barrier. Of an estimated <strong data-v="world:total"></strong> people with CF worldwide in 2020, about <strong data-v="world:und"></strong> in 100 had never been diagnosed.</p>
+          <p>Only <strong data-v="world:trk"></strong> in 100 were taking Trikafta at the end of 2020, almost all in the US and Europe, at a US list price of <span data-v="price"></span> a year.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="explore">
+      <div class="explore-text">
+        <p class="eyebrow">Try it</p>
+        <h2>Pick an ancestry</h2>
+        <p>The grid and the square update together. Hover over (or tap) a person to see their two copies.</p>
+        <p class="note">Each group's 100 people are an expected split, not a sample. Rounding can shift a count by 1.</p>
+      </div>
+      <figure class="graphic">
+        <figcaption class="chart-title"></figcaption>
+        <div class="chart" aria-label="Interactive unit chart and genotype square by ancestry"></div>
+      </figure>
+    </section>
+
+    <section class="explore compare-section">
+      <div class="explore-text">
+        <p class="eyebrow">All together</p>
+        <h2>“90%” is an average, not a promise</h2>
+        <p>Hollow dots: the share of CF gene copies that are F508del. Filled dots: the share of people who are eligible. Two copies stretch every group to the right, but the groups end up far apart.</p>
+        <p>Eligibility runs from <strong data-v="ep:non_hispanic_white"></strong> down to <strong data-v="ep:ashkenazi_jewish"></strong>. The chance of being left out goes from about 1 in <span data-v="oneIn:non_hispanic_white"></span> to nearly 1 in <span data-v="oneIn:ashkenazi_jewish"></span>.</p>
+      </div>
+      <figure class="graphic">
+        <figcaption class="chart-title"></figcaption>
+        <div class="chart" aria-label="Dot chart comparing the F508del share of CF gene copies with the share of people eligible for Trikafta, by ancestry"></div>
+      </figure>
+    </section>
+
+    <footer class="outro">
+      <h2>How this was made</h2>
+      <p><strong>Data used</strong> (all in <code>data/</code>):</p>
+      <ul>
+        <li><code>cftr_mutation_frequency.csv</code> (Brennan 2016, Table 2): F508del, W1282X and the other ACMG-panel mutations as a % of CF gene copies, by ancestry. This drives the grid, the square and the comparison chart.</li>
+        <li><code>carrier_risk_by_ancestry.csv</code> (Brennan 2016, Table 3): birth prevalence and carrier-test detection rate.</li>
+        <li><code>cftr_modulators.csv</code> (Guo 2022 Table 1, Rubin 2025): Trikafta's eligibility rule (“at least one F508del”), the published 90% figure and the list price.</li>
+        <li><code>global_cascade_2020.csv</code> (Guo 2022): estimated, diagnosed and treated people worldwide.</li>
+      </ul>
+      <p><strong>Method.</strong> Eligibility is <em>derived</em>: it is not printed in any source. If <em>p</em> is a group's F508del share of CF gene copies and the two copies are independent (Hardy–Weinberg), the share of people with at least one F508del copy is 1 − (1 − <em>p</em>)². As a check, the pan-ethnic US value comes out at 88.6%, against the published “up to 90%”.</p>
+      <p><strong>Caveats.</strong> The ancestry groups are US groups from 2016 data. Marriage within a community can make the two copies less independent than this model assumes. The FDA has since extended Trikafta to some rarer non-F508del mutations, which this data set doesn't cover, so read the figures as F508del-rule eligibility. The worldwide figures are for 2020.</p>
+      <a class="cta next-tab" href="#gap" data-go="gap">Next: Him &amp; her →</a>
+    </footer>
+  </div>
+
+  <!-- ===================== 03 HIM & HER ===================== -->
+  <div id="gap" class="tabpage" role="tabpanel" hidden style="--accent: var(--gap)">
+    <header class="intro">
+      <p class="eyebrow">Story 03 · Cystic fibrosis · United States, 1984–2024</p>
+      <h1>The survival gap between the sexes is closing</h1>
+      <p class="dek">People with CF are living decades longer than they did in the 1980s, and males have stayed ahead almost every year. Scroll through four decades with a man and a woman whose heights are the median ages they're expected to reach.</p>
+      <p class="key" aria-hidden="true">
+        <span><svg data-fig="male"></svg><i class="lk"></i>Male</span>
+        <span><svg data-fig="female"></svg><i class="lk female"></i>Female</span>
+        <span><i class="k gap"></i>The gap (years)</span>
+      </p>
+    </header>
+
+    <section class="scrolly">
+      <figure class="graphic">
+        <figcaption class="chart-title"></figcaption>
+        <div class="chart" aria-label="Line chart of US median survival age with CF for males and females, 1984 to 2024, with two figures whose heights show each year's values"></div>
+        <details class="data-table"><summary>Show data</summary></details>
+      </figure>
+      <div class="steps">
+        <article class="step" data-step="0">
+          <p class="kicker">How to read it</p>
+          <h2>How tall = how long</h2>
+          <p>A man and a woman stand on the timeline. Each figure's height is the median survival age for people of that sex with CF that year, so the taller figure is expected to live longer.</p>
+          <p>As you scroll, they walk forward in time. The male line (solid) and female line (dashed) grow behind them and run through their heads. The orange bar is the gap.</p>
+        </article>
+        <article class="step" data-step="1">
+          <p class="kicker"><span data-v="first"></span></p>
+          <h2>Where it starts</h2>
+          <p>In <span data-v="first"></span>, median survival was <strong data-v="m:1984"></strong> for males with CF and <strong data-v="f:1984"></strong> for females.</p>
+          <p>Neither was expected to reach 30, and the man already stands <strong data-v="g:1984"></strong> years taller.</p>
+        </article>
+        <article class="step" data-step="2">
+          <p class="kicker">1989</p>
+          <h2>Males pull away</h2>
+          <p>By 1989 males had jumped to <strong data-v="m:1989"></strong>, while females reached <strong data-v="f:1989"></strong>.</p>
+          <p>The gap more than doubled, to <strong data-v="g:1989"></strong> years.</p>
+        </article>
+        <article class="step" data-step="3">
+          <p class="kicker">1994</p>
+          <h2>Almost level</h2>
+          <p>Then the male figure fell back while the female one kept rising. In 1994 they nearly met: <strong data-v="m:1994"></strong> vs <strong data-v="f:1994"></strong>.</p>
+          <p>A gap of just <strong data-v="g:1994"></strong> years, but it didn't last.</p>
+        </article>
+        <article class="step" data-step="4">
+          <p class="kicker">2005</p>
+          <h2>Climbing together</h2>
+          <p>Through the late 1990s and early 2000s both figures grew steadily. By 2005, males reached <strong data-v="m:2005"></strong> and females <strong data-v="f:2005"></strong>.</p>
+          <p>A <strong data-v="g:2005"></strong>-year gap, and both now past 39.</p>
+        </article>
+        <article class="step" data-step="5">
+          <p class="kicker">2009</p>
+          <h2>The gap reopens</h2>
+          <p>Male survival kept climbing, to <strong data-v="m:2009"></strong>. Female survival dropped back to <strong data-v="f:2009"></strong>.</p>
+          <p>The gap jumped to <strong data-v="g:2009"></strong> years and stayed wide for more than a decade.</p>
+        </article>
+        <article class="step" data-step="6">
+          <p class="kicker"><span data-v="peakYear"></span></p>
+          <h2>The widest gap</h2>
+          <p>In <span data-v="peakYear"></span> the man stands at <strong data-v="m:2018"></strong> and the woman at <strong data-v="f:2018"></strong>: a gap of <strong data-v="peak"></strong> years, the largest in four decades.</p>
+          <p>From 2009 to 2021 the gap averaged <strong data-v="avg"></strong> years.</p>
+        </article>
+        <article class="step" data-step="7">
+          <p class="kicker">2022</p>
+          <h2>After Trikafta</h2>
+          <p>Trikafta, the triple-combination modulator, was approved in the US in <strong data-v="trikafta"></strong>. By 2022, female survival had leapt to <strong data-v="f:2022"></strong>, close behind males at <strong data-v="m:2022"></strong>.</p>
+          <p>The gap fell to <strong data-v="g:2022"></strong> years.</p>
+        </article>
+        <article class="step" data-step="8">
+          <p class="kicker">2023</p>
+          <h2>Nearly the same height</h2>
+          <p>In 2023: <strong data-v="m:2023"></strong> for males, <strong data-v="f:2023"></strong> for females.</p>
+          <p>A gap of <strong data-v="g:2023"></strong> years, the smallest on record here.</p>
+        </article>
+        <article class="step" data-step="9">
+          <p class="kicker"><span data-v="last"></span></p>
+          <h2>Closing, not closed</h2>
+          <p>In <span data-v="last"></span>, median survival reached <strong data-v="m:2024"></strong> for males and <strong data-v="f:2024"></strong> for females.</p>
+          <p>The gap widened again to <strong data-v="g:2024"></strong> years. One year isn't a trend, but it's a reminder that the gap hasn't simply disappeared.</p>
+        </article>
+        <article class="step" data-step="10">
+          <p class="kicker">1984–2024</p>
+          <h2>Forty years at once</h2>
+          <p>Since 1984, median survival rose by <strong data-v="rise"></strong> years for males and females respectively.</p>
+          <p>The gap averaged <strong data-v="avg"></strong> years from 2009 to 2021. In the three years after Trikafta it was <strong data-v="late"></strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="outro">
+      <h2>About this story</h2>
+      <p><strong>Data used</strong>: <code>us_median_survival_by_sex_digitized.csv</code>, US median survival age with CF by sex for 1984–2024. The values were read off a reference chart supplied by the team ("The CF survival gap between the sexes is closing"). The original source of that chart is not yet confirmed. The Trikafta approval year comes from <code>cftr_modulators.csv</code>.</p>
+      <p><strong>Caveats.</strong> Only the labelled values (2018, 2022, 2023 and 2024, and the 2009–21 average gap of 8.3) are exact. Every other year was measured from the chart's pixels and may be off by about 0.3 years, so treat small year-to-year changes with care; the "Value" column in "Show data" marks which is which. The reference chart marks Trikafta at 2020, while our modulator data gives 2019 for US approval. The figures are pictograms: only their height carries data.</p>
+      <a class="cta next-tab" href="#world" data-go="world">Next: Around the world →</a>
+    </footer>
+  </div>
+
+  <!-- ===================== 04 AROUND THE WORLD ===================== -->
+  <div id="world" class="tabpage" role="tabpanel" hidden style="--accent: var(--seq-4)">
+    <header class="intro">
+      <p class="eyebrow">Story 04 · Cystic fibrosis · the world in 2020</p>
+      <h1>Where CF is found, and where it isn't looked for</h1>
+      <p class="dek">An estimated <strong data-v="total"></strong> people live with CF, but only <strong data-v="diagnosed"></strong> have been diagnosed. The color shows how many diagnosed patients each country reports per 10,000 people. Red bubbles show estimated people who have never been diagnosed. <strong data-v="nodata"></strong> of the 158 countries studied had no data at all.</p>
+    </header>
+
+    <section class="atlas">
+      <figure class="graphic map-graphic">
+        <div class="map-bar">
+          <label class="search">
+            <span class="visually-hidden">Find a country</span>
+            <input type="search" list="country-list" placeholder="Find a country…" autocomplete="off">
+            <datalist id="country-list"></datalist>
+          </label>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="reset">Reset</button>
+          </div>
+        </div>
+        <div class="chart" aria-label="World map of diagnosed CF prevalence by country, with bubbles for estimated undiagnosed people"></div>
+        <div class="map-legend" aria-hidden="true"></div>
+      </figure>
+      <aside class="panel" aria-live="polite"></aside>
+    </section>
+
+    <footer class="outro">
+      <h2>About this map</h2>
+      <p><strong>Data used</strong> (all in <code>data/</code>, from Guo et al. 2022 and its supplement):</p>
+      <ul>
+        <li><code>diagnosed_by_country.csv</code>: diagnosed patients, 2018 population, prevalence per 10,000 and data source for all 158 countries. This drives the colors.</li>
+        <li><code>total_estimate_by_country.csv</code>: total estimate (low / central / high), % diagnosed and registry coverage for 49 countries. This drives the bubbles, using undiagnosed = total estimate − diagnosed.</li>
+        <li><code>global_cascade_2020.csv</code> and <code>elx_tez_iva_access_calc_2020.csv</code>: the world totals and the Trikafta figures, which exist only for the US and for Europe as a whole.</li>
+        <li><code>diagnosed_by_region_2020.csv</code>: the continent totals in the side panel.</li>
+      </ul>
+      <p><strong>Caveats.</strong> A low prevalence can mean CF is rare there <em>or</em> that it goes undiagnosed; this data can't tell the two apart. Only 49 countries have an undiagnosed estimate, so missing bubbles don't mean nobody is undiagnosed. Diagnosed counts come from registries, published studies or individual CF experts, and the side panel says which. Map shapes come from Natural Earth via <code>world-atlas</code>. Borders are shown for orientation only.</p>
+      <a class="cta next-tab" href="#home" data-go="home">Back to the storyboard →</a>
+    </footer>
+  </div>
 
   <div class="tooltip" role="status" aria-live="polite" hidden></div>
 </body>

@@ -1,0 +1,60 @@
+/* Tab 3 (the sex gap), scoped to #gap. Tokens live in app.css. */
+#gap .key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font: 12px var(--mono); color: var(--text-secondary); }
+#gap .key span { display: inline-flex; align-items: center; gap: 7px; }
+#gap .key svg { width: 10px; height: 30px; }
+#gap .key .lk { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid var(--male); }
+#gap .key .lk.female { border-top-style: dashed; border-color: var(--female); }
+#gap .k.gap { width: 6px; height: 16px; border-radius: 3px; background: var(--gap); }
+#gap .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+#gap .readout b { white-space: nowrap; }
+#gap .readout b { font: 700 28px var(--mono); color: var(--gap); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#gap .readout span { font: 12px var(--mono); color: var(--text-secondary); }
+#gap .row-title { fill: var(--text-primary); font: 700 13px var(--mono); }
+#gap .row-sub { fill: var(--text-muted); font: 11px var(--mono); }
+#gap .gap-label { fill: var(--gap); font: 700 15px var(--mono); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+#gap .gap-bar { fill: var(--gap); }
+#gap .axis-title { fill: var(--text-muted); font: 11px var(--mono); }
+#gap .ground { stroke: var(--text-secondary); stroke-width: 1.5; }
+#gap .fig { cursor: pointer; }
+#gap .fig:focus { outline: none; }
+#gap .fig:focus-visible .body { stroke: var(--text-primary); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#gap .fig.male .body { filter: drop-shadow(0 6px 10px rgba(47, 109, 179, .18)); }
+#gap .fig.female .body { filter: drop-shadow(0 6px 10px rgba(178, 69, 126, .18)); }
+#gap .fig.ghost .body { filter: none; }
+#gap .fig-val { font: 700 14px var(--mono); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+#gap .fig-val.male { fill: var(--male); }
+#gap .fig-val.female { fill: var(--female); }
+#gap .mark { stroke-width: 1.2; stroke-dasharray: 2 3; }
+#gap .mark.male { stroke: var(--male); }
+#gap .mark.female { stroke: var(--female); }
+#gap .question { fill: var(--text-secondary); font: 700 34px var(--mono); }
+#gap .line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+#gap .line.male { stroke: var(--male); }
+#gap .line.female { stroke: var(--female); stroke-dasharray: 7 5; }
+#gap .line.overall { stroke: var(--text-secondary); stroke-width: 2.2; }
+#gap .halo { fill: none; stroke: var(--surface); stroke-width: 7; stroke-linejoin: round; opacity: .85; }
+#gap .series-label { fill: var(--text-primary); font: 600 12px var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+#gap .dot.male { fill: var(--male); stroke: var(--surface); stroke-width: 1.5; }
+#gap .dot.female { fill: var(--surface); stroke: var(--female); stroke-width: 2; }
+#gap .mini-gap { fill: var(--gap); }
+#gap .pair { cursor: pointer; }
+#gap .pair:focus { outline: none; }
+#gap .pair:focus-visible .dot { stroke: var(--text-primary); }
+#gap .cursor { stroke: var(--gap); stroke-width: 1.5; stroke-dasharray: 2 3; }
+#gap .cursor-label { fill: var(--gap); font: 700 12px var(--mono); }
+#gap .unknown-label { fill: var(--text-secondary); font: 600 12px var(--mono); }
+#gap .marker-label { fill: var(--text-primary); font: 600 11px var(--mono); }
+@media (max-width: 767px) {
+#gap .readout b { font-size: 22px; }
+}
+#gap .year-gap { fill: var(--gap-soft); }
+#gap .year-gap.hl { fill: var(--gap); }
+#gap .dot { stroke-width: 1.2; }
+#gap .marker { stroke: var(--text-primary); stroke-dasharray: 2 3; }
+#gap .end-label { font: 700 13px var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+#gap .end-label.male { fill: var(--male); }
+#gap .end-label.female { fill: var(--female); }
+#gap .callout { stroke: var(--text-primary); stroke-width: 1; }
+#gap .callout-label, #gap .bracket-label { fill: var(--text-primary); font: 12px var(--mono); }
+#gap .bracket-label.strong { font-weight: 700; }
+#gap .bracket { fill: none; stroke: var(--text-primary); stroke-width: 1.2; }

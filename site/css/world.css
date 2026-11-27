@@ -1,0 +1,55 @@
+/* Tab 4 (the world map), scoped to #world. Tokens live in app.css. */
+#world .map-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+#world .search input { font: 13px var(--mono); color: var(--text-primary); background: var(--page); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; width: 220px; max-width: 60vw; }
+#world .search input:focus-visible { outline: 2px solid var(--drug); outline-offset: 1px; }
+#world .zoom { display: flex; gap: 4px; }
+#world .zoom button { font: 13px var(--mono); color: var(--text-secondary); background: transparent; cursor: pointer; border: 1px solid var(--border); border-radius: 999px; min-width: 32px; padding: 5px 10px; }
+#world .zoom button:hover { background: var(--band); color: var(--text-primary); }
+#world .zoom button:focus-visible { outline: 2px solid var(--drug); outline-offset: 2px; }
+#world .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#world .map-graphic .chart { overflow: hidden; border-radius: 8px; }
+#world .map-graphic .chart svg { overflow: hidden; cursor: grab; touch-action: none; }
+#world .map-graphic .chart svg:active { cursor: grabbing; }
+#world .sphere { fill: var(--surface); }
+#world .graticule { fill: none; stroke: var(--grid); stroke-width: .5; vector-effect: non-scaling-stroke; }
+#world .country { stroke: var(--border-line); stroke-width: .5; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity .2s; }
+#world .country:focus { outline: none; }
+#world .country.is-selected { stroke: var(--text-primary); stroke-width: 2; }
+#world .country.is-hover { stroke: var(--text-primary); stroke-width: 1.2; }
+#world .bubble { fill: var(--bubble); stroke: var(--miss); vector-effect: non-scaling-stroke; stroke-width: 1; cursor: pointer; }
+#world .bubble-label { fill: var(--text-primary); font: 600 11px var(--mono); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+#world .map-legend { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; font: 11px var(--mono); color: var(--text-secondary); margin-top: 8px; }
+#world .map-legend .lg-title { display: block; color: var(--text-primary); font-weight: 600; margin-bottom: 4px; }
+#world .map-legend .ramp { display: flex; }
+#world .map-legend .ramp span { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 52px; }
+#world .map-legend .ramp i { display: block; width: 100%; height: 10px; }
+#world .map-legend .chip { display: inline-flex; align-items: center; gap: 6px; }
+#world .map-legend svg { display: block; overflow: visible; }
+#world .panel { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-size: 14px; max-height: calc(100vh - 32px); overflow: auto; }
+#world .panel h2 { font: 700 22px/1.15 var(--mono); letter-spacing: -0.02em; margin: 0 0 4px; }
+#world .panel .where { font: 12px var(--mono); color: var(--text-muted); margin: 0 0 14px; text-transform: uppercase; letter-spacing: .06em; }
+#world .panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0 0 14px; }
+#world .panel dt { color: var(--text-secondary); }
+#world .panel dd { margin: 0; text-align: right; font: 600 14px var(--mono); font-variant-numeric: tabular-nums; }
+#world .panel .section { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--drug); margin: 16px 0 8px; }
+#world .panel .note { font-size: 13px; color: var(--text-secondary); margin: 8px 0 0; }
+#world .panel .bar { height: 10px; border-radius: 5px; background: var(--band); overflow: hidden; display: flex; margin: 4px 0 2px; }
+#world .panel .bar i { display: block; height: 100%; }
+#world .panel .bar-key { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--text-muted); }
+#world .panel .back { font: 12px var(--mono); color: var(--drug); background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 10px; }
+#world .panel .regions { display: grid; gap: 6px; }
+#world .panel .region-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+#world .panel .region-row .track { height: 8px; background: var(--band); border-radius: 4px; overflow: hidden; }
+#world .panel .region-row .track i { display: block; height: 100%; background: var(--seq-4); }
+#world .panel .region-row b { font: 600 12px var(--mono); font-variant-numeric: tabular-nums; }
+#world .panel .src { display: inline-block; font: 600 11px var(--mono); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+@media (max-width: 900px) {
+#world .panel { position: static; max-height: none; }
+}
+/* inside the tabbed app: the panel sticks below the top bar */
+#world .map-graphic { height: min(calc(96vh - var(--bar-h)), 760px); min-height: 460px; padding: 12px; }
+#world .panel { top: calc(var(--bar-h) + 2vh); max-height: calc(100vh - var(--bar-h) - 32px); }
+@media (max-width: 900px) {
+  #world .map-graphic { height: 62vh; min-height: 380px; }
+  #world .panel { max-height: none; }
+}

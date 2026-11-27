@@ -27,6 +27,7 @@ Tidy CSVs transcribed from the papers and reports in `../Sources/`. Every row ha
 | `us_survival_regression_by_era.csv` | Rubin 2025 p.373 | Yearly gain in US median survival age, by modulator era, with 95% CI |
 | `median_survival_age_by_study.csv` | Rubin 2025 Table 1 | Median survival age from 10 cited studies across 6 countries |
 | `median_age_at_death_by_study.csv` | Rubin 2025 Table 2 (+ text) | Median age at death from 15 cited studies, with IQR or range |
+| `us_median_survival_by_sex_digitized.csv` | Reference chart supplied by the team (source not yet confirmed) | US median survival age by sex, 1984–2024. Read off the chart; only 2018, 2022, 2023 and 2024 are labelled exactly (`value_type`), other years about ±0.3 years |
 | `us_life_expectancy.csv` | Arias 2026 (CDC NVSR 75-5) Table 19 | Life expectancy at birth for the whole US population (all races and origins, both sexes), every year 1985–2024 |
 | `cftr_mutation_frequency.csv` | Brennan 2016 Table 2 | Frequencies of the 23 ACMG-panel CFTR mutations by ancestry group (long format) |
 | `carrier_risk_by_ancestry.csv` | Brennan 2016 Table 3 | Birth prevalence, carrier risk and residual risk after a negative screen |

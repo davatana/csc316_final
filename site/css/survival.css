@@ -1,0 +1,13 @@
+/* Tab 1 (from the original site/style.css): chart labels and legend. */
+#survival .axis-title { fill: var(--text-secondary); font: 12px var(--font); }
+#survival .annotation { fill: var(--text-secondary); font: 12px var(--font); }
+#survival .value-label { fill: var(--text-primary); font: 600 13px var(--font); font-variant-numeric: tabular-nums; }
+#survival .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; line-height: 1.4; color: var(--text-primary); margin-top: 8px; min-height: 20px; }
+#survival .legend span { display: inline-flex; align-items: center; gap: 6px; }
+#survival .legend .legend-note { color: var(--text-secondary); flex-basis: 100%; }
+#survival .chart svg [tabindex]:focus { outline: none; }
+#survival .chart svg circle[tabindex]:focus-visible { stroke: var(--text-primary); stroke-width: 3; }
+#survival .legend i { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+@media (max-width: 767px) {
+#survival .legend { gap: 4px 12px; font-size: 13px; }
+}
