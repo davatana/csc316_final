@@ -12,6 +12,10 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765/site/
 
+## GitHub Pages
+
+The site is static (no build step) and is published straight from the `main` branch, repo root: https://davatana.github.io/csc316_final/ (the root `index.html` forwards to `site/`, keeping any `#tab`). `.nojekyll` tells Pages to serve the files as they are. Keep every path relative (`../data/...`, `css/...`) and match file-name case exactly, since Pages is case-sensitive.
+
 ## Layout
 
 - `site/` is the main app, "The world of CF": one page with a storyboard home and four tabs. Each tab is one of the stories with its own scrollytelling (chart pinned, steps scroll past): 01 Longer lives (US survival since 1990), 02 Two copies (Trikafta eligibility by ancestry), 03 Him & her (the male/female survival gap, 1984–2024), 04 Around the world (an interactive map of every country). The address links straight to a tab (`#survival`, `#genes`, `#gap`, `#world`).
