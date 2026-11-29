@@ -1,0 +1,44 @@
+/* Landing (top of #home): scroll from a person, into their lungs, out to the four stories.
+   js/landing.js positions everything for each frame; this file holds the looks.
+   The art's colours are mixed from the shared tokens in app.css, so they follow the theme. */
+.landing {
+  --stage-h: calc(100svh - var(--bar-h));
+  --body: color-mix(in srgb, var(--text-primary) 9%, var(--page));
+  --lung: color-mix(in srgb, var(--miss) 24%, var(--surface));
+  --lung-sick: color-mix(in srgb, var(--miss) 42%, var(--surface));
+  --lung-edge: color-mix(in srgb, var(--miss) 80%, var(--text-primary));
+  --airway: color-mix(in srgb, var(--miss) 55%, var(--text-primary));
+  position: relative;
+}
+
+/* The stage is pinned under the top bar; three empty .step spacers scroll past it. */
+.landing-stage { position: sticky; top: var(--bar-h); height: var(--stage-h); overflow: hidden; }
+.landing-steps { margin-top: calc(-1 * var(--stage-h)); pointer-events: none; }
+.landing .step, .landing .step:first-child { height: 100svh; min-height: 0; margin: 0; padding: 0; opacity: 1; background: none; border: 0; box-shadow: none; }
+
+/* ---- art */
+.landing-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.landing .zoom { transform-box: view-box; transform-origin: 0 0; }
+.landing .torso { fill: url(#landing-fade); }
+.landing .neck, .landing .head { fill: var(--body); }
+.landing .lobe { fill: var(--lung); stroke: var(--lung-edge); stroke-width: 1.4; stroke-linejoin: round; }
+.landing .wall, .landing .lumen, .landing .mucus { fill: none; stroke-linecap: round; }
+.landing .wall { stroke: var(--airway); stroke-width: 5; }
+.landing .lumen { stroke: var(--surface); stroke-width: 2.2; }
+.landing .mucus { stroke: var(--mucus); stroke-width: 0; stroke-dasharray: 4 3; }
+.landing .trachea .wall { stroke-width: 9; }
+.landing .trachea .lumen { stroke-width: 4.6; }
+.landing .blob { fill: var(--mucus); transform-box: fill-box; transform-origin: center; transform: scale(0); }
+
+/* ---- captions: one per frame, positioned by landing.js */
+.landing-cap { position: absolute; margin: 0; }
+.landing-cap.is-side { transform: translateY(-50%); }
+.landing-cap.is-center { text-align: center; }
+.landing-cap h1 { font: 700 clamp(38px, 6vw, 72px)/1 var(--mono); letter-spacing: -0.04em; margin: 0 0 .3em; }
+.landing-cap h1 em { font-style: normal; color: var(--drug); }
+.landing-cap h2 { font: 700 clamp(24px, 2.8vw, 34px)/1.15 var(--mono); letter-spacing: -0.02em; margin: 0 0 .4em; }
+.landing-cap p { margin: 0 0 .8em; }
+.landing-cap .dek { margin-bottom: 16px; }
+.landing-key { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--text-secondary); }
+.landing-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--mucus); }
+.landing-cap:not([data-cap="0"]) { visibility: hidden; }

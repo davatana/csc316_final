@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/survival.css">
   <link rel="stylesheet" href="css/gap.css">
   <link rel="stylesheet" href="css/world.css">
+  <link rel="stylesheet" href="css/landing.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <script type="module" src="js/main.js"></script>
@@ -32,13 +33,36 @@
 
   <!-- ===================== STORYBOARD ===================== -->
   <main id="home" class="home" role="tabpanel" hidden>
-    <div class="hero">
-      <p class="eyebrow">Cystic fibrosis · four stories</p>
-      <h1>The world of <em>CF</em></h1>
-      <p class="dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Four stories about that change, and about who it has left behind. Pick one and scroll.</p>
-      <a class="cta" href="#survival" data-go="survival">Start with story 1 →</a>
-    </div>
+    <!-- Landing: scroll from a person, into their lungs, out to the four stories (js/landing.js, css/landing.css).
+         The art and story bubbles are drawn by landing.js; the caption text below is the place to edit wording. -->
+    <section class="landing" aria-labelledby="landing-title">
+      <div class="landing-stage">
+        <div class="landing-cap" data-cap="0">
+          <p class="eyebrow">Cystic fibrosis · four stories</p>
+          <h1 id="landing-title">The world of <em>CF</em></h1>
+          <p class="dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Scroll to see what it does, then pick a story.</p>
+        </div>
+        <div class="landing-cap" data-cap="1">
+          <p class="eyebrow">What CF does</p>
+          <h2>Thick mucus clogs the lungs</h2>
+          <p>CF is a genetic disease. A faulty gene makes mucus thick and sticky, so it clogs the airways and traps germs, which leads to repeated lung infections.</p>
+          <p class="landing-key"><i></i>mucus building up in the airways</p>
+        </div>
+        <div class="landing-cap" data-cap="2">
+          <p class="eyebrow">Four stories</p>
+          <h2>Pick a story</h2>
+          <p>Each one follows a different part of how CF changed, and for whom.</p>
+        </div>
+      </div>
+      <div class="landing-steps">
+        <div class="step" data-step="0"></div>
+        <div class="step" data-step="1"></div>
+        <div class="step" data-step="2"></div>
+      </div>
+    </section>
 
+    <div class="home-board">
+    <h2 class="board-title">All four stories</h2>
     <ol class="board">
       <li><a class="panel-card" href="#survival" data-go="survival" data-chapter="survival" style="--accent: var(--series-1)">
         <span class="num">STORY 01 · CHANGE</span>
@@ -77,6 +101,7 @@
     </ol>
 
     <p class="takeaway"><strong>The takeaway:</strong> CF has gone from a childhood illness to one people can live with into their sixties, but not equally. Who benefits still depends on your genes, where you live and even your sex.</p>
+    </div>
   </main>
 
   <!-- ===================== 01 LONGER LIVES ===================== -->

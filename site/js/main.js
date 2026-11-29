@@ -6,6 +6,7 @@ import * as survival from "./chapters/survival.js";
 import * as genes from "./chapters/genes.js";
 import * as gap from "./chapters/gap.js";
 import * as world from "./chapters/world.js";
+import { initLanding } from "./landing.js";
 
 const DATA = "../data/";
 const CHAPTERS = { survival, genes, gap, world };
@@ -78,6 +79,8 @@ function go(id) {
   window.scrollTo(0, 0);
   requestAnimationFrame(() => window.scrollTo(0, 0));
 }
+
+initLanding(pages.get("home"));
 
 tabs.forEach((t) => t.addEventListener("click", () => go(t.dataset.tab)));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.go); }));
