@@ -61,10 +61,11 @@ export function onResize(el, fn) {
   }).observe(el);
 }
 
-// Scrollytelling: calls onStep(i) whenever a different `.step` (with data-step="i") crosses the
-// trigger line, and marks it `.is-active`. The line sits mid-screen on wide layouts and lower on
+// Scrollytelling: calls onStep(i, animate) whenever a different `.step` (with data-step="i") crosses
+// the trigger line, and marks it `.is-active`. The line sits mid-screen on wide layouts and lower on
 // phones, where the pinned chart covers the top of the screen. Returns goTo(i), which scrolls the
-// page so step i sits on the trigger line (the observer then updates the chart as usual).
+// page so step i sits on the trigger line (the observer then updates the chart as usual), and
+// reset(), which puts the section back on step 0 without animating.
 const PHONE = "(max-width: 767px)";
 const triggerLine = () => (window.matchMedia(PHONE).matches ? 0.8 : 0.5);
 
@@ -72,11 +73,11 @@ export function scrollSteps(container, onStep) {
   const steps = [...container.querySelectorAll(".step")];
   steps.forEach((s) => (s.tabIndex = -1));  // so navigation can move keyboard focus to the step's text
   let active = -1;
-  function activate(i) {
+  function activate(i, animate = true) {
     if (i === active) return;
     active = i;
     steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
-    onStep(i);
+    onStep(i, animate);
   }
 
   let observer;
@@ -90,7 +91,14 @@ export function scrollSteps(container, onStep) {
   }
   observe();
   window.matchMedia(PHONE).addEventListener("change", observe);
-  activate(0);
+  activate(0, false);
+
+  // When a tab is entered again the page is back at the top, but no step crosses the trigger line
+  // there, so the observer never fires and the chart would keep whatever step it was left on.
+  function reset() {
+    active = -1;
+    activate(0, false);
+  }
 
   function goTo(i) {
     const step = steps[Math.max(0, Math.min(steps.length - 1, i))];
@@ -101,7 +109,7 @@ export function scrollSteps(container, onStep) {
     window.scrollTo({ top: window.scrollY + offset, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     step.focus({ preventScroll: true });
   }
-  return { goTo, count: steps.length };
+  return { goTo, reset, count: steps.length };
 }
 
 // Step navigation: replay, one dot per step, a counter and skip-to-end. Each control scrolls to its

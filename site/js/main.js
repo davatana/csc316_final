@@ -21,6 +21,7 @@ const visited = new Set(store.get("visited", []));
 const tabs = [...document.querySelectorAll(".tab")];
 const pages = new Map(IDS.map((id) => [id, document.getElementById(id)]));
 const loaded = new Set();
+const resets = new Map();   // tab id → puts its scroll-driven story back on step 0
 
 function refreshVisited() {
   tabs.forEach((t) => t.classList.toggle("visited", visited.has(t.dataset.tab)));
@@ -43,15 +44,14 @@ async function load(id) {
     const section = root.querySelector(".scrolly");
     if (section && api.onStep) {
       let nav;
-      let first = true;
-      const scroller = scrollSteps(section, (i) => {
+      const scroller = scrollSteps(section, (i, animate) => {
         hideTooltip();
-        api.onStep(i, !first);
-        first = false;
+        api.onStep(i, animate);
         nav?.set(i);
       });
       nav = stepNav(section, scroller);
       nav.set(0);
+      resets.set(id, scroller.reset);
     }
   } catch (err) {
     console.error(err);
@@ -75,12 +75,14 @@ function go(id) {
   const label = tabs.find((t) => t.dataset.tab === id)?.querySelector(".label").textContent;
   document.title = id === "home" ? "The world of CF" : `The world of CF · ${label}`;
   if (location.hash.slice(1) !== id) history.replaceState(null, "", `#${id}`);
-  // Every tab starts at its top, with the story's first step.
+  // Every tab starts at its top, with the story's first step (not the step it was left on).
   window.scrollTo(0, 0);
   requestAnimationFrame(() => window.scrollTo(0, 0));
+  resets.get(id)?.();
 }
 
-initLanding(pages.get("home"));
+const landing = initLanding(pages.get("home"), { onSelect: go });
+resets.set("home", landing.reset);
 
 tabs.forEach((t) => t.addEventListener("click", () => go(t.dataset.tab)));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.go); }));

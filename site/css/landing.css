@@ -49,6 +49,33 @@
 .landing[data-frame="1"] .leader { stroke-dashoffset: 0; transition: stroke-dashoffset .8s var(--ease) 1.2s; }
 .landing[data-frame="1"] .leader-dot { opacity: 1; transition: opacity .3s ease 1.9s; }
 
+/* Frame 2 → 3: the lines to the stories draw on, one after another. */
+.landing .conn { fill: none; stroke: color-mix(in srgb, var(--b-accent) 75%, var(--text-muted)); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
+.landing[data-frame="2"] .conn { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(.5s + var(--i) * .15s); }
+.landing.is-portrait .conn { display: none; }
+
+/* ---- story bubbles: real links, positioned by landing.js, shown only in frame 3 */
+.landing-stories { position: absolute; inset: 0; pointer-events: none; }
+.story-bubble {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 12px; text-align: center; text-decoration: none; color: var(--text-primary);
+  background: var(--surface); border: 2px solid var(--b-accent); border-radius: 50%; box-shadow: var(--shadow);
+  pointer-events: auto; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: scale(.6);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s, background-color .2s ease, box-shadow .2s ease;
+}
+.landing[data-frame="2"] .story-bubble {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .45s ease calc(.6s + var(--i) * .15s), transform .55s cubic-bezier(.34, 1.56, .64, 1) calc(.6s + var(--i) * .15s), visibility 0s, background-color .2s ease, box-shadow .2s ease;
+}
+.story-bubble:hover { background: color-mix(in srgb, var(--b-accent) 14%, var(--surface)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--b-accent) 28%, transparent), var(--shadow); }
+.story-bubble:focus-visible { outline: 3px solid var(--b-accent); outline-offset: 4px; }
+.story-bubble .b-title { font: 700 16px var(--mono); letter-spacing: -0.01em; color: var(--b-accent); }
+.story-bubble .b-sub { font-size: 13px; line-height: 1.3; color: var(--text-primary); }
+.story-bubble.is-small { padding: 8px; gap: 2px; }
+.story-bubble.is-small .b-title { font-size: 14px; }
+.story-bubble.is-small .b-sub { font-size: 11.5px; }
+
 /* ---- captions: one per frame, positioned by landing.js */
 .landing-cap {
   position: absolute; margin: 0; opacity: 0; visibility: hidden; --y: 14px; transform: translateY(var(--y));

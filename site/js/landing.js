@@ -3,6 +3,17 @@
 // where everything sits in each of the three frames; css/landing.css holds the looks.
 import { onResize, scrollSteps } from "./lib.js";
 
+// ---- the four story bubbles in frame 3, in reading order: top-left, top-right, bottom-left, bottom-right.
+// Edit titles and subtitles here. `target` is the tab a bubble opens; `accent` is that story's colour token.
+export const STORIES = [
+  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--series-1" },
+  { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--drug" },
+  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--gap" },
+  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--seq-4" },
+];
+// Where each bubble's connector meets the lungs (art units), in the same order.
+const STORY_ANCHORS = [[147, 238], [253, 238], [145, 300], [255, 300]];
+
 // ---- the art, drawn in a 400 × 400 box (flat and stylised, not anatomy)
 const LC = [200, 262];       // centre of the pair of lungs; every frame is placed around this point
 const LUNG_W = 110;          // width of the pair of lungs
@@ -56,6 +67,7 @@ function artMarkup() {
         ${lung("right")}
       </g>
       <g class="links">
+        ${STORIES.map((st, i) => `<path class="conn" pathLength="1" style="--i:${i};--b-accent:var(${st.accent})"/>`).join("")}
         <path class="leader" pathLength="1"/>
         <circle class="leader-dot" r="4"/>
       </g>
@@ -69,10 +81,27 @@ const LEADER_AT = [167.5, 269.5];   // the frame-2 annotation points at this muc
 
 const zoomTransform = (f) => `translate(${f.cx}px, ${f.cy}px) scale(${f.s}) translate(${-LC[0]}px, ${-LC[1]}px)`;
 
-export function initLanding(root) {
+const escape = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// onSelect(target) is called when a story bubble is chosen.
+export function initLanding(root, { onSelect }) {
   const section = root.querySelector(".landing");
   const stage = section.querySelector(".landing-stage");
   stage.insertAdjacentHTML("afterbegin", artMarkup());
+  stage.insertAdjacentHTML("beforeend", `
+    <nav class="landing-stories" aria-label="Stories">
+      ${STORIES.map((st, i) => `
+        <a class="story-bubble" href="#${st.target}" data-target="${st.target}"
+           style="--i:${i};--b-accent:var(${st.accent})" aria-label="${escape(`${st.title}: ${st.subtitle}`)}">
+          <span class="b-title">${escape(st.title)}</span><span class="b-sub">${escape(st.subtitle)}</span>
+        </a>`).join("")}
+    </nav>`);
+  const bubbles = [...stage.querySelectorAll(".story-bubble")];
+  const conns = [...stage.querySelectorAll(".conn")];
+  bubbles.forEach((b) => b.addEventListener("click", (event) => {
+    event.preventDefault();
+    onSelect(b.dataset.target);
+  }));
   const zoom = stage.querySelector(".zoom");
   const caps = [...stage.querySelectorAll(".landing-cap")];
   const leader = stage.querySelector(".leader");
@@ -125,6 +154,11 @@ export function initLanding(root) {
       frames[2] = { cx: W / 2, cy: H * 0.58, s: lw2 / LUNG_W };
       const cap2W = Math.min(380, W - 2 * pad);
       place(caps[2], { left: (W - cap2W) / 2, bottom: H - (frames[2].cy - 0.9 * lw2) + 12, width: cap2W, center: true });
+      // the stories sit at the four corners around the lungs, each joined to them by a line
+      const d = Math.max(112, Math.min(H * 0.2, 168));
+      const dx = lw2 / 2 + d / 2 + Math.max(28, lw2 * 0.22);
+      const dy = lw2 * 0.36;
+      placeStories(d, (i) => [frames[2].cx + (i % 2 ? dx : -dx), frames[2].cy + (i < 2 ? -dy : dy)]);
     } else {
       const capW = W - 32;
       // 0: the person at the top (fading out at the waist), title underneath
@@ -141,14 +175,37 @@ export function initLanding(root) {
       const [ex, ey] = project(frames[1], LEADER_AT);
       drawLeader(`M${ex},${top1 - 8}V${ey}`, ex, ey);
       // 2: heading at the top, lungs under it (the stories go below the lungs)
+      // 2: heading at the top, lungs under it, the stories in a 2 × 2 grid below the lungs
       const h2 = heightAt(caps[2], capW);
-      const avail = H - h2 - 28;
-      const lw2 = Math.min(W * 0.42, avail * 0.36);
-      // The trachea reaches TRACHEA_UP art units above the lungs' centre; keep it clear of the heading.
-      frames[2] = { cx: W / 2, cy: 12 + h2 + 12 + TRACHEA_UP * (lw2 / LUNG_W), s: lw2 / LUNG_W };
+      const top = 12 + h2 + 12;
+      const room = H - top - 16;
+      const tall = (TRACHEA_UP + 58) / LUNG_W;      // trachea top to lung base, per unit of lung width
+      let d = Math.min((W - 48) / 2, 150);
+      let lw2 = Math.min(W * 0.42, (room - 2 * d - 28) / tall);
+      if (lw2 < W * 0.24) { lw2 = W * 0.24; d = Math.max(84, (room - lw2 * tall - 28) / 2); }
+      const s2 = lw2 / LUNG_W;
+      frames[2] = { cx: W / 2, cy: top + TRACHEA_UP * s2, s: s2 };   // trachea clear of the heading
       place(caps[2], { left: 16, top: 12, width: capW, center: true });
+      const row1 = frames[2].cy + 58 * s2 + 16 + d / 2;
+      placeStories(d, (i) => [W / 2 + (i % 2 ? 1 : -1) * (d / 2 + 6), row1 + (i < 2 ? 0 : d + 12)]);
     }
     apply();
+  }
+
+  // Sizes and places the bubbles (centre(i) → [x, y]) and draws each one's line to the lungs.
+  function placeStories(d, centre) {
+    bubbles.forEach((b, i) => {
+      const [x, y] = centre(i);
+      Object.assign(b.style, { left: `${x - d / 2}px`, top: `${y - d / 2}px`, width: `${d}px`, height: `${d}px` });
+      b.classList.toggle("is-small", d < 130);
+      // from the lungs to the bubble's rim, leaving and arriving horizontally
+      const [ax, ay] = project(frames[2], STORY_ANCHORS[i]);
+      const len = Math.hypot(ax - x, ay - y) || 1;
+      const ex = x + ((ax - x) / len) * (d / 2 + 3);
+      const ey = y + ((ay - y) / len) * (d / 2 + 3);
+      const mx = (ax + ex) / 2;
+      conns[i].setAttribute("d", `M${ax},${ay}C${mx},${ay} ${mx},${ey} ${ex},${ey}`);
+    });
   }
 
   function drawLeader(d, x, y) {
@@ -163,8 +220,22 @@ export function initLanding(root) {
     zoom.style.transform = zoomTransform(frames[frame]);
   }
 
+  // Jumps to a frame with no transitions (a reset, or the first frame on load).
+  function instantly(fn) {
+    section.classList.add("is-instant");
+    fn();
+    section.getBoundingClientRect();   // apply the new state before transitions come back
+    requestAnimationFrame(() => requestAnimationFrame(() => section.classList.remove("is-instant")));
+  }
+
   onResize(stage, layout);
 
   // The three empty .step spacers drive the frames, like the story tabs' steps drive their charts.
-  scrollSteps(section, (i) => { frame = i; apply(); });
+  const scroller = scrollSteps(section, (i, animate) => {
+    frame = i;
+    if (animate) apply();
+    else instantly(apply);
+  });
+
+  return { reset: scroller.reset, goTo: scroller.goTo };
 }
