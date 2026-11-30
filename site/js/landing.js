@@ -215,11 +215,24 @@ export function initLanding(root, { onSelect }) {
       drawLeader(`M${ex},${caps[2].offsetTop - 8}V${ey + 10}`, ex, ey);
     }
 
-    // anatomy labels on the lungs frame
+    // anatomy labels on the lungs frame; a label that would run off the stage flips to the other
+    // side of its dot, or is left out if it fits on neither side
+    const taken = [];   // [left, top, right, bottom] of labels already placed
     labels.forEach((el, i) => {
       const [x, y] = project(frames[1], LABELS[i][1]);
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
+      el.classList.remove("is-off");
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const box = (side) => (side === "right" ? [x + 14, y - h / 2, x + 14 + w, y + h / 2] : [x - 14 - w, y - h / 2, x - 14, y + h / 2]);
+      const clear = (r) => r[0] >= 4 && r[2] <= W - 4 && !taken.some((t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]);
+      const sides = LABELS[i][2] === "right" ? ["right", "left"] : ["left", "right"];
+      const side = sides.find((sd) => clear(box(sd)));
+      if (side) taken.push(box(side));
+      el.classList.toggle("is-right", side === "right");
+      el.classList.toggle("is-left", side === "left");
+      el.classList.toggle("is-off", !side);
     });
     apply();
   }
