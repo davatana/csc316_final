@@ -6,10 +6,10 @@ import { onResize, scrollSteps } from "./lib.js";
 // ---- the four story bubbles in frame 3, in reading order: top-left, top-right, bottom-left, bottom-right.
 // Edit titles and subtitles here. `target` is the tab a bubble opens; `accent` is that story's colour token.
 export const STORIES = [
-  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--series-1" },
-  { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--drug" },
-  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--gap" },
-  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--seq-4" },
+  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--story-1" },
+  { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--story-2" },
+  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--story-3" },
+  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--story-4" },
 ];
 // Where each bubble's connector meets the lungs (art units), in the same order.
 const STORY_ANCHORS = [[147, 238], [253, 238], [145, 300], [255, 300]];

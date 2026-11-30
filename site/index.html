@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>The world of CF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/survival.css">
   <link rel="stylesheet" href="css/gap.css">
@@ -24,10 +25,10 @@
     </a>
     <nav class="tabs" role="tablist" aria-label="Stories">
       <button type="button" class="tab" role="tab" data-tab="home"><span class="label">Storyboard</span></button>
-      <button type="button" class="tab" role="tab" data-tab="survival" style="--tab-accent: var(--series-1)"><span class="n">01</span><span class="label">Longer lives</span><i class="tick"></i></button>
-      <button type="button" class="tab" role="tab" data-tab="genes" style="--tab-accent: var(--drug)"><span class="n">02</span><span class="label">Two copies</span><i class="tick"></i></button>
-      <button type="button" class="tab" role="tab" data-tab="gap" style="--tab-accent: var(--gap)"><span class="n">03</span><span class="label">Him &amp; her</span><i class="tick"></i></button>
-      <button type="button" class="tab" role="tab" data-tab="world" style="--tab-accent: var(--seq-4)"><span class="n">04</span><span class="label">Around the world</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="survival" style="--tab-accent: var(--story-1)"><span class="n">01</span><span class="label">Longer lives</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="genes" style="--tab-accent: var(--story-2)"><span class="n">02</span><span class="label">Two copies</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="gap" style="--tab-accent: var(--story-3)"><span class="n">03</span><span class="label">Him &amp; her</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="world" style="--tab-accent: var(--story-4)"><span class="n">04</span><span class="label">Around the world</span><i class="tick"></i></button>
     </nav>
   </header>
 
@@ -38,19 +39,23 @@
     <section class="landing" aria-labelledby="landing-title">
       <div class="landing-stage">
         <div class="landing-cap" data-cap="0">
-          <p class="eyebrow">Cystic fibrosis · four stories</p>
-          <h1 id="landing-title">The world of <em>CF</em></h1>
-          <p class="dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Scroll to see what it does, then pick a story.</p>
+          <p class="landing-kicker">Cystic fibrosis. Four stories.</p>
+          <h1 id="landing-title" class="display">
+            <span class="d-serif">The world</span>
+            <span class="d-row"><span class="d-sans">of</span> <em class="d-italic">CF</em></span>
+          </h1>
+          <span class="landing-tag" aria-hidden="true">4 stories<i></i><i></i><i></i><i></i></span>
+          <p class="landing-dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Scroll to see what it does, then pick a story.</p>
           <button type="button" class="landing-skip">Skip to the stories ↓</button>
         </div>
         <div class="landing-cap" data-cap="1">
-          <p class="eyebrow">What CF does</p>
+          <p class="landing-kicker">What CF does</p>
           <h2>Thick mucus clogs the lungs</h2>
           <p>CF is a genetic disease. A faulty gene makes mucus thick and sticky, so it clogs the airways and traps germs, which leads to repeated lung infections.</p>
           <p class="landing-key"><i></i>mucus building up in the airways</p>
         </div>
         <div class="landing-cap" data-cap="2">
-          <p class="eyebrow">Four stories</p>
+          <p class="landing-kicker">Four stories</p>
           <h2>Pick a story</h2>
           <p>Each one follows a different part of how CF changed, and for whom.</p>
         </div>
@@ -66,14 +71,14 @@
     <div class="home-board">
     <h2 class="board-title">All four stories</h2>
     <ol class="board">
-      <li><a class="panel-card" href="#survival" data-go="survival" data-chapter="survival" style="--accent: var(--series-1)">
+      <li><a class="panel-card" href="#survival" data-go="survival" data-chapter="survival" style="--accent: var(--story-1)">
         <span class="num">STORY 01 · CHANGE</span>
         <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M14 78 L60 70 L110 58 L140 46 L186 14" fill="none" stroke="var(--series-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="186" cy="14" r="6" fill="var(--series-1)"/><path d="M14 82H190" stroke="var(--axis)" stroke-width="1.5"/></svg></span>
         <h2>Longer lives</h2>
         <p>How long people with CF are expected to live has more than doubled since 1990. When it happened, and why.</p>
         <span class="status"><span class="seen"></span><span class="go"></span></span>
       </a></li>
-      <li><a class="panel-card" href="#genes" data-go="genes" data-chapter="genes" style="--accent: var(--drug)">
+      <li><a class="panel-card" href="#genes" data-go="genes" data-chapter="genes" style="--accent: var(--story-2)">
         <span class="num">STORY 02 · GENES</span>
         <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true">
           <rect x="30" y="22" width="12" height="48" rx="6" fill="var(--ink)"/><rect x="48" y="22" width="12" height="48" rx="6" fill="var(--other)"/><line x1="42" x2="48" y1="46" y2="46" stroke="var(--drug)" stroke-width="4"/><circle cx="45" cy="15" r="5" fill="var(--drug)"/>
@@ -83,7 +88,7 @@
         <p>Whether Trikafta works for you depends on the two gene copies you inherited, and how likely those are to qualify depends on your ancestry.</p>
         <span class="status"><span class="seen"></span><span class="go"></span></span>
       </a></li>
-      <li><a class="panel-card" href="#gap" data-go="gap" data-chapter="gap" style="--accent: var(--gap)">
+      <li><a class="panel-card" href="#gap" data-go="gap" data-chapter="gap" style="--accent: var(--story-3)">
         <span class="num">STORY 03 · SEX</span>
         <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true">
           <g transform="translate(78 86) scale(.78)" fill="var(--male)"><circle cx="0" cy="-92.6" r="7.4"/><rect x="-8.2" y="-83" width="16.4" height="37" rx="4"/><rect x="-7.8" y="-49" width="7.2" height="49" rx="2.8"/><rect x="0.6" y="-49" width="7.2" height="49" rx="2.8"/><rect x="-12.6" y="-82" width="3.6" height="31" rx="1.8"/><rect x="9" y="-82" width="3.6" height="31" rx="1.8"/></g>
@@ -93,7 +98,7 @@
         <p>Both sexes live longer now, but males with CF have stayed ahead. Two figures walk through 40 years of the gap.</p>
         <span class="status"><span class="seen"></span><span class="go"></span></span>
       </a></li>
-      <li><a class="panel-card" href="#world" data-go="world" data-chapter="world" style="--accent: var(--seq-4)">
+      <li><a class="panel-card" href="#world" data-go="world" data-chapter="world" style="--accent: var(--story-4)">
         <span class="num">STORY 04 · PLACE</span>
         <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true"><ellipse cx="100" cy="46" rx="80" ry="40" fill="var(--seq-1)" stroke="var(--seq-3)" stroke-width="1.5"/><path d="M40 30 q20 -10 40 4 q10 14 -6 20 q-16 4 -30 -8z" fill="var(--seq-4)"/><path d="M104 22 q26 -6 44 10 q8 16 -14 22 q-24 2 -30 -14z" fill="var(--seq-3)"/><path d="M118 60 q14 -4 22 6 q-4 10 -18 8z" fill="var(--seq-2)"/><circle cx="140" cy="40" r="13" fill="var(--bubble)" stroke="var(--miss)"/><circle cx="76" cy="58" r="7" fill="var(--bubble)" stroke="var(--miss)"/></svg></span>
         <h2>Around the world</h2>
@@ -107,7 +112,7 @@
   </main>
 
   <!-- ===================== 01 LONGER LIVES ===================== -->
-  <div id="survival" class="tabpage" role="tabpanel" hidden style="--accent: var(--series-1)">
+  <div id="survival" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-1)">
     <header class="intro">
       <p class="eyebrow">Story 01 · Change</p>
       <h1>Cystic fibrosis through the decades</h1>
@@ -192,7 +197,7 @@
   </div>
 
   <!-- ===================== 02 TWO COPIES ===================== -->
-  <div id="genes" class="tabpage" role="tabpanel" hidden style="--accent: var(--drug)">
+  <div id="genes" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-2)">
     <header class="intro">
       <p class="eyebrow">Story 02 · who a modulator reaches</p>
       <h1>Two copies, one drug</h1>
@@ -309,7 +314,7 @@
   </div>
 
   <!-- ===================== 03 HIM & HER ===================== -->
-  <div id="gap" class="tabpage" role="tabpanel" hidden style="--accent: var(--gap)">
+  <div id="gap" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-3)">
     <header class="intro">
       <p class="eyebrow">Story 03 · Cystic fibrosis · United States, 1984–2024</p>
       <h1>The survival gap between the sexes is closing</h1>
@@ -406,7 +411,7 @@
   </div>
 
   <!-- ===================== 04 AROUND THE WORLD ===================== -->
-  <div id="world" class="tabpage" role="tabpanel" hidden style="--accent: var(--seq-4)">
+  <div id="world" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-4)">
     <header class="intro">
       <p class="eyebrow">Story 04 · Cystic fibrosis · the world in 2020</p>
       <h1>Where CF is found, and where it isn't looked for</h1>

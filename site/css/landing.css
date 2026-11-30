@@ -1,7 +1,8 @@
 /* Landing (top of #home): scroll from a person, into their lungs, out to the four stories.
    js/landing.js positions everything for each frame; this file holds the looks.
-   The art's colours are mixed from the shared tokens in app.css, so they follow the theme. */
+   Colours come from the shared palette in app.css; type is Playfair Display (display) + Inter (everything else). */
 .landing {
+  font-family: var(--font-ui); color: var(--ink-900);
   --stage-h: calc(100svh - var(--bar-h));
   --body: color-mix(in srgb, var(--text-primary) 9%, var(--page));
   --lung: color-mix(in srgb, var(--miss) 24%, var(--surface));
@@ -13,7 +14,14 @@
 }
 
 /* The stage is pinned under the top bar; three empty .step spacers scroll past it. */
-.landing-stage { position: sticky; top: var(--bar-h); height: var(--stage-h); overflow: hidden; }
+.landing-stage { position: sticky; top: var(--bar-h); height: var(--stage-h); overflow: hidden; background: var(--paper); }
+/* faint dotted grid, strongest behind the art and fading out toward the text */
+.landing-stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, #d6cfca 1px, transparent 1.3px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 68% 55%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 60% 70% at 68% 55%, #000 25%, transparent 80%);
+}
 .landing-steps { margin-top: calc(-1 * var(--stage-h)); pointer-events: none; }
 .landing .step, .landing .step:first-child { height: 100svh; min-height: 0; margin: 0; padding: 0; opacity: 1; background: none; border: 0; box-shadow: none; }
 
@@ -70,10 +78,10 @@
 }
 .story-bubble:hover { background: color-mix(in srgb, var(--b-accent) 14%, var(--surface)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--b-accent) 28%, transparent), var(--shadow); }
 .story-bubble:focus-visible { outline: 3px solid var(--b-accent); outline-offset: 4px; }
-.story-bubble .b-title { font: 700 16px var(--mono); letter-spacing: -0.01em; color: var(--b-accent); }
+.story-bubble .b-title { font: italic 400 22px/1 var(--font-serif); color: var(--b-accent); }
 .story-bubble .b-sub { font-size: 13px; line-height: 1.3; color: var(--text-primary); }
 .story-bubble.is-small { padding: 8px; gap: 2px; }
-.story-bubble.is-small .b-title { font-size: 14px; }
+.story-bubble.is-small .b-title { font-size: 18px; }
 .story-bubble.is-small .b-sub { font-size: 11.5px; }
 
 /* ---- captions: one per frame, positioned by landing.js */
@@ -87,23 +95,57 @@
 .landing[data-frame="1"] .landing-cap[data-cap="1"],
 .landing[data-frame="2"] .landing-cap[data-cap="2"] { --y: 0px; opacity: 1; visibility: visible; transition: opacity .5s ease .35s, transform .5s ease .35s, visibility 0s; }
 .landing-cap.is-center { text-align: center; }
-.landing-cap h1 { font: 700 clamp(38px, 6vw, 72px)/1 var(--mono); letter-spacing: -0.04em; margin: 0 0 .3em; }
-.landing-cap h1 em { font-style: normal; color: var(--drug); }
-.landing-cap h2 { font: 700 clamp(24px, 2.8vw, 34px)/1.15 var(--mono); letter-spacing: -0.02em; margin: 0 0 .4em; }
-.landing-cap p { margin: 0 0 .8em; }
-.landing-cap .dek { margin-bottom: 16px; }
-.landing-key { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--text-secondary); }
-.landing-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--mucus); }
+.landing-cap.is-center .landing-dek, .landing-cap.is-center p { margin-left: auto; margin-right: auto; }
+
+/* Kicker: small light-grey sans, sentence case. Body: Inter ~18px, mid-grey, ~45ch. */
+.landing-kicker { font: 400 17px/1.4 var(--font-ui); color: var(--ink-500); margin: 0 0 6px; }
+.landing-cap p { margin: 0 0 .8em; font-size: 18px; line-height: 1.55; color: var(--ink-600); max-width: 45ch; }
+.landing-cap p.landing-kicker { color: var(--ink-500); font-size: 17px; }
+.landing-dek { margin: 0 0 22px; }
+.landing-cap h2 { font: 400 clamp(32px, 3.4vw, 48px)/1.08 var(--font-serif); letter-spacing: -0.01em; color: var(--ink-900); margin: 0 0 .35em; }
+
+/* Display headline, after the reference: upright serif / small sans connector + oversized italic serif
+   that tucks up under the line above, over a flat blush block the letters spill out of. */
+.display { margin: 0; font-weight: 400; line-height: 1; color: var(--ink-900); --d: clamp(54px, 6.4vw, 104px); }
+.display .d-serif { display: block; font: 400 var(--d)/1 var(--font-serif); letter-spacing: -0.02em; }
+.display .d-row { display: flex; align-items: flex-start; gap: .2em; margin-top: calc(var(--d) * -0.2); }
+.display .d-sans { font: 400 calc(var(--d) * 0.5)/1 var(--font-ui); letter-spacing: -0.03em; margin-top: calc(var(--d) * 0.42); }
+.display .d-italic {
+  position: relative; isolation: isolate; font: italic 400 calc(var(--d) * 1.55)/.9 var(--font-serif); letter-spacing: -0.02em;
+  padding-right: .06em;
+}
+.display .d-italic::before {
+  content: ""; position: absolute; z-index: -1; left: -.06em; right: -.28em; top: .2em; bottom: .18em; background: var(--blush);
+}
+/* Small outlined tag with corner handles, like a selected box */
+.landing-tag {
+  position: relative; display: inline-block; margin: 4px 0 26px calc(var(--d, 80px) * 1.2);
+  font: 400 13px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-900);
+  padding: 12px 22px; border: 1px solid #bdbdbd;
+}
+.landing-cap .landing-tag { --d: clamp(54px, 6.4vw, 104px); }
+.landing-tag i { position: absolute; width: 6px; height: 6px; background: var(--paper); border: 1px solid #a8a8a8; }
+.landing-tag i:nth-child(1) { left: -4px; top: -4px; } .landing-tag i:nth-child(2) { right: -4px; top: -4px; }
+.landing-tag i:nth-child(3) { left: -4px; bottom: -4px; } .landing-tag i:nth-child(4) { right: -4px; bottom: -4px; }
+
+.landing-key { display: flex; align-items: center; gap: 8px; font-size: 15px !important; color: var(--ink-500) !important; }
+.landing-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--mucus); border: 1px solid var(--mucus-deep); }
+
+/* CTA pill: pale red fill, thin red border, uppercase label */
+.landing-skip {
+  font: 400 15px/1 var(--font-ui); letter-spacing: .02em; text-transform: uppercase; color: var(--ink-900);
+  background: var(--artery-50); border: 1px solid var(--artery); border-radius: 999px; padding: 17px 30px; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.landing-skip:hover { background: var(--artery-100); }
+.landing-skip:focus-visible { outline: 2px solid var(--artery); outline-offset: 3px; }
 
 /* "Scroll ↓" cue under the first frame */
-.landing-cue { position: absolute; left: clamp(16px, 6vw, 72px); bottom: 18px; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); opacity: 0; transition: opacity .3s ease; }
+.landing-cue { position: absolute; left: clamp(16px, 6vw, 72px); bottom: 18px; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: 400 13px var(--font-ui); color: var(--ink-500); opacity: 0; transition: opacity .3s ease; }
 .landing-cue span { font-size: 18px; animation: landing-bob 1.8s ease-in-out infinite; }
 @keyframes landing-bob { 50% { transform: translateY(5px); } }
 .landing[data-frame="0"] .landing-cue { opacity: 1; transition-delay: .4s; }
 .landing.is-portrait .landing-cue { display: none; }
-
-.landing-skip { font: 600 13px var(--mono); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.landing-skip:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
 /* Reduced motion: frames switch without zooming, drawing or breathing. */
 @media (prefers-reduced-motion: reduce) {
