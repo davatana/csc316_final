@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Theme before first paint, so dark mode never flashes light: the saved choice, else the system setting.
+    (function () {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem("cf-world:theme")); } catch (e) { /* storage blocked */ }
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <title>The world of CF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,24 +36,32 @@
       <button type="button" class="tab" role="tab" data-tab="home"><span class="label">Storyboard</span></button>
       <button type="button" class="tab" role="tab" data-tab="survival" style="--tab-accent: var(--story-1)"><span class="n">01</span><span class="label">Longer lives</span><i class="tick"></i></button>
       <button type="button" class="tab" role="tab" data-tab="genes" style="--tab-accent: var(--story-2)"><span class="n">02</span><span class="label">Two copies</span><i class="tick"></i></button>
-      <button type="button" class="tab" role="tab" data-tab="gap" style="--tab-accent: var(--story-3)"><span class="n">03</span><span class="label">Him &amp; her</span><i class="tick"></i></button>
-      <button type="button" class="tab" role="tab" data-tab="world" style="--tab-accent: var(--story-4)"><span class="n">04</span><span class="label">Around the world</span><i class="tick"></i></button>
+      <button type="button" class="tab" role="tab" data-tab="world" style="--tab-accent: var(--story-4)"><span class="n">03</span><span class="label">Around the world</span><i class="tick"></i></button>
     </nav>
+    <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="theme-moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17.5" cy="6.5" r="6" fill="#000"/></mask>
+        <g mask="url(#theme-moon)"><circle class="core" cx="12" cy="12" r="5" fill="currentColor"/></g>
+        <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/>
+        </g>
+      </svg>
+    </button>
   </header>
 
   <!-- ===================== STORYBOARD ===================== -->
   <main id="home" class="home" role="tabpanel" hidden>
-    <!-- Landing: scroll from a person, into their lungs, out to the four stories (js/landing.js, css/landing.css).
+    <!-- Landing: scroll from a person, into their lungs, out to the three stories (js/landing.js, css/landing.css).
          The art and story bubbles are drawn by landing.js; the caption text below is the place to edit wording. -->
     <section class="landing" aria-labelledby="landing-title">
       <div class="landing-stage">
         <div class="landing-cap" data-cap="0">
-          <p class="landing-kicker">Cystic fibrosis. Four stories.</p>
+          <p class="landing-kicker">Cystic fibrosis. Three stories.</p>
           <h1 id="landing-title" class="display">
             <span class="d-serif">The world</span>
             <span class="d-row"><span class="d-sans">of</span> <em class="d-italic">CF</em></span>
           </h1>
-          <span class="landing-tag" aria-hidden="true">4 stories<i></i><i></i><i></i><i></i></span>
+          <span class="landing-tag" aria-hidden="true">3 stories<i></i><i></i><i></i><i></i></span>
           <p class="landing-dek">Cystic fibrosis used to mean dying young. Today many people with it are expected to live into their sixties. Scroll to see what it does, then pick a story.</p>
           <button type="button" class="landing-skip">Skip to the stories ↓</button>
         </div>
@@ -63,7 +80,7 @@
           <p class="landing-key"><i class="k-mucus"></i>mucus building up in the airways</p>
         </div>
         <div class="landing-cap" data-cap="3">
-          <p class="landing-kicker">Four stories</p>
+          <p class="landing-kicker">Three stories</p>
           <h2>Pick a story</h2>
           <p>Each one follows a different part of how CF changed, and for whom.</p>
         </div>
@@ -78,7 +95,7 @@
     </section>
 
     <div class="home-board">
-    <h2 class="board-title">All four stories</h2>
+    <h2 class="board-title">All three stories</h2>
     <ol class="board">
       <li><a class="panel-card" href="#survival" data-go="survival" data-chapter="survival" style="--accent: var(--story-1)">
         <span class="num">STORY 01 · CHANGE</span>
@@ -97,18 +114,8 @@
         <p>Whether Trikafta works for you depends on the two gene copies you inherited, and how likely those are to qualify depends on your ancestry.</p>
         <span class="status"><span class="seen"></span><span class="go"></span></span>
       </a></li>
-      <li><a class="panel-card" href="#gap" data-go="gap" data-chapter="gap" style="--accent: var(--story-3)">
-        <span class="num">STORY 03 · SEX</span>
-        <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true">
-          <g transform="translate(78 86) scale(.78)" fill="var(--male)"><circle cx="0" cy="-92.6" r="7.4"/><rect x="-8.2" y="-83" width="16.4" height="37" rx="4"/><rect x="-7.8" y="-49" width="7.2" height="49" rx="2.8"/><rect x="0.6" y="-49" width="7.2" height="49" rx="2.8"/><rect x="-12.6" y="-82" width="3.6" height="31" rx="1.8"/><rect x="9" y="-82" width="3.6" height="31" rx="1.8"/></g>
-          <g transform="translate(122 86) scale(.62)" fill="var(--female)"><path d="M -7.8,-92.2 A 7.8,7.8 0 0 1 7.8,-92.2 L 7.8,-87.5 Q 7.8,-84.6 5,-84.6 L -5,-84.6 Q -7.8,-84.6 -7.8,-87.5 Z"/><path d="M -6,-82.5 L 6,-82.5 Q 8.6,-82.5 9.2,-79.5 L 13.2,-44 Q 13.5,-41.5 11.3,-41.5 L -11.3,-41.5 Q -13.5,-41.5 -13.2,-44 L -9.2,-79.5 Q -8.6,-82.5 -6,-82.5 Z"/><rect x="-5.8" y="-42.5" width="4.6" height="42.5" rx="2.3"/><rect x="1.2" y="-42.5" width="4.6" height="42.5" rx="2.3"/></g>
-          <path d="M20 60 L70 40 L120 34 L180 12" fill="none" stroke="var(--male)" stroke-width="3"/><path d="M20 70 L70 56 L120 44 L180 18" fill="none" stroke="var(--female)" stroke-width="3" stroke-dasharray="6 4"/></svg></span>
-        <h2>Him &amp; her</h2>
-        <p>Both sexes live longer now, but males with CF have stayed ahead. Two figures walk through 40 years of the gap.</p>
-        <span class="status"><span class="seen"></span><span class="go"></span></span>
-      </a></li>
       <li><a class="panel-card" href="#world" data-go="world" data-chapter="world" style="--accent: var(--story-4)">
-        <span class="num">STORY 04 · PLACE</span>
+        <span class="num">STORY 03 · PLACE</span>
         <span class="art"><svg viewBox="0 0 200 92" aria-hidden="true"><ellipse cx="100" cy="46" rx="80" ry="40" fill="var(--seq-1)" stroke="var(--seq-3)" stroke-width="1.5"/><path d="M40 30 q20 -10 40 4 q10 14 -6 20 q-16 4 -30 -8z" fill="var(--seq-4)"/><path d="M104 22 q26 -6 44 10 q8 16 -14 22 q-24 2 -30 -14z" fill="var(--seq-3)"/><path d="M118 60 q14 -4 22 6 q-4 10 -18 8z" fill="var(--seq-2)"/><circle cx="140" cy="40" r="13" fill="var(--bubble)" stroke="var(--miss)"/><circle cx="76" cy="58" r="7" fill="var(--bubble)" stroke="var(--miss)"/></svg></span>
         <h2>Around the world</h2>
         <p>Where CF is found, and where nobody is looking. An interactive map of every country: zoom, search and click.</p>
@@ -145,52 +152,41 @@
           <p class="kicker">1990–2011</p>
           <h2>Slow, steady progress</h2>
           <p>For two decades, care could only manage the symptoms of CF, not the faulty CFTR protein behind them. Survival still crept upward.</p>
-          <p>By 2011 the median reached <strong>38.0 years</strong>, a 9.0-year gain over 21 years. That is about half a year for every calendar year. The dashed line joins the two years; the years in between aren't plotted.</p>
+          <p>By 2011 the median reached <strong>38.0 years</strong>, a 9.0-year gain over 21 years: about <strong>0.48</strong> years gained per calendar year, the rate shown along the bottom. The line joins the two years; the years in between aren't plotted.</p>
         </article>
         <article class="step" data-step="2">
           <p class="kicker">2012–2018</p>
           <h2>The first modulators</h2>
-          <p>In 2012 the FDA approved <strong>ivacaftor</strong>, the first drug to target the faulty CFTR protein itself rather than only its symptoms. It only worked for gating mutations such as G551D: about <strong>4%</strong> of people with CF at first, later about 6%.</p>
-          <p>Two combinations followed, marked on the axis: <strong>Orkambi</strong> in 2015 and <strong>Symdeko</strong> in 2018. Each was approved for roughly half of people with CF, but their trial benefit was modest: FEV1, a standard lung-function measure, changed by 2.8% and 4.0% compared with placebo (Guo et al., Table 1). Both had list prices above $270,000 a year.</p>
+          <p>In 2012 the FDA approved <strong>ivacaftor</strong>, the first drug to target the faulty CFTR protein itself rather than only its symptoms. It only worked for gating mutations such as G551D: about <strong>4%</strong> of people with CF at first, later about 6%. <strong>Orkambi</strong> (2015) and <strong>Symdeko</strong> (2018), marked on the axis, each reached roughly half, but their trial benefit was modest: FEV1, a standard lung-function measure, changed by 2.8% and 4.0% compared with placebo (Guo et al., Table 1).</p>
+          <p>Even so, median survival rose from 38.6 to <strong>47.5 years</strong> over these six years, gaining <strong>1.72</strong> years per year: more than three times the earlier pace. With so few years of data, that rate is uncertain (95% CI 1.10–2.35).</p>
         </article>
         <article class="step" data-step="3">
-          <p class="kicker">2012–2018</p>
-          <h2>Gains speed up</h2>
-          <p>Over these six years, median survival rose from 38.6 to <strong>47.5 years</strong>.</p>
-          <p>That 8.9-year gain nearly matches the 9.0 years gained over the 21 years before.</p>
+          <p class="kicker">2019–2023</p>
+          <h2>Trikafta arrives</h2>
+          <p>In 2019 the FDA approved <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta). It works for people with at least one copy of F508del, the most common CF mutation: up to <strong>90%</strong> of people with CF. Its FEV1 change compared with placebo was <strong>13.8%</strong>, more than three times Symdeko's, and by 2023 about 70% of the US registry was taking it.</p>
+          <p>Median survival climbed from 48.5 to <strong>68.0 years</strong>, gaining <strong>4.79</strong> years per year: about 10 times the pre-modulator pace (95% CI 2.29–7.29). The study's authors, funded by its maker Vertex, call the drug the likely driver, though registry data can't rule out other improvements in care.</p>
         </article>
         <article class="step" data-step="4">
-          <p class="kicker">2019</p>
-          <h2>Trikafta arrives</h2>
-          <p>In 2019 the FDA approved <strong>elexacaftor/tezacaftor/ivacaftor</strong> (Trikafta). It works for people with at least one copy of F508del, the most common CF mutation: up to <strong>90%</strong> of people with CF.</p>
-          <p>Its FEV1 change compared with placebo was <strong>13.8%</strong>, more than three times Symdeko's 4.0%. By 2023, about 70% of everyone in the US registry was taking it, at a list price of $311,741 a year.</p>
+          <p class="kicker">1990–2023 · By sex</p>
+          <h2>A gap between the sexes</h2>
+          <p>Split by sex, the line becomes two. For most of these years, males with CF were expected to live about <strong>9 years</strong> longer than females: 36.5 versus 27.5 in 1990. The gap peaked at <strong>10.6 years</strong> in 2018.</p>
+          <p>After Trikafta the lines nearly met in 2023 (62.3 versus 61.8), but by 2024 the gap was back to 3.7 years. These numbers don't say why females fare worse. That is a question research still needs to answer, and a gap care still needs to close.</p>
+          <p class="note">Read off a reference chart whose source isn't yet confirmed, so values are approximate and don't line up exactly with the faded all-people line.</p>
         </article>
         <article class="step" data-step="5">
-          <p class="kicker">2019–2023</p>
-          <h2>The fastest rise yet</h2>
-          <p>Between 2019 and 2023, median survival climbed from 48.5 to <strong>68.0 years</strong>, a 19.5-year gain. That is more than the 18.5 years gained over the 28 years from 1990 to 2018.</p>
-          <p>The rise coincides with Trikafta. The study's authors, funded by its maker Vertex, call the drug the likely driver. Registry data like this, though, can't rule out other improvements in care.</p>
-        </article>
-        <article class="step" data-step="6">
-          <p class="kicker">Pace of change</p>
-          <h2>Roughly 3×, then 10× faster</h2>
-          <p>The numbers along the bottom are <em>rates</em>, not ages: how many years median survival gained per calendar year in each era. They were <strong>0.48</strong> before modulators, <strong>1.72</strong> with the first modulators and <strong>4.79</strong> since Trikafta.</p>
-          <p>Both modulator eras have only a few years of data, so their 95% confidence intervals are wide: 1.10–2.35 and 2.29–7.29.</p>
-        </article>
-        <article class="step" data-step="7">
           <p class="kicker">Beyond the US</p>
           <h2>Other countries</h2>
           <p>Other countries' registries also rose before modulators, but at different speeds and from different starting points. Canada went from 31.9 years in 1990 to <strong>49.7</strong> in 2008–2012, about twice the US pace. Ireland rose from 20.1 in 1986 to 35.2 in 2008, and Australia reached <strong>56.3</strong> in 2016–2020.</p>
           <p>Japan is far lower: 18.8 in 2012 and 25.2 in 2022. The studies use different methods, and dots covering several years sit at the end of their period, so compare them loosely. Hover over or tap a grey dot for details.</p>
         </article>
-        <article class="step" data-step="8">
+        <article class="step" data-step="6">
           <p class="kicker">Compared with everyone</p>
           <h2>The gap is closing</h2>
           <p>The orange line is life expectancy at birth for the whole US population. In 1990 it was 75.4 years, <strong>46.4 years</strong> more than the CF median. By 2023 the gap had narrowed to <strong>10.4 years</strong>: 78.4 versus 68.0.</p>
           <p>The dip in 2020–2021 falls during the COVID-19 pandemic.</p>
           <p class="note">The CF line is a median and the orange line is an average, so read the gap as approximate.</p>
         </article>
-        <article class="step" data-step="9">
+        <article class="step" data-step="7">
           <p class="kicker">Still a gap</p>
           <h2>Better, but not a cure</h2>
           <p>That <strong>10.4-year</strong> gap remains. Modulators target the faulty CFTR protein, not the mutation that causes it.</p>
@@ -200,7 +196,7 @@
     </section>
 
     <footer class="outro">
-      <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement; Arias et al. 2026, <em>United States Life Tables, 2024</em> (CDC National Vital Statistics Reports 75-5).</p>
+      <p>Sources: Rubin et al. 2025 (<em>Pulmonary Therapy</em>); Guo et al. 2022 (<em>Journal of Cystic Fibrosis</em>) and supplement; Arias et al. 2026, <em>United States Life Tables, 2024</em> (CDC National Vital Statistics Reports 75-5). The male and female lines were read off a reference chart supplied by the team ("The CF survival gap between the sexes is closing"), whose original source is not yet confirmed; only 2018, 2022, 2023 and 2024 are labelled values, and other years may be off by about 0.3 years.</p>
       <a class="cta next-tab" href="#genes" data-go="genes">Next: Two copies, one drug →</a>
     </footer>
   </div>
@@ -318,11 +314,11 @@
       </ul>
       <p><strong>Method.</strong> Eligibility is <em>derived</em>: it is not printed in any source. If <em>p</em> is a group's F508del share of CF gene copies and the two copies are independent (Hardy–Weinberg), the share of people with at least one F508del copy is 1 − (1 − <em>p</em>)². As a check, the pan-ethnic US value comes out at 88.6%, against the published “up to 90%”.</p>
       <p><strong>Caveats.</strong> The ancestry groups are US groups from 2016 data. Marriage within a community can make the two copies less independent than this model assumes. The FDA has since extended Trikafta to some rarer non-F508del mutations, which this data set doesn't cover, so read the figures as F508del-rule eligibility. The worldwide figures are for 2020.</p>
-      <a class="cta next-tab" href="#gap" data-go="gap">Next: Him &amp; her →</a>
+      <a class="cta next-tab" href="#world" data-go="world">Next: Around the world →</a>
     </footer>
   </div>
 
-  <!-- ===================== 03 HIM & HER ===================== -->
+  <!-- ===================== HIM & HER (unlinked: no tab, card or link reaches it; kept for reference) ===================== -->
   <div id="gap" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-3)">
     <header class="intro">
       <p class="eyebrow">Story 03 · Cystic fibrosis · United States, 1984–2024</p>
@@ -419,10 +415,10 @@
     </footer>
   </div>
 
-  <!-- ===================== 04 AROUND THE WORLD ===================== -->
+  <!-- ===================== 03 AROUND THE WORLD ===================== -->
   <div id="world" class="tabpage" role="tabpanel" hidden style="--accent: var(--story-4)">
     <header class="intro">
-      <p class="eyebrow">Story 04 · Cystic fibrosis · the world in 2020</p>
+      <p class="eyebrow">Story 03 · Cystic fibrosis · the world in 2020</p>
       <h1>Where CF is found, and where it isn't looked for</h1>
       <p class="dek">An estimated <strong data-v="total"></strong> people live with CF, but only <strong data-v="diagnosed"></strong> have been diagnosed. The color shows how many diagnosed patients each country reports per 10,000 people. Red bubbles show estimated people who have never been diagnosed. <strong data-v="nodata"></strong> of the 158 countries studied had no data at all.</p>
     </header>
@@ -460,6 +456,116 @@
       <a class="cta next-tab" href="#home" data-go="home">Back to the storyboard →</a>
     </footer>
   </div>
+
+  <!-- ===================== OUR SOURCES (reached from the button at the bottom right) ===================== -->
+  <main id="sources" class="sources-page" hidden>
+    <header class="intro">
+      <p class="eyebrow">Our sources</p>
+      <h1>Where every number comes from</h1>
+      <p class="dek">Every figure on this site was taken from one of the sources below. Each row in our data files records which source it came from and the table or page it was taken from, so any value can be traced back.</p>
+    </header>
+
+    <div class="source-list">
+      <article class="source">
+        <p class="source-tag">Longer lives</p>
+        <h2>Rubin et al. 2025</h2>
+        <p class="cite">Rubin et al. “Impact of CFTR Modulators on Longitudinal Cystic Fibrosis Survival and Mortality: Review and Secondary Analysis.” <em>Pulmonary Therapy</em> 11:365–386 (2025).</p>
+        <p class="links"><a href="https://doi.org/10.1007/s41030-025-00303-4" target="_blank" rel="noopener">doi.org/10.1007/s41030-025-00303-4 ↗</a> <a href="../Sources/Rubin_2025_Impact_of_CFTR_Modulators_on_Cystic_Fibrosis_Survival_and_Mortality.pdf" target="_blank" rel="noopener">Our copy (PDF) ↗</a></p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>US median predicted survival age</strong> (CF Foundation Patient Registry) for 1990, 2011, 2012, 2018, 2019 and 2023, as quoted on p.373 → <code>us_median_survival_trend.csv</code>. This is the main line in Longer lives.</li>
+          <li><strong>Yearly gain in median survival by era</strong> (0.48, 1.72 and 4.79 years per year, with 95% confidence intervals), p.373 → <code>us_survival_regression_by_era.csv</code>.</li>
+          <li><strong>Median survival in other countries</strong> from the studies listed in its Table 1 → <code>median_survival_age_by_study.csv</code>. These are the grey dots.</li>
+          <li><strong>US approval years of the modulators</strong> (ivacaftor, Orkambi, Symdeko, Trikafta) → <code>cftr_modulators.csv</code>.</li>
+          <li><strong>Median age at death</strong> from 15 studies (Table 2) → <code>median_age_at_death_by_study.csv</code>. Collected but not shown on the site.</li>
+        </ul>
+        <p class="note">The study was funded by Vertex, which makes Trikafta and the other modulators.</p>
+        <details class="cited">
+          <summary>Studies behind the grey “other countries” dots</summary>
+          <p>We took these values from Rubin et al.'s Table 1, not from the original papers.</p>
+          <ul>
+            <li>Stephenson et al. 2015 and 2017: Canadian CF Registry (Canada)</li>
+            <li>Jackson et al. 2011: CF Registry of Ireland (Ireland)</li>
+            <li>Bellis et al. 2007: Observatoire National de la Mucoviscidose (France)</li>
+            <li>Ruseckaite et al. 2022: Australian CF Data Registry (Australia)</li>
+            <li>Kozawa et al. 2023: national epidemiological survey and Japan CF Registry (Japan)</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="source">
+        <p class="source-tag">Two copies · Around the world · Longer lives</p>
+        <h2>Guo et al. 2022, with its supplement</h2>
+        <p class="cite">Guo et al. “Worldwide rates of diagnosis and effective treatment for cystic fibrosis.” <em>Journal of Cystic Fibrosis</em> 21:456–462 (2022), and its online supplementary material.</p>
+        <p class="links"><a href="https://doi.org/10.1016/j.jcf.2022.01.009" target="_blank" rel="noopener">doi.org/10.1016/j.jcf.2022.01.009 ↗</a> <a href="../Sources/Guo_2022_Worldwide_Rates_of_Diagnosis_and_Effective_Treatment_for_Cystic_Fibrosis.pdf" target="_blank" rel="noopener">Our copy (PDF) ↗</a> <a href="../Sources/mmc1.docx">Supplement (Word) ↓</a></p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>The worldwide picture in 2020</strong>: people estimated to have CF, diagnosed, undiagnosed and on Trikafta (paper, supplement Appendices 3 and 5) → <code>global_cascade_2020.csv</code>.</li>
+          <li><strong>Diagnosed patients by continent</strong>, with mean prevalence (§3.1) → <code>diagnosed_by_region_2020.csv</code>.</li>
+          <li><strong>Diagnosed patients, population and prevalence for 158 countries</strong> (supplement Appendix 4) → <code>diagnosed_by_country.csv</code>. This colours the map.</li>
+          <li><strong>Total estimates, including undiagnosed, for 49 countries</strong> (supplement Appendix 6) → <code>total_estimate_by_country.csv</code>. This sizes the map's bubbles.</li>
+          <li><strong>How India's estimate was built</strong> (supplement Appendix 7) → <code>india_undiagnosed_estimate.csv</code>.</li>
+          <li><strong>Inputs to the treated-patient estimate</strong>: Vertex revenue by region and Trikafta prices (supplement Appendix 8) → <code>elx_tez_iva_access_calc_2020.csv</code>.</li>
+          <li><strong>Modulator trial results, eligibility, patent expiry and US list prices</strong> (Table 1) → <code>cftr_modulators.csv</code>. This gives the FEV1 changes, the “up to 90%” eligibility and the $311,741 price.</li>
+        </ul>
+      </article>
+
+      <article class="source">
+        <p class="source-tag">Two copies</p>
+        <h2>Brennan et al. 2016</h2>
+        <p class="cite">Brennan et al. “Cystic Fibrosis: A Review of Associated Phenotypes, Use of Molecular Diagnostic Approaches, Genetic Characteristics, Progress, and Dilemmas.” <em>The Journal of Molecular Diagnostics</em> 18(1):3–14 (2016).</p>
+        <p class="links"><a href="https://doi.org/10.1016/j.jmoldx.2015.06.010" target="_blank" rel="noopener">doi.org/10.1016/j.jmoldx.2015.06.010 ↗</a> <a href="../Sources/Brennan_2016_Cystic_Fibrosis_Review_of_Phenotypes_Molecular_Diagnostics_Genetics.pdf" target="_blank" rel="noopener">Our copy (PDF) ↗</a></p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>How common each of the 23 screening-panel CFTR mutations is</strong>, including F508del and W1282X, by ancestry group (Table 2) → <code>cftr_mutation_frequency.csv</code>. This drives the grid of 100 people.</li>
+          <li><strong>Birth prevalence, carrier risk and carrier-test detection rates</strong> by ancestry (Table 3) → <code>carrier_risk_by_ancestry.csv</code>.</li>
+        </ul>
+      </article>
+
+      <article class="source">
+        <p class="source-tag">Longer lives</p>
+        <h2>Arias et al. 2026: United States Life Tables, 2024</h2>
+        <p class="cite">Arias et al. “United States Life Tables, 2024.” <em>National Vital Statistics Reports</em> 75(5). National Center for Health Statistics, CDC (2026).</p>
+        <p class="links"><a href="https://dx.doi.org/10.15620/cdc/252458" target="_blank" rel="noopener">doi.org/10.15620/cdc/252458 ↗</a> <a href="../Sources/Arias_2026_United_States_Life_Tables_2024.pdf" target="_blank" rel="noopener">Our copy (PDF) ↗</a></p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>Life expectancy at birth for the whole US population</strong>, every year from 1985 to 2024 (Table 19) → <code>us_life_expectancy.csv</code>. This is the orange line compared with CF survival.</li>
+        </ul>
+      </article>
+
+      <article class="source">
+        <p class="source-tag">Longer lives</p>
+        <h2>Reference chart: “The CF survival gap between the sexes is closing”</h2>
+        <p class="cite">A chart of US median survival age with CF by sex, 1984–2024, supplied by our team. Its original source is not yet confirmed, so there is no link.</p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>Median survival for males and females with CF</strong>, read off the chart → <code>us_median_survival_by_sex_digitized.csv</code>. These are the blue and pink lines. Only 2018, 2022, 2023 and 2024 are labelled values; other years may be off by about 0.3 years.</li>
+        </ul>
+      </article>
+
+      <article class="source">
+        <p class="source-tag">Around the world</p>
+        <h2>Natural Earth, via world-atlas</h2>
+        <p class="cite">Country outlines from Natural Earth (public domain), packaged as TopoJSON by the <code>world-atlas</code> project, version 2.0.2 (1:50m scale).</p>
+        <p class="links"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">naturalearthdata.com ↗</a> <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">github.com/topojson/world-atlas ↗</a></p>
+        <h3>What we took from it</h3>
+        <ul>
+          <li><strong>The country shapes</strong> on the world map. Borders are for orientation only.</li>
+        </ul>
+      </article>
+    </div>
+
+    <footer class="outro">
+      <h2>Built with</h2>
+      <p><a href="https://d3js.org/" target="_blank" rel="noopener">D3</a> 7.9.0 and <a href="https://github.com/topojson/topojson-client" target="_blank" rel="noopener">TopoJSON</a> 3.0.2 for the charts and map; IBM Plex, Inter and Playfair Display from <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>. The data files themselves are in the <code>data/</code> folder of this project, with notes on each in <code>data/README.md</code>.</p>
+      <a class="cta next-tab" href="#home" data-go="home">Back to the storyboard →</a>
+    </footer>
+  </main>
+
+  <a class="sources-fab" href="#sources" data-go="sources" aria-label="Our sources">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Our sources</span>
+  </a>
 
   <div class="tooltip" role="status" aria-live="polite" hidden></div>
 </body>

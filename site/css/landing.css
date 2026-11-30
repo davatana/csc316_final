@@ -18,7 +18,7 @@
 /* faint dotted grid, strongest behind the art and fading out toward the text */
 .landing-stage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle, #d6cfca 1px, transparent 1.3px) 0 0 / 22px 22px;
+  background: radial-gradient(circle, var(--dot-grid) 1px, transparent 1.3px) 0 0 / 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 68% 55%, #000 25%, transparent 80%);
   mask-image: radial-gradient(ellipse 60% 70% at 68% 55%, #000 25%, transparent 80%);
 }
@@ -107,10 +107,10 @@
 /* ---- anatomy labels (frame 1), kicker style, each with a dot on its structure */
 .landing-labels { position: absolute; inset: 0; pointer-events: none; }
 .a-label { position: absolute; font: 400 13px/1.2 var(--font-ui); color: var(--ink-600); white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
-.a-label::before { content: ""; position: absolute; top: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-900); box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); transform: translate(-50%, -50%); }
+.a-label::before { content: ""; position: absolute; top: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-900); box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 80%, transparent); transform: translate(-50%, -50%); }
 .a-label.is-right { transform: translate(14px, -50%); } .a-label.is-right::before { left: -14px; top: 50%; }
 .a-label.is-left { transform: translate(calc(-100% - 14px), -50%); } .a-label.is-left::before { left: calc(100% + 14px); top: 50%; }
-.a-label { background: rgba(255, 255, 255, .78); padding: 3px 6px; border-radius: 4px; }
+.a-label { background: color-mix(in srgb, var(--paper) 78%, transparent); padding: 3px 6px; border-radius: 4px; }
 .landing[data-frame="1"] .a-label { opacity: 1; transition: opacity .5s ease 1s; }
 
 /* ---- the alveoli close-up (frame 2): healthy first, then .is-cf */
@@ -220,10 +220,10 @@
 .landing-tag {
   position: relative; display: inline-block; margin: 4px 0 26px calc(var(--d, 80px) * 1.2);
   font: 400 13px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-900);
-  padding: 12px 22px; border: 1px solid #bdbdbd;
+  padding: 12px 22px; border: 1px solid var(--tag-line);
 }
 .landing-cap .landing-tag { --d: clamp(54px, 6.4vw, 104px); }
-.landing-tag i { position: absolute; width: 6px; height: 6px; background: var(--paper); border: 1px solid #a8a8a8; }
+.landing-tag i { position: absolute; width: 6px; height: 6px; background: var(--paper); border: 1px solid var(--tag-handle); }
 .landing-tag i:nth-child(1) { left: -4px; top: -4px; } .landing-tag i:nth-child(2) { right: -4px; top: -4px; }
 .landing-tag i:nth-child(3) { left: -4px; bottom: -4px; } .landing-tag i:nth-child(4) { right: -4px; bottom: -4px; }
 

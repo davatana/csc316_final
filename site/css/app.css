@@ -1,6 +1,7 @@
 /* The world of CF: one app, four tabs. Tokens for every chapter live here; chapter-specific
    chart styles are in survival.css, gap.css and world.css (scoped to their chapter).
-   The site is light-only. */
+   Light by default; :root[data-theme="dark"] below swaps the tokens (set by js/theme.js and the
+   inline script in index.html's <head>, which follows the system setting until the toggle is used). */
 :root {
   color-scheme: light;
   /* ---- shared palette */
@@ -38,8 +39,37 @@
   --land-empty: #ecebe6; --border-line: #ffffff; --bubble: rgba(184, 68, 46, 0.42);
   --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Landing details */
+  --dot-grid: #d6cfca; --tag-line: #bdbdbd; --tag-handle: #a8a8a8;
   --bar-h: 60px;
   --accent: var(--story-2);
+}
+/* ---- dark theme: same token names, so every chart re-colours without a redraw */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1a1a19; --paper-warm: #151514;
+  --ink-900: #f0eeea; --ink-600: #bbb8b1; --ink-500: #9c9992;
+  --artery: #ec4d62; --artery-100: #4d2128; --artery-50: #33181c;
+  --blush: #4a2a2d;
+  --story-1: #f0687a; --story-2: #8aa4ee; --story-3: #c994da; --story-4: #b1c24a;
+  --page: #121211;
+  --surface: #1c1c1b;
+  --text-primary: #f0eeea;
+  --text-secondary: #bdbab3;
+  --text-muted: #8f8c85;
+  --grid: #2d2c29;
+  --axis: #4b4945;
+  --band: rgba(255, 255, 250, 0.06);
+  --border: rgba(255, 255, 250, 0.14);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --ink: #eceae4; --other: #57554f; --off: #1c1c1b;
+  --drug: #2fc1a9; --drug-soft: rgba(47, 193, 169, 0.22); --miss: #e46e54;
+  --series-1: #5c9ff0; --series-2: #f08c40; --context: #75726b;
+  --male: #6ea2e2; --female: #e27db2; --gap: #f0a14c; --gap-soft: rgba(240, 161, 76, .3); --ghost: rgba(230, 230, 220, .12);
+  /* the map's ramp runs dark to bright here, so more still reads as stronger */
+  --seq-1: #15362f; --seq-2: #1a5c51; --seq-3: #24897a; --seq-4: #4cbfab; --seq-5: #a8e7db;
+  --land-empty: #2a2a27; --border-line: #121211; --bubble: rgba(228, 110, 84, 0.5);
+  --dot-grid: #3a3835; --tag-line: #5a5853; --tag-handle: #75726b;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -72,6 +102,25 @@ button { font-family: inherit; }
 /* Story dot: a ring until the story has been opened, then filled. */
 .tab .tick { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--tab-accent); background: transparent; }
 .tab.visited .tick { background: var(--tab-accent); }
+
+/* Light/dark toggle, far right of the top bar: the sun's core grows into a moon as a bite slides
+   across it, while the rays spin away. */
+.theme-toggle {
+  flex: none; margin-left: auto; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  color: var(--text-primary); background: transparent; border: 1px solid var(--border); border-radius: 50%; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.theme-toggle:hover { background: var(--band); border-color: var(--text-muted); }
+.theme-toggle svg { width: 20px; height: 20px; overflow: visible; transition: transform .5s cubic-bezier(.5, 1.5, .5, 1); }
+.theme-toggle .core { transform-origin: 12px 12px; transition: transform .5s cubic-bezier(.5, 1.5, .5, 1); }
+.theme-toggle .bite { transform: translate(8px, -8px); transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+.theme-toggle .rays { transform-origin: 12px 12px; transition: transform .5s cubic-bezier(.65, 0, .35, 1), opacity .3s ease; }
+:root[data-theme="dark"] .theme-toggle svg { transform: rotate(-40deg); }
+:root[data-theme="dark"] .theme-toggle .core { transform: scale(1.7); }
+:root[data-theme="dark"] .theme-toggle .bite { transform: none; }
+:root[data-theme="dark"] .theme-toggle .rays { transform: rotate(90deg) scale(.4); opacity: 0; }
+/* the page itself cross-fades between themes where the browser supports view transitions */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 
 /* ---------- home / storyboard */
 .home-board { max-width: 1240px; margin: 0 auto; padding: 8vh 16px 10vh; }
@@ -190,9 +239,35 @@ button { font-family: inherit; }
 .data-table caption { text-align: left; font-weight: 600; padding: 8px 0 2px; }
 .data-table th, .data-table td { text-align: left; padding: 2px 8px 2px 0; border-bottom: 1px solid var(--grid); }
 
+/* ---------- "Our sources": the floating button and its page */
+.sources-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 16;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+  font: 600 13px var(--font-ui); color: var(--text-primary); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow);
+  transition: transform .15s ease, border-color .2s ease;
+}
+.sources-fab svg { width: 18px; height: 18px; flex: none; }
+.sources-fab:hover { transform: translateY(-2px); border-color: var(--text-muted); }
+body.on-sources .sources-fab { display: none; }
+.source-list { display: grid; gap: 20px; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.source { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
+.source h2 { font: 700 21px/1.25 var(--mono); letter-spacing: -0.02em; margin: 0 0 .4em; }
+.source h3 { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin: 1.2em 0 .4em; }
+.source-tag { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.source .cite { color: var(--text-secondary); margin: 0 0 .6em; }
+.source .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font: 13px var(--mono); }
+.source ul { margin: 0; padding-left: 1.2em; }
+.source li { margin-bottom: .45em; }
+.source .note { margin: .8em 0 0; }
+.source .cited { margin-top: 1em; font-size: 15px; }
+.source .cited summary { cursor: pointer; font: 600 13px var(--mono); color: var(--text-primary); }
+.source .cited p { margin: .5em 0; color: var(--text-secondary); }
+
 @media (prefers-reduced-motion: reduce) {
   .step, .step-nav { transition: none; }
   .panel-card, .cta { transition: none; }
+  .theme-toggle svg, .theme-toggle .core, .theme-toggle .bite, .theme-toggle .rays, .sources-fab { transition: none; }
 }
 
 /* ---------- phones: chart pinned under the top bar, step cards scroll up over it */
@@ -208,6 +283,10 @@ button { font-family: inherit; }
   .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .step-nav { position: fixed; top: auto; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 15; flex-direction: row; gap: 6px; margin: 0; padding: 4px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 4px 16px rgba(0, 0, 0, .12); }
   .step-nav ol { flex-direction: row; gap: 0; }
+  /* phones: an icon-only button, clear of the step navigation centred along the bottom */
+  .sources-fab { right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .sources-fab span { display: none; }
+  .source { padding: 18px 16px; }
   .nav-dot { width: 20px; height: 32px; }
   .nav-dot::after { inset: 10px 4px; }
   .nav-action { flex-direction: row; width: auto; gap: 4px; padding: 6px 8px; border: 0; border-radius: 999px; font-size: 15px !important; }

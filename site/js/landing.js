@@ -1,21 +1,21 @@
 // Landing page (top of the Storyboard tab). Four frames, one per scroll step:
 //   0  the person (title)          1  the camera moves into the chest: lungs, heart, airways, vessels
 //   2  it dives into a bronchiole: alveoli, healthy, then CF mucus builds up (on a short timer)
-//   3  it pulls back to the lungs, with the four story bubbles around them
+//   3  it pulls back to the lungs, with the three story bubbles around them
 // landing/anatomy.js draws the chest as stacked SVG layers and landing/alveoli.js the close-up; this file
 // moves a camera over them and works out where everything sits in each frame. css/landing.css holds the looks.
 import { onResize, scrollSteps, prefersReducedMotion } from "./lib.js";
 import { buildAnatomy, LOBE_AT, TRACHEA, BRONCHIOLE_AT } from "./landing/anatomy.js";
 import { buildAlveoli, ALV_SIZE, ENTRY, PLUG_AT } from "./landing/alveoli.js";
 
-// ---- the four story bubbles in the last frame, in reading order: top-left, top-right, bottom-left, bottom-right.
+// ---- the three story bubbles in the last frame, in reading order: left, top-right, bottom-right
+// (on phones: two side by side, the third centred below).
 // Edit titles and subtitles here. `target` is the tab a bubble opens; `accent` is that story's colour token;
 // `lobe` is the region of the lungs its connector runs to (and that lights up on hover).
 export const STORIES = [
-  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--story-1", lobe: "rul" },
+  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--story-1", lobe: "rml" },
   { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--story-2", lobe: "lul" },
-  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--story-3", lobe: "rll" },
-  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--story-4", lobe: "lll" },
+  { title: "Story 3", subtitle: "Around the world", target: "world", accent: "--story-4", lobe: "lll" },
 ];
 const LAST = 3;                     // index of the stories frame
 const CF_DELAY = 1700;              // ms of healthy alveoli before the CF state starts
@@ -145,7 +145,7 @@ export function initLanding(root, { onSelect }) {
       const cap2W = Math.min(400, W * 0.34 - pad);
       alvBox = { left: pad + cap2W + 24, top: 0, width: W - (pad + cap2W + 24) - 8, height: H };
       place(caps[2], { left: pad, top: H / 2, width: cap2W, side: true });
-      // 3: lungs a little smaller and centred under the heading, the stories at the four corners
+      // 3: lungs a little smaller and centred under the heading, one story to the left, two to the right
       const cap3W = Math.min(380, W - 2 * pad);
       const h3 = heightAt(caps[3], cap3W);
       const d = Math.max(112, Math.min(H * 0.2, 168));
@@ -161,7 +161,7 @@ export function initLanding(root, { onSelect }) {
       place(caps[3], { left: (W - cap3W) / 2, top: cy - TRACHEA_UP * frames[3].s - 12 - h3, width: cap3W, center: true });
       const dx = lw / 2 + d / 2 + Math.max(28, lw * 0.22);
       const dy = lw * 0.3;
-      placeStories(d, (i) => [frames[3].cx + (i % 2 ? dx : -dx), frames[3].cy + (i < 2 ? -dy : dy)]);
+      placeStories(d, (i) => [frames[3].cx + (i === 0 ? -dx : dx), frames[3].cy + [0, -dy, dy][i]]);
     } else {
       const capW = W - 32;
       // 0: the person at the top (fading out at the waist), title underneath
@@ -180,7 +180,7 @@ export function initLanding(root, { onSelect }) {
       const alvH = Math.min(H - h2 - 32, W * 0.9);
       alvBox = { left: 0, top: 8, width: W, height: alvH };
       place(caps[2], { left: 16, top: alvH + 16, width: capW });
-      // 3: heading at the top, lungs under it, the stories in a 2 × 2 grid below the lungs
+      // 3: heading at the top, lungs under it, the stories below the lungs: two side by side, one centred under them
       const h3 = heightAt(caps[3], capW);
       const top = 12 + h3 + 12;
       const room = H - top - 16;
@@ -192,7 +192,7 @@ export function initLanding(root, { onSelect }) {
       frames[3] = { cx: W / 2, cy: top + TRACHEA_UP * s3, s: s3 };   // trachea clear of the heading
       place(caps[3], { left: 16, top: 12, width: capW, center: true });
       const row1 = frames[3].cy + LUNG_DOWN * s3 + 16 + d / 2;
-      placeStories(d, (i) => [W / 2 + (i % 2 ? 1 : -1) * (d / 2 + 6), row1 + (i < 2 ? 0 : d + 12)]);
+      placeStories(d, (i) => [W / 2 + [-1, 1, 0][i] * (d / 2 + 6), row1 + (i < 2 ? 0 : d + 12)]);
     }
 
     // 2: the camera dives into a bronchiole: it zooms the chest about 7× more, centred on the point
