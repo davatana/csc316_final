@@ -329,11 +329,11 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators 
 
   // Called by the scroll observer whenever a new step becomes active.
   return {
-    setStep(next) {
+    setStep(next, animate = true) {
       if (next === step) return;
       step = next;
       hideTooltip();
-      render(true);
+      render(animate);
     },
   };
 }

@@ -10,5 +10,5 @@ export async function init(root, DATA) {
     d3.csv(DATA + "cftr_modulators.csv", d3.autoType),
   ]);
   const chart = survivalChart(root.querySelector(".scrolly .graphic"), { trend, eras, studies, life, modulators });
-  return { onStep: (i) => chart.setStep(i) };
+  return { onStep: (i, animate) => chart.setStep(i, animate) };
 }
