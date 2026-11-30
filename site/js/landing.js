@@ -1,21 +1,24 @@
-// Landing page (top of the Storyboard tab): a person, then their lungs, then the four stories.
-// The stage stays pinned while the page scrolls past it. landing/anatomy.js draws the chest as stacked
-// SVG layers; this file moves a camera over them and works out where everything sits in each frame.
-// css/landing.css holds the looks.
-import { onResize, scrollSteps } from "./lib.js";
-import { buildAnatomy, LOBE_AT, TRACHEA } from "./landing/anatomy.js";
+// Landing page (top of the Storyboard tab). Four frames, one per scroll step:
+//   0  the person (title)          1  the camera moves into the chest: lungs, heart, airways, vessels
+//   2  it dives into a bronchiole: alveoli, healthy, then CF mucus builds up (on a short timer)
+//   3  it pulls back to the lungs, with the four story bubbles around them
+// landing/anatomy.js draws the chest as stacked SVG layers and landing/alveoli.js the close-up; this file
+// moves a camera over them and works out where everything sits in each frame. css/landing.css holds the looks.
+import { onResize, scrollSteps, prefersReducedMotion } from "./lib.js";
+import { buildAnatomy, LOBE_AT, TRACHEA, BRONCHIOLE_AT } from "./landing/anatomy.js";
+import { buildAlveoli, ALV_SIZE, ENTRY, PLUG_AT } from "./landing/alveoli.js";
 
-// ---- the four story bubbles in frame 3, in reading order: top-left, top-right, bottom-left, bottom-right.
-// Edit titles and subtitles here. `target` is the tab a bubble opens; `accent` is that story's colour token.
+// ---- the four story bubbles in the last frame, in reading order: top-left, top-right, bottom-left, bottom-right.
+// Edit titles and subtitles here. `target` is the tab a bubble opens; `accent` is that story's colour token;
+// `lobe` is the region of the lungs its connector runs to (and that lights up on hover).
 export const STORIES = [
-  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--story-1" },
-  { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--story-2" },
-  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--story-3" },
-  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--story-4" },
+  { title: "Story 1", subtitle: "Longer lives", target: "survival", accent: "--story-1", lobe: "rul" },
+  { title: "Story 2", subtitle: "Two copies, one drug", target: "genes", accent: "--story-2", lobe: "lul" },
+  { title: "Story 3", subtitle: "Him & her", target: "gap", accent: "--story-3", lobe: "rll" },
+  { title: "Story 4", subtitle: "Around the world", target: "world", accent: "--story-4", lobe: "lll" },
 ];
-// Each bubble connects to one lobe (anatomy.js LOBE_AT), in the same order: right upper, left upper,
-// right lower, left lower, so the lines fan out to the four corners.
-const STORY_LOBES = ["rul", "lul", "rll", "lll"];
+const LAST = 3;                     // index of the stories frame
+const CF_DELAY = 1700;              // ms of healthy alveoli before the CF state starts
 
 // ---- framing, in art units (anatomy.js draws the chest in a 600 × 800 space)
 const LC = [300, 410];                    // centre of the pair of lungs; every frame is placed around this point
@@ -26,10 +29,19 @@ const TRACHEA_UP = LC[1] - TRACHEA.top;   // top of the trachea above LC
 const SIL = { top: 40, bottom: 800, width: 430 };   // head top to the bottom edge, shoulder width
 const LAYERS = ["body", "diaphragm", "trachea", "heart", "lungs", "bones"];   // back to front
 
+// Small anatomy labels on the lungs frame: [text, art point, side the text sits on].
+const LABELS = [
+  ["Trachea", [300, 250], "right"],
+  ["Right lung · 3 lobes", [176, 300], "left"],
+  ["Left lung · 2 lobes", [440, 300], "right"],
+  ["Heart, behind the cardiac notch", [356, 500], "right"],
+];
+
 // A frame places LC at (cx, cy) px and draws s px per art unit. project() says where an art point lands.
 const project = (f, [x, y]) => [f.cx + f.s * (x - LC[0]), f.cy + f.s * (y - LC[1])];
 const zoomTransform = (f) => `translate(${f.cx}px, ${f.cy}px) scale(${f.s}) translate(${-LC[0]}px, ${-LC[1]}px)`;
-const LEADER_AT = LOBE_AT.rll;
+// The frame that puts art point p at screen point t with scale s.
+const frameAt = (p, t, s) => ({ cx: t[0] - s * (p[0] - LC[0]), cy: t[1] - s * (p[1] - LC[1]), s });
 
 const escape = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -42,6 +54,10 @@ export function initLanding(root, { onSelect }) {
     <div class="scene" aria-hidden="true">
       ${LAYERS.map((name) => `<div class="layer layer-${name}">${layers[name]}</div>`).join("")}
     </div>
+    <div class="alveoli" aria-hidden="true">${buildAlveoli()}</div>
+    <div class="landing-labels" aria-hidden="true">
+      ${LABELS.map(([text, , side]) => `<span class="a-label is-${side}">${escape(text)}</span>`).join("")}
+    </div>
     <svg class="landing-links" aria-hidden="true" focusable="false">
       ${STORIES.map((st, i) => `<path class="conn" pathLength="1" style="--i:${i};--b-accent:var(${st.accent})"/>`).join("")}
       <path class="leader" pathLength="1"/>
@@ -50,24 +66,29 @@ export function initLanding(root, { onSelect }) {
   stage.insertAdjacentHTML("beforeend", `
     <nav class="landing-stories" aria-label="Stories">
       ${STORIES.map((st, i) => `
-        <a class="story-bubble" href="#${st.target}" data-target="${st.target}"
+        <a class="story-bubble" href="#${st.target}" data-target="${st.target}" data-lobe="${st.lobe}"
            style="--i:${i};--b-accent:var(${st.accent})" aria-label="${escape(`${st.title}: ${st.subtitle}`)}">
           <span class="b-title">${escape(st.title)}</span><span class="b-sub">${escape(st.subtitle)}</span>
         </a>`).join("")}
     </nav>`);
+
+  const scene = stage.querySelector(".scene");
+  const alveoli = stage.querySelector(".alveoli");
+  const caps = [...stage.querySelectorAll(".landing-cap")];
+  const labels = [...stage.querySelectorAll(".a-label")];
   const bubbles = [...stage.querySelectorAll(".story-bubble")];
   const conns = [...stage.querySelectorAll(".conn")];
+  const leader = stage.querySelector(".leader");
+  const leaderDot = stage.querySelector(".leader-dot");
   bubbles.forEach((b) => b.addEventListener("click", (event) => {
     event.preventDefault();
     onSelect(b.dataset.target);
   }));
-  const zoom = stage.querySelector(".scene");
-  const caps = [...stage.querySelectorAll(".landing-cap")];
-  const leader = stage.querySelector(".leader");
-  const leaderDot = stage.querySelector(".leader-dot");
+
   let frames = [];
   let frame = 0;
-  let focusStories = false;   // set by "Skip to the stories": focus the first bubble once frame 3 is up
+  let cfTimer = 0;
+  let focusStories = false;   // set by "Skip to the stories": focus the first bubble once the stories are up
 
   // Puts a caption at a box ({left, top | bottom, width}); `side` centres it vertically on `top`.
   function place(cap, box) {
@@ -96,37 +117,38 @@ export function initLanding(root, { onSelect }) {
     const cap0W = Math.min(440, wide0.cx - (SIL.width / 2) * u0 - pad - 40);
     const portrait = W < 640 || cap0W < 280;
     section.classList.toggle("is-portrait", portrait);
+    let alvBox;   // where the alveoli close-up sits: {left, top, width, height}
 
     if (!portrait) {
       // 0: the person rises from the bottom edge, title on the left
       frames[0] = wide0;
       place(caps[0], { left: pad, top: H / 2, width: cap0W, side: true });
-      // 1: zoomed into the lungs on the right, the explanation on the left
+      // 1: into the chest: the lungs fill the right of the screen, the explanation on the left
       const s1 = Math.min((H * 0.88) / (LUNG_TOP + LUNG_DOWN), (W * 0.44) / LUNG_W);
-      const lw1 = LUNG_W * s1;
       frames[1] = { cx: W * 0.64, cy: H * 0.5 + ((LUNG_TOP - LUNG_DOWN) / 2) * s1, s: s1 };
-      const cap1W = Math.min(400, frames[1].cx - lw1 / 2 - pad - 56);
+      const cap1W = Math.min(400, frames[1].cx - (LUNG_W / 2) * s1 - pad - 56);
       place(caps[1], { left: pad, top: H / 2, width: cap1W, side: true });
-      const [ex, ey] = project(frames[1], LEADER_AT);
-      const sx = pad + cap1W + 16;
-      drawLeader(`M${sx},${H / 2}C${(sx + ex) / 2},${H / 2} ${(sx + ex) / 2},${ey} ${ex},${ey}`, ex, ey);
-      // 2: lungs a little smaller and centred under the heading, the stories at the four corners
-      const cap2W = Math.min(380, W - 2 * pad);
-      const h2 = heightAt(caps[2], cap2W);
+      // 2: the close-up fills the right of the screen; the caption sits on the left
+      const cap2W = Math.min(400, W * 0.34 - pad);
+      alvBox = { left: pad + cap2W + 24, top: 0, width: W - (pad + cap2W + 24) - 8, height: H };
+      place(caps[2], { left: pad, top: H / 2, width: cap2W, side: true });
+      // 3: lungs a little smaller and centred under the heading, the stories at the four corners
+      const cap3W = Math.min(380, W - 2 * pad);
+      const h3 = heightAt(caps[3], cap3W);
       const d = Math.max(112, Math.min(H * 0.2, 168));
-      let lw2 = Math.min(H * 0.4, W * 0.26);
+      let lw = Math.min(H * 0.4, W * 0.26);
       let cy;
       // Shrink the lungs until the heading (above the trachea) and the bottom bubbles both fit.
       for (let k = 0; k < 8; k++) {
-        cy = Math.max(H * 0.58, 12 + h2 + 12 + TRACHEA_UP * (lw2 / LUNG_W));
-        if (cy + lw2 * 0.3 + d / 2 <= H - 12) break;
-        lw2 *= 0.9;
+        cy = Math.max(H * 0.58, 12 + h3 + 12 + TRACHEA_UP * (lw / LUNG_W));
+        if (cy + lw * 0.3 + d / 2 <= H - 12) break;
+        lw *= 0.9;
       }
-      frames[2] = { cx: W / 2, cy, s: lw2 / LUNG_W };
-      place(caps[2], { left: (W - cap2W) / 2, top: cy - TRACHEA_UP * frames[2].s - 12 - h2, width: cap2W, center: true });
-      const dx = lw2 / 2 + d / 2 + Math.max(28, lw2 * 0.22);
-      const dy = lw2 * 0.3;
-      placeStories(d, (i) => [frames[2].cx + (i % 2 ? dx : -dx), frames[2].cy + (i < 2 ? -dy : dy)]);
+      frames[3] = { cx: W / 2, cy, s: lw / LUNG_W };
+      place(caps[3], { left: (W - cap3W) / 2, top: cy - TRACHEA_UP * frames[3].s - 12 - h3, width: cap3W, center: true });
+      const dx = lw / 2 + d / 2 + Math.max(28, lw * 0.22);
+      const dy = lw * 0.3;
+      placeStories(d, (i) => [frames[3].cx + (i % 2 ? dx : -dx), frames[3].cy + (i < 2 ? -dy : dy)]);
     } else {
       const capW = W - 32;
       // 0: the person at the top (fading out at the waist), title underneath
@@ -139,35 +161,64 @@ export function initLanding(root, { onSelect }) {
       const h1 = heightAt(caps[1], capW);
       const s1 = Math.min((W * 0.86) / LUNG_W, (H - h1 - 56) / (LUNG_TOP + LUNG_DOWN));
       frames[1] = { cx: W / 2, cy: 16 + LUNG_TOP * s1, s: s1 };
-      const top1 = frames[1].cy + LUNG_DOWN * s1 + 24;
-      place(caps[1], { left: 16, top: top1, width: capW });
-      const [ex, ey] = project(frames[1], LEADER_AT);
-      drawLeader(`M${ex},${top1 - 8}V${ey}`, ex, ey);
-      // 2: heading at the top, lungs under it, the stories in a 2 × 2 grid below the lungs
+      place(caps[1], { left: 16, top: frames[1].cy + LUNG_DOWN * s1 + 24, width: capW });
+      // 2: the close-up at the top, the caption underneath
       const h2 = heightAt(caps[2], capW);
-      const top = 12 + h2 + 12;
+      const alvH = Math.min(H - h2 - 32, W * 0.9);
+      alvBox = { left: 0, top: 8, width: W, height: alvH };
+      place(caps[2], { left: 16, top: alvH + 16, width: capW });
+      // 3: heading at the top, lungs under it, the stories in a 2 × 2 grid below the lungs
+      const h3 = heightAt(caps[3], capW);
+      const top = 12 + h3 + 12;
       const room = H - top - 16;
       const tall = (TRACHEA_UP + LUNG_DOWN) / LUNG_W;      // trachea top to lung base, per unit of lung width
       let d = Math.min((W - 48) / 2, 150);
-      let lw2 = Math.min(W * 0.42, (room - 2 * d - 28) / tall);
-      if (lw2 < W * 0.24) { lw2 = W * 0.24; d = Math.max(84, (room - lw2 * tall - 28) / 2); }
-      const s2 = lw2 / LUNG_W;
-      frames[2] = { cx: W / 2, cy: top + TRACHEA_UP * s2, s: s2 };   // trachea clear of the heading
-      place(caps[2], { left: 16, top: 12, width: capW, center: true });
-      const row1 = frames[2].cy + LUNG_DOWN * s2 + 16 + d / 2;
+      let lw = Math.min(W * 0.42, (room - 2 * d - 28) / tall);
+      if (lw < W * 0.24) { lw = W * 0.24; d = Math.max(84, (room - lw * tall - 28) / 2); }
+      const s3 = lw / LUNG_W;
+      frames[3] = { cx: W / 2, cy: top + TRACHEA_UP * s3, s: s3 };   // trachea clear of the heading
+      place(caps[3], { left: 16, top: 12, width: capW, center: true });
+      const row1 = frames[3].cy + LUNG_DOWN * s3 + 16 + d / 2;
       placeStories(d, (i) => [W / 2 + (i % 2 ? 1 : -1) * (d / 2 + 6), row1 + (i < 2 ? 0 : d + 12)]);
     }
+
+    // 2: the camera dives into a bronchiole: it zooms the chest about 7× more, centred on the point
+    // where the close-up's bronchiole enters, while the close-up grows out of that same point.
+    const k = Math.min(alvBox.width / ALV_SIZE[0], alvBox.height / ALV_SIZE[1]);
+    const ox = alvBox.left + (alvBox.width - ALV_SIZE[0] * k) / 2;
+    const oy = alvBox.top + (alvBox.height - ALV_SIZE[1] * k) / 2;
+    const toScreen = ([x, y]) => [ox + x * k, oy + y * k];
+    const entry = toScreen(ENTRY);
+    frames[2] = frameAt(BRONCHIOLE_AT, entry, frames[1].s * 7);
+    Object.assign(alveoli.style, { left: `${alvBox.left}px`, top: `${alvBox.top}px`, width: `${alvBox.width}px`, height: `${alvBox.height}px` });
+    alveoli.style.transformOrigin = `${entry[0] - alvBox.left}px ${entry[1] - alvBox.top}px`;
+
+    // annotation line from the frame-2 caption to the mucus plug
+    const [ex, ey] = toScreen(PLUG_AT);
+    if (!portrait) {
+      const sx = caps[2].offsetLeft + caps[2].offsetWidth + 14;
+      drawLeader(`M${sx},${H / 2}C${(sx + ex) / 2},${H / 2} ${(sx + ex) / 2},${ey} ${ex},${ey}`, ex, ey);
+    } else {
+      drawLeader(`M${ex},${caps[2].offsetTop - 8}V${ey + 10}`, ex, ey);
+    }
+
+    // anatomy labels on the lungs frame
+    labels.forEach((el, i) => {
+      const [x, y] = project(frames[1], LABELS[i][1]);
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+    });
     apply();
   }
 
-  // Sizes and places the bubbles (centre(i) → [x, y]) and draws each one's line to the lungs.
+  // Sizes and places the bubbles (centre(i) → [x, y]) and draws each one's line to its lobe.
   function placeStories(d, centre) {
     bubbles.forEach((b, i) => {
       const [x, y] = centre(i);
       Object.assign(b.style, { left: `${x - d / 2}px`, top: `${y - d / 2}px`, width: `${d}px`, height: `${d}px` });
       b.classList.toggle("is-small", d < 130);
-      // from the lungs to the bubble's rim, leaving and arriving horizontally
-      const [ax, ay] = project(frames[2], LOBE_AT[STORY_LOBES[i]]);
+      // from the lobe to the bubble's rim, leaving and arriving horizontally
+      const [ax, ay] = project(frames[LAST], LOBE_AT[STORIES[i].lobe]);
       const len = Math.hypot(ax - x, ay - y) || 1;
       const ex = x + ((ax - x) / len) * (d / 2 + 3);
       const ey = y + ((ay - y) / len) * (d / 2 + 3);
@@ -185,8 +236,12 @@ export function initLanding(root, { onSelect }) {
   function apply() {
     if (!frames[frame]) return;
     section.dataset.frame = frame;
-    zoom.style.transform = zoomTransform(frames[frame]);
-    if (frame === 2 && focusStories) {
+    scene.style.transform = zoomTransform(frames[frame]);
+    // Healthy alveoli first, then the CF state. Leaving the frame puts them back to healthy.
+    clearTimeout(cfTimer);
+    if (frame === 2) cfTimer = setTimeout(() => section.classList.add("is-cf"), prefersReducedMotion() ? 600 : CF_DELAY);
+    else section.classList.remove("is-cf");
+    if (frame === LAST && focusStories) {
       focusStories = false;
       bubbles[0].focus({ preventScroll: true });
     }
@@ -202,7 +257,7 @@ export function initLanding(root, { onSelect }) {
 
   onResize(stage, layout);
 
-  // The three empty .step spacers drive the frames, like the story tabs' steps drive their charts.
+  // The empty .step spacers drive the frames, like the story tabs' steps drive their charts.
   const scroller = scrollSteps(section, (i, animate) => {
     frame = i;
     if (animate) apply();
@@ -212,7 +267,7 @@ export function initLanding(root, { onSelect }) {
   // Keyboard and screen-reader users can jump past the animation straight to the stories.
   stage.querySelector(".landing-skip").addEventListener("click", () => {
     focusStories = true;
-    scroller.goTo(2);
+    scroller.goTo(LAST);
   });
 
   return { reset: scroller.reset, goTo: scroller.goTo };

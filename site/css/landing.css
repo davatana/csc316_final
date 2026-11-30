@@ -74,19 +74,64 @@
 .landing .sternum { fill: #dcd2cc; }
 .landing .clavicle { fill: none; stroke: #c9bdb6; stroke-width: 8; stroke-linecap: round; }
 
-/* Frames ≥ 1: the camera is in the chest; the body and bones fall back */
-.landing:not([data-frame="0"]) .layer-body { opacity: .35; }
-.landing:not([data-frame="0"]) .layer-bones { opacity: .12; }
+/* ---- camera + depth of field. Frames: 0 body · 1 lungs · 2 alveoli · 3 stories.
+   Layers behind the focus point (body, bones) blur and fade as the camera moves into the chest. */
+.landing[data-frame="1"] .layer-body, .landing[data-frame="3"] .layer-body { opacity: .32; filter: blur(3px); }
+.landing[data-frame="1"] .layer-bones, .landing[data-frame="3"] .layer-bones { opacity: .14; filter: blur(1.5px); }
+.landing[data-frame="1"] .layer-diaphragm { filter: blur(1px); }
+/* 2: the chest zooms past and fades while the close-up grows out of the bronchiole */
+.landing .scene { transition: transform 1.2s var(--ease), opacity .6s ease, filter .6s ease; }
+.landing[data-frame="2"] .scene { opacity: 0; filter: blur(6px); transition: transform 1.2s var(--ease), opacity .5s ease .45s, filter .5s ease .3s; }
 
-/* The annotation line from the frame-2 text to a mucus plug, drawn on. */
-.landing .leader { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
-.landing .leader-dot { fill: none; stroke: var(--text-primary); stroke-width: 2; opacity: 0; transition: opacity .2s ease; }
-.landing[data-frame="1"] .leader { stroke-dashoffset: 0; transition: stroke-dashoffset .8s var(--ease) 1.2s; }
-.landing[data-frame="1"] .leader-dot { opacity: 1; transition: opacity .3s ease 1.9s; }
+/* ---- anatomy labels (frame 1), kicker style, each with a dot on its structure */
+.landing-labels { position: absolute; inset: 0; pointer-events: none; }
+.a-label { position: absolute; font: 400 13px/1.2 var(--font-ui); color: var(--ink-600); white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
+.a-label::before { content: ""; position: absolute; top: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-900); box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); transform: translate(-50%, -50%); }
+.a-label.is-right { transform: translate(14px, -50%); } .a-label.is-right::before { left: -14px; top: 50%; }
+.a-label.is-left { transform: translate(calc(-100% - 14px), -50%); } .a-label.is-left::before { left: calc(100% + 14px); top: 50%; }
+.a-label { background: rgba(255, 255, 255, .78); padding: 3px 6px; border-radius: 4px; }
+.landing[data-frame="1"] .a-label { opacity: 1; transition: opacity .5s ease 1s; }
+
+/* ---- the alveoli close-up (frame 2): healthy first, then .is-cf */
+.landing .alveoli { position: absolute; pointer-events: none; opacity: 0; transform: scale(.08); transition: opacity .4s ease, transform 1.1s var(--ease); }
+.landing[data-frame="2"] .alveoli { opacity: 1; transform: none; transition: opacity .6s ease .35s, transform 1.2s var(--ease); }
+.alveoli-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.alveoli .wall-edge, .alveoli .wall, .alveoli .muscle, .alveoli .lumen { fill: none; stroke-linecap: round; }
+.alveoli .wall-edge { stroke: var(--tissue-600); stroke-width: 96; opacity: .45; }
+.alveoli .wall-edge.duct { stroke-width: 46; }
+.alveoli .wall { stroke: url(#al-wall); stroke-width: 90; }
+.alveoli .wall.duct { stroke-width: 40; }
+.alveoli .muscle { stroke: var(--tissue-400); stroke-width: 90; stroke-dasharray: 2 15; opacity: .3; }
+.alveoli .lumen { stroke: #fff6f3; stroke-width: 54; transition: stroke-width 1.6s var(--ease); }
+.alveoli .lumen.duct { stroke-width: 22; }
+.alveoli .sac { fill: url(#al-sac); stroke: var(--tissue-400); stroke-width: 1.2; }
+.alveoli .capillaries { fill: none; stroke: url(#al-cap); stroke-width: 1.5; stroke-linecap: round; opacity: .75; }
+.alveoli .sac-gloss { fill: url(#al-gloss); opacity: .75; }
+.alveoli .sac-dim { fill: #cbc2bc; opacity: 0; transition: opacity 1.4s ease; }
+.alveoli .plug { fill: url(#al-mucus); stroke: var(--mucus-deep); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform .5s ease, opacity .3s ease; }
+.alveoli .blob { fill: url(#al-mucus); stroke: var(--mucus-deep); stroke-width: 1; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .3s ease; }
+.alveoli .notes text { font: 400 15px var(--font-ui); fill: var(--ink-600); }
+.alveoli .notes path { fill: none; stroke: var(--ink-500); stroke-width: 1.2; }
+.alveoli .note { opacity: 0; transition: opacity .4s ease; }
+.landing[data-frame="2"] .note-healthy { opacity: 1; transition-delay: 1s; }
+/* CF: mucus fills the bronchiole, the passage narrows, plugs block the ducts, the alveoli dim */
+.landing.is-cf .alveoli .lumen { stroke-width: 18; }
+.landing.is-cf .alveoli .lumen.duct { stroke-width: 7; }
+.landing.is-cf .alveoli .plug { opacity: 1; transform: none; transition: transform 1.8s var(--ease), opacity .4s ease; }
+.landing.is-cf .alveoli .blob { transform: none; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) calc(.8s + var(--i) * .2s); }
+.landing.is-cf .alveoli .sac-dim { opacity: .55; transition-delay: .9s; }
+.landing.is-cf .note-healthy { opacity: .35; }
+.landing.is-cf .note-cf { opacity: 1; transition-delay: 1.2s; }
+
+/* The annotation line from the frame-2 caption to the mucus plug, drawn on once CF starts. */
+.landing .leader { fill: none; stroke: var(--ink-500); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
+.landing .leader-dot { fill: var(--paper); stroke: var(--ink-900); stroke-width: 1.5; opacity: 0; transition: opacity .2s ease; }
+.landing.is-cf .leader { stroke-dashoffset: 0; transition: stroke-dashoffset .8s var(--ease) 1.4s; }
+.landing.is-cf .leader-dot { opacity: 1; transition: opacity .3s ease 2.1s; }
 
 /* Frame 2 → 3: the lines to the stories draw on, one after another. */
 .landing .conn { fill: none; stroke: color-mix(in srgb, var(--b-accent) 75%, var(--text-muted)); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
-.landing[data-frame="2"] .conn { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(.5s + var(--i) * .15s); }
+.landing[data-frame="3"] .conn { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(.5s + var(--i) * .15s); }
 .landing.is-portrait .conn { display: none; }
 
 /* ---- story bubbles: real links, positioned by landing.js, shown only in frame 3 */
@@ -99,7 +144,7 @@
   opacity: 0; visibility: hidden; transform: scale(.6);
   transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s, background-color .2s ease, box-shadow .2s ease;
 }
-.landing[data-frame="2"] .story-bubble {
+.landing[data-frame="3"] .story-bubble {
   opacity: 1; visibility: visible; transform: none;
   transition: opacity .45s ease calc(.6s + var(--i) * .15s), transform .55s cubic-bezier(.34, 1.56, .64, 1) calc(.6s + var(--i) * .15s), visibility 0s, background-color .2s ease, box-shadow .2s ease;
 }
@@ -120,7 +165,8 @@
 .landing:not([data-frame]) .landing-cap[data-cap="0"],   /* before (or without) landing.js: still show the title */
 .landing[data-frame="0"] .landing-cap[data-cap="0"],
 .landing[data-frame="1"] .landing-cap[data-cap="1"],
-.landing[data-frame="2"] .landing-cap[data-cap="2"] { --y: 0px; opacity: 1; visibility: visible; transition: opacity .5s ease .35s, transform .5s ease .35s, visibility 0s; }
+.landing[data-frame="2"] .landing-cap[data-cap="2"],
+.landing[data-frame="3"] .landing-cap[data-cap="3"] { --y: 0px; opacity: 1; visibility: visible; transition: opacity .5s ease .35s, transform .5s ease .35s, visibility 0s; }
 .landing-cap.is-center { text-align: center; }
 .landing-cap.is-center .landing-dek, .landing-cap.is-center p { margin-left: auto; margin-right: auto; }
 
@@ -156,7 +202,11 @@
 .landing-tag i:nth-child(3) { left: -4px; bottom: -4px; } .landing-tag i:nth-child(4) { right: -4px; bottom: -4px; }
 
 .landing-key { display: flex; align-items: center; gap: 8px; font-size: 15px !important; color: var(--ink-500) !important; }
-.landing-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--mucus); border: 1px solid var(--mucus-deep); }
+.landing-cap .landing-key { margin: 0 0 6px; }
+.landing-key i { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.landing-key .k-mucus { background: var(--mucus); border: 1px solid var(--mucus-deep); }
+.landing-key .k-deoxy { background: var(--deoxy); }
+.landing-key .k-oxy { background: var(--oxy); }
 
 /* CTA pill: pale red fill, thin red border, uppercase label */
 .landing-skip {
