@@ -28,6 +28,8 @@ const LUNG_DOWN = 600 - LC[1];            // lung bases below LC
 const TRACHEA_UP = LC[1] - TRACHEA.top;   // top of the trachea above LC
 const SIL = { top: 40, bottom: 800, width: 430 };   // head top to the bottom edge, shoulder width
 const LAYERS = ["body", "diaphragm", "trachea", "heart", "lungs", "bones"];   // back to front
+// Cursor parallax: how far each layer drifts (screen px at full pointer offset). Nearer layers move more.
+const DEPTH = { body: -3, diaphragm: 1, trachea: 2, heart: 2.5, lungs: 4, bones: 6 };
 
 // Small anatomy labels on the lungs frame: [text, art point, side the text sits on].
 const LABELS = [
@@ -52,14 +54,14 @@ export function initLanding(root, { onSelect }) {
   const { layers } = buildAnatomy();
   stage.insertAdjacentHTML("afterbegin", `
     <div class="scene" aria-hidden="true">
-      ${LAYERS.map((name) => `<div class="layer layer-${name}">${layers[name]}</div>`).join("")}
+      ${LAYERS.map((name) => `<div class="layer layer-${name}" style="--depth:${DEPTH[name]}">${layers[name]}</div>`).join("")}
     </div>
     <div class="alveoli" aria-hidden="true">${buildAlveoli()}</div>
     <div class="landing-labels" aria-hidden="true">
       ${LABELS.map(([text, , side]) => `<span class="a-label is-${side}">${escape(text)}</span>`).join("")}
     </div>
     <svg class="landing-links" aria-hidden="true" focusable="false">
-      ${STORIES.map((st, i) => `<path class="conn" pathLength="1" style="--i:${i};--b-accent:var(${st.accent})"/>`).join("")}
+      ${STORIES.map((st, i) => `<g class="conn-pair" style="--i:${i};--b-accent:var(${st.accent})"><path class="conn-glow" pathLength="1"/><path class="conn" pathLength="1"/></g>`).join("")}
       <path class="leader" pathLength="1"/>
       <circle class="leader-dot" r="4"/>
     </svg>`);
@@ -77,13 +79,24 @@ export function initLanding(root, { onSelect }) {
   const caps = [...stage.querySelectorAll(".landing-cap")];
   const labels = [...stage.querySelectorAll(".a-label")];
   const bubbles = [...stage.querySelectorAll(".story-bubble")];
-  const conns = [...stage.querySelectorAll(".conn")];
+  const conns = [...stage.querySelectorAll(".conn-pair")];
+  const lobes = new Map([...stage.querySelectorAll(".lobe")].map((el) => [el.dataset.lobe, el]));
   const leader = stage.querySelector(".leader");
   const leaderDot = stage.querySelector(".leader-dot");
-  bubbles.forEach((b) => b.addEventListener("click", (event) => {
-    event.preventDefault();
-    onSelect(b.dataset.target);
-  }));
+  bubbles.forEach((b, i) => {
+    b.addEventListener("click", (event) => {
+      event.preventDefault();
+      onSelect(b.dataset.target);
+    });
+    // Hovering or focusing a bubble lights up its lobe (in the story's colour) and its connector.
+    const lobe = lobes.get(b.dataset.lobe);
+    const on = () => { lobe.style.fill = `var(${STORIES[i].accent})`; lobe.classList.add("is-hl"); conns[i].classList.add("is-hl"); };
+    const off = () => { lobe.classList.remove("is-hl"); conns[i].classList.remove("is-hl"); };
+    b.addEventListener("pointerenter", on);
+    b.addEventListener("pointerleave", off);
+    b.addEventListener("focus", on);
+    b.addEventListener("blur", off);
+  });
 
   let frames = [];
   let frame = 0;
@@ -223,7 +236,7 @@ export function initLanding(root, { onSelect }) {
       const ex = x + ((ax - x) / len) * (d / 2 + 3);
       const ey = y + ((ay - y) / len) * (d / 2 + 3);
       const mx = (ax + ex) / 2;
-      conns[i].setAttribute("d", `M${ax},${ay}C${mx},${ay} ${mx},${ey} ${ex},${ey}`);
+      for (const path of conns[i].children) path.setAttribute("d", `M${ax},${ay}C${mx},${ay} ${mx},${ey} ${ex},${ey}`);
     });
   }
 
@@ -256,6 +269,27 @@ export function initLanding(root, { onSelect }) {
   }
 
   onResize(stage, layout);
+
+  // ---- cursor parallax: a few px per layer, applied once per animation frame.
+  // Offsets are divided by the camera scale so they stay a few screen px at any zoom.
+  let pointer = null;
+  let raf = 0;
+  const motionOK = () => !prefersReducedMotion() && window.matchMedia("(hover: hover)").matches;
+  stage.addEventListener("pointermove", (event) => {
+    if (!motionOK()) return;
+    const r = stage.getBoundingClientRect();
+    pointer = [((event.clientX - r.left) / r.width) * 2 - 1, ((event.clientY - r.top) / r.height) * 2 - 1];
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      const s = frames[frame]?.s || 1;
+      scene.style.setProperty("--px", (pointer[0] / s).toFixed(3));
+      scene.style.setProperty("--py", (pointer[1] / s).toFixed(3));
+    });
+  });
+  stage.addEventListener("pointerleave", () => { scene.style.setProperty("--px", 0); scene.style.setProperty("--py", 0); });
+
+  // ---- pause the breathing and blood flow while the landing is off screen
+  new IntersectionObserver(([e]) => section.classList.toggle("is-offscreen", !e.isIntersecting)).observe(section);
 
   // The empty .step spacers drive the frames, like the story tabs' steps drive their charts.
   const scroller = scrollSteps(section, (i, animate) => {

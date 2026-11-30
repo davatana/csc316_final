@@ -31,7 +31,28 @@
   --deoxy: var(--vein);     /* deoxygenated blood: pulmonary arteries, venae cavae */
 }
 .landing .scene { position: absolute; left: 0; top: 0; width: 600px; height: 800px; transform-origin: 0 0; transition: transform 1.2s var(--ease); }
-.landing .layer { position: absolute; inset: 0; transition: opacity .8s ease, filter .8s ease; }
+.landing .layer {
+  position: absolute; inset: 0; transition: opacity .8s ease, filter .8s ease, transform .6s cubic-bezier(.2, .7, .3, 1);
+  /* cursor parallax (landing.js sets --px/--py on .scene) */
+  transform: translate(calc(var(--px, 0) * var(--depth, 0) * 1px), calc(var(--py, 0) * var(--depth, 0) * 1px));
+}
+
+/* ---- breathing: the lungs (with their airways and vessels) expand from the hilum while the diaphragm
+   moves down, then both relax. Only scale/translate are animated, on composited layers. */
+.landing .layer-lungs { transform-origin: 300px 400px; animation: an-breathe 5.6s ease-in-out infinite; }
+.landing .layer-diaphragm { animation: an-diaphragm 5.6s ease-in-out infinite; }
+.landing .layer-bones { transform-origin: 300px 420px; animation: an-ribs 5.6s ease-in-out infinite; }
+@keyframes an-breathe { 0%, 100% { scale: 1; } 45% { scale: 1.022 1.034; } }
+@keyframes an-diaphragm { 0%, 100% { translate: 0 0; } 45% { translate: 0 9px; } }
+@keyframes an-ribs { 0%, 100% { scale: 1; } 45% { scale: 1.012 1.006; } }
+/* blood flow: dashes move outward along the (blue) arteries and back toward the heart along the (red) veins */
+.landing .flow path { opacity: .75; }
+.landing .flow-a { animation: an-flow-out 2.6s linear infinite; }
+.landing .flow-v { animation: an-flow-in 2.6s linear infinite; }
+@keyframes an-flow-out { to { stroke-dashoffset: -20; } }
+@keyframes an-flow-in { to { stroke-dashoffset: 20; } }
+/* nothing moves while the landing is off screen, or behind the alveoli close-up */
+.landing.is-offscreen *, .landing[data-frame="2"] .scene * { animation-play-state: paused !important; }
 .landing .layer-svg { display: block; overflow: visible; }
 .landing-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
@@ -54,7 +75,7 @@
 .landing .lung-edge { fill: none; stroke: var(--tissue-600); stroke-width: 1.4; opacity: .75; }
 .landing .lung-rim { fill: none; stroke: var(--tissue-600); stroke-width: 22; opacity: .3; }
 .landing .lobe { fill: var(--artery); opacity: 0; transition: opacity .3s ease; }
-.landing .lobe.is-hl { opacity: .16; }
+.landing .lobe.is-hl { opacity: .22; }
 .landing .fissures path { fill: none; stroke: var(--tissue-600); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
 .landing .vessels path { fill: none; stroke-linecap: round; }
 .landing .arteries path { stroke: var(--deoxy); }
@@ -65,7 +86,7 @@
 .landing .aw-out { stroke: #d2988e; }
 .landing .aw-in { stroke: #fff4f0; }
 .landing .airways .g6, .landing .airways .g7 { opacity: .6; }
-.landing .flow path { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2 18; opacity: 0; }
+.landing .flow path { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2 18; }
 .landing .gloss { opacity: .5; }
 /* bones lie in front of the lungs, kept faint */
 .landing .layer-bones { opacity: .42; }
@@ -130,9 +151,14 @@
 .landing.is-cf .leader-dot { opacity: 1; transition: opacity .3s ease 2.1s; }
 
 /* Frame 2 → 3: the lines to the stories draw on, one after another. */
-.landing .conn { fill: none; stroke: color-mix(in srgb, var(--b-accent) 75%, var(--text-muted)); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
-.landing[data-frame="3"] .conn { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(.5s + var(--i) * .15s); }
-.landing.is-portrait .conn { display: none; }
+/* Connectors look like fine vessels: a soft sheath around a thin core, in the story's colour. */
+.landing .conn, .landing .conn-glow { fill: none; stroke: var(--b-accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease, stroke-width .2s ease, opacity .2s ease; }
+.landing .conn { stroke-width: 1.6; }
+.landing .conn-glow { stroke-width: 6; opacity: .14; }
+.landing[data-frame="3"] .conn, .landing[data-frame="3"] .conn-glow { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease) calc(.5s + var(--i) * .15s), stroke-width .2s ease, opacity .2s ease; }
+.landing .conn-pair.is-hl .conn { stroke-width: 2.6; }
+.landing .conn-pair.is-hl .conn-glow { opacity: .3; stroke-width: 9; }
+.landing.is-portrait .conn-pair { display: none; }
 
 /* ---- story bubbles: real links, positioned by landing.js, shown only in frame 3 */
 .landing-stories { position: absolute; inset: 0; pointer-events: none; }
