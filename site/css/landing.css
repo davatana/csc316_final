@@ -95,11 +95,19 @@
 .landing-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--mucus); }
 
 /* "Scroll ↓" cue under the first frame */
-.landing-cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); opacity: 0; transition: opacity .3s ease; }
+.landing-cue { position: absolute; left: clamp(16px, 6vw, 72px); bottom: 18px; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); opacity: 0; transition: opacity .3s ease; }
 .landing-cue span { font-size: 18px; animation: landing-bob 1.8s ease-in-out infinite; }
 @keyframes landing-bob { 50% { transform: translateY(5px); } }
 .landing[data-frame="0"] .landing-cue { opacity: 1; transition-delay: .4s; }
 .landing.is-portrait .landing-cue { display: none; }
+
+.landing-skip { font: 600 13px var(--mono); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.landing-skip:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Reduced motion: frames switch without zooming, drawing or breathing. */
+@media (prefers-reduced-motion: reduce) {
+  .landing *, .landing *::before, .landing *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+}
 
 /* Resizes jump straight to the new layout. */
 .landing.is-instant, .landing.is-instant * { transition: none !important; }

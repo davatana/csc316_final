@@ -108,6 +108,7 @@ export function initLanding(root, { onSelect }) {
   const leaderDot = stage.querySelector(".leader-dot");
   let frames = [];
   let frame = 0;
+  let focusStories = false;   // set by "Skip to the stories": focus the first bubble once frame 3 is up
 
   // Puts a caption at a box ({left, top | bottom, width}); `side` centres it vertically on `top`.
   function place(cap, box) {
@@ -149,13 +150,20 @@ export function initLanding(root, { onSelect }) {
       const [ex, ey] = project(frames[1], LEADER_AT);
       const sx = pad + cap1W + 16;
       drawLeader(`M${sx},${H / 2}C${(sx + ex) / 2},${H / 2} ${(sx + ex) / 2},${ey} ${ex},${ey}`, ex, ey);
-      // 2: lungs a little smaller and centred, room for the stories around them
-      const lw2 = Math.min(H * 0.4, W * 0.26);
-      frames[2] = { cx: W / 2, cy: H * 0.58, s: lw2 / LUNG_W };
+      // 2: lungs a little smaller and centred under the heading, the stories at the four corners
       const cap2W = Math.min(380, W - 2 * pad);
-      place(caps[2], { left: (W - cap2W) / 2, bottom: H - (frames[2].cy - 0.9 * lw2) + 12, width: cap2W, center: true });
-      // the stories sit at the four corners around the lungs, each joined to them by a line
+      const h2 = heightAt(caps[2], cap2W);
       const d = Math.max(112, Math.min(H * 0.2, 168));
+      let lw2 = Math.min(H * 0.4, W * 0.26);
+      let cy;
+      // Shrink the lungs until the heading (above the trachea) and the bottom bubbles both fit.
+      for (let k = 0; k < 8; k++) {
+        cy = Math.max(H * 0.58, 12 + h2 + 12 + TRACHEA_UP * (lw2 / LUNG_W));
+        if (cy + lw2 * 0.36 + d / 2 <= H - 12) break;
+        lw2 *= 0.9;
+      }
+      frames[2] = { cx: W / 2, cy, s: lw2 / LUNG_W };
+      place(caps[2], { left: (W - cap2W) / 2, top: cy - TRACHEA_UP * frames[2].s - 12 - h2, width: cap2W, center: true });
       const dx = lw2 / 2 + d / 2 + Math.max(28, lw2 * 0.22);
       const dy = lw2 * 0.36;
       placeStories(d, (i) => [frames[2].cx + (i % 2 ? dx : -dx), frames[2].cy + (i < 2 ? -dy : dy)]);
@@ -174,7 +182,6 @@ export function initLanding(root, { onSelect }) {
       place(caps[1], { left: 16, top: top1, width: capW });
       const [ex, ey] = project(frames[1], LEADER_AT);
       drawLeader(`M${ex},${top1 - 8}V${ey}`, ex, ey);
-      // 2: heading at the top, lungs under it (the stories go below the lungs)
       // 2: heading at the top, lungs under it, the stories in a 2 × 2 grid below the lungs
       const h2 = heightAt(caps[2], capW);
       const top = 12 + h2 + 12;
@@ -218,6 +225,10 @@ export function initLanding(root, { onSelect }) {
     if (!frames[frame]) return;
     section.dataset.frame = frame;
     zoom.style.transform = zoomTransform(frames[frame]);
+    if (frame === 2 && focusStories) {
+      focusStories = false;
+      bubbles[0].focus({ preventScroll: true });
+    }
   }
 
   // Jumps to a frame with no transitions (a reset, or the first frame on load).
@@ -235,6 +246,12 @@ export function initLanding(root, { onSelect }) {
     frame = i;
     if (animate) apply();
     else instantly(apply);
+  });
+
+  // Keyboard and screen-reader users can jump past the animation straight to the stories.
+  stage.querySelector(".landing-skip").addEventListener("click", () => {
+    focusStories = true;
+    scroller.goTo(2);
   });
 
   return { reset: scroller.reset, goTo: scroller.goTo };

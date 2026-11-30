@@ -22,5 +22,7 @@ The site is static (no build step) and is published straight from the `main` bra
   - `site/index.html` holds all the story text. Each step is an `<article class="step" data-step="N">`.
   - `site/js/main.js` switches tabs, loads each tab's data the first time it is opened, and hooks its steps to its chart with `scrollSteps`/`stepNav` from `lib.js`. `site/js/chapters/*.js` set up each tab: `survival`, `genes`, `gap`, `world`.
   - `site/js/charts/` holds the charts: `survival.js` and `genotypes.js` + `model.js` (the 100-person grid, genotype square and comparison; eligibility is derived as 1 − (1 − p)²).
+  - The Storyboard tab opens with a scroll-driven landing page (`site/js/landing.js`, `site/css/landing.css`): a person, then a zoom into their lungs as mucus builds up, then four story bubbles. The bubbles come from the `STORIES` array at the top of `landing.js` (title, subtitle, target tab); the caption wording is in `index.html`.
+  - Returning to a tab always starts its story from step 1: `scrollSteps` returns `reset()`, and `main.js` calls it for the tab being entered.
   - `site/css/app.css` holds every color token and the shared layout; `survival.css`, `gap.css` and `world.css` are scoped to their tab's id.
 - `data/` holds the cleaned data (see `data/README.md`). `scripts/` rebuilds the files that come from the Guo supplement.
