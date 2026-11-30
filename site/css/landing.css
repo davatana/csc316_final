@@ -82,6 +82,7 @@
   transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s;
 }
 .landing-cap.is-side { transform: translateY(calc(-50% + var(--y))); }
+.landing:not([data-frame]) .landing-cap[data-cap="0"],   /* before (or without) landing.js: still show the title */
 .landing[data-frame="0"] .landing-cap[data-cap="0"],
 .landing[data-frame="1"] .landing-cap[data-cap="1"],
 .landing[data-frame="2"] .landing-cap[data-cap="2"] { --y: 0px; opacity: 1; visibility: visible; transition: opacity .5s ease .35s, transform .5s ease .35s, visibility 0s; }
