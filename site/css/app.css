@@ -32,6 +32,8 @@
   --drug: #0b8a78; --drug-soft: rgba(11, 138, 120, 0.16); --miss: #b8442e;
   /* Longer lives (site) */
   --series-1: #2a78d6; --series-2: #d4691a; --context: #b5b3ab;
+  /* Other-country dots, in legend order (Canada, Ireland, France, Australia, Japan); checked with the dataviz palette validator */
+  --country-1: #00b894; --country-2: #f2a600; --country-3: #6a4ce2; --country-4: #008a17; --country-5: #ee7fac;
   /* Him & her */
   --male: #2f6db3; --female: #b2457e; --gap: #e0892a; --gap-soft: rgba(224, 137, 42, .28); --ghost: rgba(120, 120, 115, .13);
   /* Around the world */
@@ -65,6 +67,7 @@
   --ink: #eceae4; --other: #57554f; --off: #1c1c1b;
   --drug: #2fc1a9; --drug-soft: rgba(47, 193, 169, 0.22); --miss: #e46e54;
   --series-1: #5c9ff0; --series-2: #f08c40; --context: #75726b;
+  --country-1: #00a888; --country-2: #d28e05; --country-3: #9887ef; --country-4: #0aac23; --country-5: #e24d8b;
   --male: #6ea2e2; --female: #e27db2; --gap: #f0a14c; --gap-soft: rgba(240, 161, 76, .3); --ghost: rgba(230, 230, 220, .12);
   /* the map's ramp runs dark to bright here, so more still reads as stronger */
   --seq-1: #15362f; --seq-2: #1a5c51; --seq-3: #24897a; --seq-4: #4cbfab; --seq-5: #a8e7db;
@@ -175,6 +178,9 @@ button { font-family: inherit; }
 .step h2 { font: 700 25px/1.2 var(--mono); letter-spacing: -0.02em; margin: 0 0 .5em; }
 .step p { margin: 0 0 .8em; }
 .note { font-size: 14px; color: var(--text-secondary); }
+/* "Try it" cue on a step whose chart has something to hover or tap */
+.step .try { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px dashed var(--axis); border-radius: 8px; font-size: 14px; color: var(--text-primary); }
+.step .try svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--accent); }
 
 /* step navigation built by lib.js stepNav */
 .step-nav { grid-column: 3; grid-row: 1; position: sticky; top: calc(50vh - 160px); align-self: start; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-left: -16px; opacity: 0; pointer-events: none; transition: opacity .25s ease; }

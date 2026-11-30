@@ -19,12 +19,16 @@ Japan,Kozawa 2023,55,National epidemiological survey and Japan CF Registry,2012,
 Japan,Kozawa 2023,55,National epidemiological survey and Japan CF Registry,2022,2022,all,all,,132,25.2,18.7,31.7,rubin2025,table 1
 United States,FitzSimmons 1993/1994,47;48,US CF Foundation Patient Registry,1969,1969,all,all,,7795,14.0,,,rubin2025,table 1
 United States,FitzSimmons 1993/1994,47;48,US CF Foundation Patient Registry,1990,1990,all,all,,17857,27.6,,,rubin2025,table 1
+United States,Harness-Brumley 2014,,US CF Foundation Patient Registry,1995,2007,female,all,,32766,36.0,35.0,37.3,harnessbrumley2014,abstract; results
+United States,Harness-Brumley 2014,,US CF Foundation Patient Registry,1995,2007,male,all,,32766,38.7,37.8,39.6,harnessbrumley2014,abstract; results
 United States,Jackson 2011,46,US CF Foundation Patient Registry (patients with death records),1986,1986,all,all,,8849,26.7,25.3,28.3,rubin2025,table 1
 United States,Jackson 2011,46,US CF Foundation Patient Registry (patients with death records),2008,2008,all,all,,8849,37.4,35.0,40.1,rubin2025,table 1
 United States,Kulich 2003,50,US CF Foundation Patient Registry,1985,1985,female,all,,31012,31.5,,,rubin2025,table 1
 United States,Kulich 2003,50,US CF Foundation Patient Registry,1985,1985,male,all,,31012,34.5,,,rubin2025,table 1
 United States,Kulich 2003,50,US CF Foundation Patient Registry,1999,1999,female,all,,31012,34.9,,,rubin2025,table 1
 United States,Kulich 2003,50,US CF Foundation Patient Registry,1999,1999,male,all,,31012,37.1,,,rubin2025,table 1
+United States,MacKenzie 2014,,US CF Foundation Patient Registry,2010,2010,female,all,projected_2010_birth_cohort,34547,37,35,39,mackenzie2014,table 3 (no further improvement)
+United States,MacKenzie 2014,,US CF Foundation Patient Registry,2010,2010,male,all,projected_2010_birth_cohort,34547,40,39,42,mackenzie2014,table 3 (no further improvement)
 United States,Ostrenga 2023,49,US CF Foundation Patient Registry linked to National Death Index,1986,1990,all,all,,30788,29.7,,,rubin2025,table 1
 United States,Ostrenga 2023,49,US CF Foundation Patient Registry linked to National Death Index,2013,2017,all,all,,30788,45.8,,,rubin2025,table 1
 United States,Stephenson 2017,45,US CF Foundation Patient Registry,2009,2013,all,all,censored_at_transplant,32699,44.0,,,rubin2025,table 1

@@ -25,9 +25,9 @@ Tidy CSVs transcribed from the papers and reports in `../Sources/`. Every row ha
 | `cftr_modulators.csv` | Guo 2022 Table 1 + Rubin 2025 | CFTR modulator drugs: approval year, efficacy vs placebo, eligibility, patent expiry, US list price |
 | `us_median_survival_trend.csv` | Rubin 2025 p.373 | US CFFPR median survival age, for the years quoted in the text only |
 | `us_survival_regression_by_era.csv` | Rubin 2025 p.373 | Yearly gain in US median survival age, by modulator era, with 95% CI |
-| `median_survival_age_by_study.csv` | Rubin 2025 Table 1 | Median survival age from 10 cited studies across 6 countries |
+| `median_survival_age_by_study.csv` | Rubin 2025 Table 1; Harness-Brumley 2014; MacKenzie 2014 | Median survival age from 10 studies cited in Rubin's Table 1 across 6 countries, plus two US studies reporting males and females separately (see notes) |
 | `median_age_at_death_by_study.csv` | Rubin 2025 Table 2 (+ text) | Median age at death from 15 cited studies, with IQR or range |
-| `us_median_survival_by_sex_digitized.csv` | Reference chart supplied by the team (source not yet confirmed) | US median survival age by sex, 1984–2024. Read off the chart; only 2018, 2022, 2023 and 2024 are labelled exactly (`value_type`), other years about ±0.3 years |
+| `us_median_survival_by_sex_digitized.csv` | Reference chart supplied by the team | Median survival age by sex, 1984–2024, read off a chart. **Not US data**: the team found the chart shows the Canadian CF Registry. No visible story uses it; only the unlinked Him & her chapter (`site/js/chapters/gap.js`) still reads it |
 | `us_life_expectancy.csv` | Arias 2026 (CDC NVSR 75-5) Table 19 | Life expectancy at birth for the whole US population (all races and origins, both sexes), every year 1985–2024 |
 | `cftr_mutation_frequency.csv` | Brennan 2016 Table 2 | Frequencies of the 23 ACMG-panel CFTR mutations by ancestry group (long format) |
 | `carrier_risk_by_ancestry.csv` | Brennan 2016 Table 3 | Birth prevalence, carrier risk and residual risk after a negative screen |
@@ -52,6 +52,7 @@ Tidy CSVs transcribed from the papers and reports in `../Sources/`. Every row ha
 - **Guo 2022: prevalence unit.** The supplement confirms prevalence is **per 10,000 people** (2018 US Census Bureau populations), which also applies to `mean_prevalence` in `diagnosed_by_region_2020.csv`.
 - **Guo 2022: blank registry counts.** `n_countries_with_registry` is blank where the text doesn't state it.
 - **Rubin 2025: US yearly series.** The full 1990–2023 series appears only in a chart (Fig. 3). Only the six years quoted in the text are included. To get the full series you would have to read values off the chart, which this folder avoids.
+- **US survival by sex.** No published source we found gives a yearly US series by sex. The CF Foundation's 2023 Annual Data Report (`raw/2023-Patient-Registry-Annual-Data-Report.pdf`, survival section p.88) gives median predicted survival only for everyone together. So `median_survival_age_by_study.csv` holds the US estimates by sex that do exist: Kulich 2003 (1985 and 1999, via Rubin Table 1), Harness-Brumley 2014 (patients followed 1995–2007, abstract and results) and MacKenzie 2014 (projected for children born in 2010 if death rates stayed at 2010 levels, Table 3 "no further improvement"; `subgroup_note = projected_2010_birth_cohort`, values in whole years as published). The last two are not in Rubin's Table 1, so `cited_ref` is blank.
 - **Rubin 2025: Australia CI.** For 2016–2020, Table 1 gives 53.0–60.4 and the text gives 51.2–60.4. The table value is used.
 - **Rubin 2025: Table 2 spread column.** The column header says "Median (IQR)", but some rows are marked as ranges. `spread_type` records which one each row is. Rows with no type are reported without a spread.
 - **Rubin 2025: modulator approval years** are US FDA dates. Rubin is funded by Vertex, which makes these drugs.

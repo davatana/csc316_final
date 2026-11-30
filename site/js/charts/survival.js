@@ -18,8 +18,8 @@ const STEPS = [
   { lineEnd: 2011, rate: "pre_modulator" },                                  // 1  line to 2011, with its yearly gain
   { band: "iva_lum_tez", markers: true, lineEnd: 2018, rate: "iva_lum_tez" }, // 2  first-modulator era: shading, approvals, line, gain
   { band: "elx_tez_iva", lineEnd: 2023, rate: "elx_tez_iva" },                // 3  Trikafta era: shading, line, gain
-  { clearRates: true, sex: true },  // 4  rates go; male and female lines split off the US line
-  { sex: false, context: true },    // 5  they merge back; other countries' estimates fade in
+  { clearRates: true, sex: true },  // 4  rates go; US studies' male and female estimates appear as dot pairs
+  { sex: false, context: true },    // 5  they fade; other countries' estimates fade in
   { general: true },            // 6  whole-US life expectancy line
   { gap: true },                // 7  the remaining gap, bracketed
 ];
@@ -38,13 +38,19 @@ function sceneAt(step) {
 const fmt1 = (v) => v.toFixed(1);
 const period = (d) => (d.period_start === d.period_end ? `${d.period_start}` : `${d.period_start}–${d.period_end}`);
 
-export function survivalChart(graphic, { trend, eras, studies, life, modulators, bySex }) {
+export function survivalChart(graphic, { trend, eras, studies, life, modulators }) {
   const el = graphic.querySelector(".chart");
 
   // Other countries' published estimates: all-sex, non-censored rows, plotted at period end.
   const context = studies
     .filter((d) => d.country !== "United States" && d.sex === "all" && d.subgroup_note !== "censored_at_transplant")
     .map((d) => ({ ...d, year: d.period_end }));
+  // Each country keeps its own colour (fixed order, matching the legend) and is named once, at its latest dot.
+  const COUNTRIES = ["Canada", "Ireland", "France", "Australia", "Japan"];
+  const countryColor = (c) => `var(--country-${COUNTRIES.indexOf(c) + 1})`;
+  const countryLabels = d3.rollups(context, (rows) => d3.greatest(rows, (d) => d.year), (d) => d.country).map(([, d]) => d);
+  // Australia's latest dot sits just above the US line's steep Trikafta rise, so its name goes on the left.
+  const labelLeft = (d) => d.country === "Australia";
 
   // General US life expectancy, over the same years as the CF series so the two line up.
   const general = life.filter((d) => d.year >= trend[0].year && d.year <= trend[trend.length - 1].year);
@@ -53,22 +59,27 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
   // Approvals inside the first-modulator era that the band itself doesn't mark (Orkambi 2015, Symdeko 2018).
   const markers = modulators.filter((d) => d.brand_name && d.us_approval_year > 2012 && d.us_approval_year <= 2018);
 
-  // Males and females (read off a reference chart), over the US line's years so they can split off it and merge back.
-  const MALE = "male_median_survival_years";
-  const FEMALE = "female_median_survival_years";
-  const sexes = bySex.filter((d) => d.year >= trend[0].year && d.year <= trend[trend.length - 1].year);
-  const sexByYear = new Map(sexes.map((d) => [d.year, d]));
-  // Where the US line sits in any year: straight between its plotted points, as it is drawn.
-  const baseAt = (year) => {
-    const i = d3.bisector((d) => d.year).left(trend, year);
-    const b = trend[i];
-    if (b.year === year || i === 0) return b.median_survival_age_years;
-    const a = trend[i - 1];
-    return a.median_survival_age_years + ((b.median_survival_age_years - a.median_survival_age_years) * (year - a.year)) / (b.year - a.year);
-  };
-  // The widest gap is marked; the line names sit where the gap is widest before the modulators.
-  const widest = d3.greatest(sexes, (d) => d.gap_years);
-  const nameAt = d3.greatest(sexes.filter((d) => d.year >= 1996 && d.year <= 2010), (d) => d.gap_years);
+  // US studies that report males and females separately: one male/female pair per study period,
+  // plotted at period end like the other-country dots. No yearly US series by sex is published.
+  const pairs = d3.groups(
+    studies.filter((d) => d.country === "United States" && (d.sex === "male" || d.sex === "female")),
+    (d) => `${d.cited_study}|${d.period_start}|${d.period_end}`,
+  ).map(([key, rows]) => {
+    const m = rows.find((r) => r.sex === "male");
+    const f = rows.find((r) => r.sex === "female");
+    return {
+      key,
+      study: m.cited_study.replace(/ (\d{4})$/, " et al. $1"),
+      period_start: m.period_start,
+      period_end: m.period_end,
+      year: m.period_end,
+      male: m.median_survival_age_years,
+      female: f.median_survival_age_years,
+      projected: m.subgroup_note === "projected_2010_birth_cohort",
+    };
+  }).sort((a, b) => a.year - b.year);
+  // Projections are published as whole years; showing "40.0" would claim precision the source doesn't give.
+  const fmtSex = (d, v) => (d.projected ? d3.format("d")(v) : fmt1(v));
 
   // Segments of the US line, all solid. Some join years with no plotted data between them.
   const segments = d3.pairs(trend).map(([a, b]) => ({ a, b }));
@@ -106,15 +117,15 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
       rows: context,
     },
     {
-      caption: "People with CF, US, by sex: median survival age (years). Read off a reference chart whose original source is not yet confirmed; values marked digitized are within about ±0.3 years.",
+      caption: "People with CF, US, by sex: median survival age (years), from published CF Foundation registry studies. MacKenzie et al. 2014 is a projection for children born in 2010.",
       columns: [
-        { key: "year", label: "Year" },
-        { key: MALE, label: "Males", format: fmt1 },
-        { key: FEMALE, label: "Females", format: fmt1 },
-        { key: "gap_years", label: "Gap", format: fmt1 },
-        { key: "value_type", label: "Value" },
+        { key: "study", label: "Study" },
+        { key: "period_start", label: "Period", format: (_, d) => period(d) },
+        { key: "male", label: "Males", format: (v, d) => fmtSex(d, v) },
+        { key: "female", label: "Females", format: (v, d) => fmtSex(d, v) },
+        { key: "male", label: "Gap", format: (v, d) => fmt1(v - d.female) },
       ],
-      rows: sexes,
+      rows: pairs,
     },
   ]);
 
@@ -139,28 +150,13 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
   gGap.append("path").attr("fill", "none").attr("stroke", "var(--text-primary)").attr("stroke-width", 1.5);
   const gapText = gGap.append("text").attr("class", "value-label").attr("text-anchor", "end").attr("dy", "0.35em");
   const gLine = svg.append("g").attr("clip-path", `url(#${clipId})`);
-  // Male and female lines: drawn over the US line, starting and ending squashed onto it.
-  const gSex = svg.append("g").attr("class", "sex").attr("opacity", 0);
-  const sexArea = gSex.append("path").attr("fill", "var(--ghost)");
-  const sexPaths = gSex.selectAll("path.sex-line").data([MALE, FEMALE]).join("path").attr("class", "sex-line")
-    .attr("fill", "none").attr("stroke", (k) => (k === MALE ? "var(--male)" : "var(--female)"))
-    .attr("stroke-width", 2.5).attr("stroke-linejoin", "round").attr("stroke-linecap", "round");
-  // Text labels on each line, so colour is never the only cue.
-  const gSexLabels = gSex.append("g").attr("opacity", 0);
-  const sexNames = gSexLabels.selectAll("text.sex-name").data([MALE, FEMALE]).join("text").attr("class", "value-label sex-name")
-    .attr("text-anchor", "middle").style("fill", (k) => (k === MALE ? "var(--male)" : "var(--female)"))
-    .text((k) => (k === MALE ? "Male" : "Female"));
-  const sexEnds = gSexLabels.selectAll("text.sex-end").data([MALE, FEMALE]).join("text").attr("class", "value-label sex-end")
-    .style("fill", (k) => (k === MALE ? "var(--male)" : "var(--female)"));
-  const widestRule = gSexLabels.append("path").attr("fill", "none").attr("stroke", "var(--text-primary)").attr("stroke-width", 1.5);
-  const widestText = gSexLabels.append("text").attr("class", "value-label").attr("text-anchor", "end").attr("dy", "0.35em");
-  // A halo in the card colour keeps these labels readable where they cross a line.
-  gSexLabels.selectAll("text").style("paint-order", "stroke").attr("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round");
-  let sexShown = false;
-  let sexChangedAt = -Infinity;   // when the male/female lines last started splitting or merging
+  // Male and female estimates: one pair of dots per study, joined by a short rule (the gap).
+  const gSex = svg.append("g").attr("class", "sex");
+  let sexShown = false;           // the pairs were on screen at the last render
   let generalDrawing = false;     // the whole-US line is mid draw-on
   let animatingUntil = 0;         // a step change is still animating until this time
   const gContext = svg.append("g");
+  const gContextLabels = svg.append("g");
   const gDots = svg.append("g");
   const endLabel = svg.append("text").attr("class", "value-label");
 
@@ -189,11 +185,15 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
   const contextHtml = (d) =>
     `<strong>${d.country}</strong> · median survival ${fmt1(d.median_survival_age_years)} years<br>` +
     `<span class="muted">${d.cited_study}, ${period(d)}</span>`;
-  const usHtml = (d, showGeneral, showSex) => {
+  const sexHtml = (d) =>
+    `<strong>${d.study}</strong> · ${period(d)}<br>` +
+    `Males ${fmtSex(d, d.male)} · females ${fmtSex(d, d.female)} years (gap ${fmt1(d.male - d.female)})<br>` +
+    `<span class="muted">${d.projected
+      ? "Projected median survival for children born with CF in 2010, if death rates stayed at 2010 levels"
+      : `Median survival, US CF Foundation Patient Registry${d.period_start === d.period_end ? "" : `, patients followed ${period(d)}`}`}</span>`;
+  const usHtml = (d, showGeneral) => {
     const gen = showGeneral ? generalByYear.get(d.year) : undefined;
-    const sex = showSex ? sexByYear.get(d.year) : undefined;
     return `<strong>${d.year}</strong> · CF median survival ${fmt1(d.median_survival_age_years)} years` +
-      (sex ? `<br>Males ${fmt1(sex[MALE])} · females ${fmt1(sex[FEMALE])} years` : "") +
       (gen != null ? `<br>Whole US life expectancy ${fmt1(gen)} years` : "") +
       `<br><span class="muted">${ERA_LABELS[d.era]}</span>`;
   };
@@ -289,44 +289,45 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
       .call((g) => g.select(".rate-unit").text(narrow ? "" : "yrs / yr"))
       .transition(t).attr("opacity", 1);
 
-    // Male and female lines. Entering, they start on the US line and pull apart; leaving, they fold back
-    // onto it and fade, and only then do the other countries' dots come in.
-    // Timed from when the change started, so a redraw part-way through (the chart resizes when the legend
-    // changes) carries on from where the lines are instead of restarting or jumping to the end.
-    const SPLIT = DURATION * 1.4;
-    const now = performance.now();
-    const enteringSex = !sexShown && scene.sex;
-    if (animate && sexShown !== scene.sex) sexChangedAt = now;
+    // Male and female dot pairs, one per US study. Leaving, they fade first and only then do the
+    // other countries' dots come in.
+    const leavingSex = animate && sexShown && !scene.sex;
     sexShown = scene.sex;
-    const sexLeft = animate ? Math.max(0, SPLIT - (now - sexChangedAt)) : 0;   // ms of split/merge still to run
-    const leavingSex = !scene.sex && sexLeft > 0;
-    const sexY = (k, split) => (d) => y(split ? d[k] : baseAt(d.year));
-    const sexLineD = (k, split) => d3.line().x((d) => x(d.year)).y(sexY(k, split))(sexes);
-    const sexAreaD = (split) => d3.area().x((d) => x(d.year)).y0(sexY(FEMALE, split)).y1(sexY(MALE, split))(sexes);
-    if (enteringSex) {
-      sexPaths.interrupt().attr("d", (k) => sexLineD(k, false));
-      sexArea.interrupt().attr("d", sexAreaD(false));
-      gSex.interrupt().attr("opacity", 1);
-    }
-    sexPaths.transition(t).duration(sexLeft).attr("d", (k) => sexLineD(k, scene.sex));
-    sexArea.transition(t).duration(sexLeft).attr("d", sexAreaD(scene.sex));
-    if (leavingSex) {
-      gSexLabels.transition(t).duration(DURATION / 3).attr("opacity", 0);
-      gSex.transition(t).delay(sexLeft).duration(DURATION / 2).attr("opacity", 0);
-    } else {
-      gSex.transition(t).attr("opacity", scene.sex ? 1 : 0);
-      gSexLabels.transition(t).delay(scene.sex ? Math.max(0, sexLeft - DURATION * 0.2) : 0).attr("opacity", scene.sex ? 1 : 0);
-    }
-    const named = sexByYear.get(nameAt.year);
-    sexNames.attr("x", x(nameAt.year)).attr("y", (k) => (k === MALE ? y(named[k]) - 10 : y(named[k]) + 20));
-    const end = sexes[sexes.length - 1];
-    sexEnds.text((k) => fmt1(end[k])).attr("x", x(end.year) + 8)
-      .attr("y", (k) => (k === MALE ? y(end[k]) - 4 : y(end[k]) + 12));
-    const wx = x(widest.year) - 8;
-    widestRule.attr("d", `M${wx + 4},${y(widest[MALE])}H${wx}V${y(widest[FEMALE])}H${wx + 4}`);
-    widestText.attr("x", wx - 5).attr("y", (y(widest[MALE]) + y(widest[FEMALE])) / 2)
-      .text(`${fmt1(widest.gap_years)}${narrow ? " yrs" : "-year gap"}`);
-    // The US line steps back while the two lines are out.
+    // Values sit beside the dots: to the right, or to the left when the next pair is too close.
+    const crowded = (d) => pairs.some((p) => p.year > d.year && x(p.year) - x(d.year) < 60);
+    const side = (d) => (crowded(d) ? -9 : 9);
+    gSex.selectAll("g.pair").data(scene.sex ? pairs : [], (d) => d.key).join(
+      (enter) => {
+        const g = enter.append("g").attr("class", "pair").attr("opacity", 0);
+        g.append("line").attr("stroke", "var(--text-secondary)").attr("stroke-width", 1.5);
+        g.append("circle").attr("class", "m").attr("fill", "var(--male)");
+        g.append("circle").attr("class", "f").attr("fill", "var(--female)");
+        g.selectAll("circle").attr("r", 5).attr("stroke", "var(--surface)").attr("stroke-width", 2);
+        g.append("text").attr("class", "value-label m").style("fill", "var(--male)");
+        g.append("text").attr("class", "value-label f").style("fill", "var(--female)");
+        // A halo in the card colour keeps the values readable where they cross the faded line.
+        g.selectAll("text").style("paint-order", "stroke").attr("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round");
+        g.call(bindTooltip, sexHtml);
+        return g;
+      },
+      (update) => update,
+      (exit) => exit.transition(t).duration(animate ? DURATION / 2 : 0).attr("opacity", 0).remove(),
+    ).call((g) => g.select("line")
+      .attr("x1", (d) => x(d.year)).attr("x2", (d) => x(d.year))
+      .attr("y1", (d) => y(d.male)).attr("y2", (d) => y(d.female)))
+      .call((g) => g.select("circle.m").attr("cx", (d) => x(d.year)).attr("cy", (d) => y(d.male)))
+      .call((g) => g.select("circle.f").attr("cx", (d) => x(d.year)).attr("cy", (d) => y(d.female)))
+      // The first pair spells out which dot is which, so colour is never the only cue.
+      .call((g) => g.select("text.m")
+        .text((d) => `${d === pairs[0] && !narrow ? "Males " : ""}${fmtSex(d, d.male)}`)
+        .attr("x", (d) => x(d.year) + side(d)).attr("y", (d) => y(d.male) - 3)
+        .attr("text-anchor", (d) => (side(d) < 0 ? "end" : "start")))
+      .call((g) => g.select("text.f")
+        .text((d) => `${d === pairs[0] && !narrow ? "Females " : ""}${fmtSex(d, d.female)}`)
+        .attr("x", (d) => x(d.year) + side(d)).attr("y", (d) => y(d.female) + 13)
+        .attr("text-anchor", (d) => (side(d) < 0 ? "end" : "start")))
+      .transition(t).delay(animate && scene.sex ? DURATION * 0.3 : 0).attr("opacity", 1);
+    // The US line steps back while the pairs are out.
     const usOpacity = scene.sex ? 0.25 : 1;
     gLine.transition(t).attr("opacity", usOpacity);
     gDots.transition(t).attr("opacity", usOpacity);
@@ -334,12 +335,24 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
     // Other-country context dots
     gContext.selectAll("circle").data(scene.context ? context : [], (d) => `${d.cited_study}|${d.country}|${d.year}`).join(
       (enter) => enter.append("circle").attr("r", 0)
-        .attr("fill", "var(--context)").attr("stroke", "var(--surface)").attr("stroke-width", 2)
+        .attr("fill", (d) => countryColor(d.country)).attr("stroke", "var(--surface)").attr("stroke-width", 2)
+        .style("cursor", "pointer")
         .call(bindTooltip, contextHtml),
       (update) => update,
       (exit) => exit.transition(t).attr("r", 0).remove(),
     ).attr("cx", (d) => x(d.year)).attr("cy", (d) => y(d.median_survival_age_years))
-      .transition(t).delay(leavingSex ? sexLeft + DURATION * 0.2 : 0).attr("r", 5);
+      .transition(t).delay(leavingSex ? DURATION * 0.6 : 0).attr("r", 6);
+    // Phones are too narrow for the names (the dots crowd around 2008–2013); the legend names the colours there.
+    gContextLabels.selectAll("text").data(scene.context && !narrow ? countryLabels : [], (d) => d.country).join(
+      (enter) => enter.append("text").attr("class", "value-label").attr("opacity", 0)
+        .style("fill", "var(--text-secondary)").style("pointer-events", "none")
+        .style("paint-order", "stroke").attr("stroke", "var(--surface)").attr("stroke-width", 4).attr("stroke-linejoin", "round")
+        .text((d) => d.country),
+      (update) => update,
+      (exit) => exit.transition(t).attr("opacity", 0).remove(),
+    ).attr("x", (d) => x(d.year) + (labelLeft(d) ? -10 : 10)).attr("y", (d) => y(d.median_survival_age_years) + 4)
+      .attr("text-anchor", (d) => (labelLeft(d) ? "end" : "start"))
+      .transition(t).delay(leavingSex ? DURATION * 0.6 : 0).attr("opacity", 1);
 
     // US line: every segment is always drawn; a clip rectangle reveals it up to this step's year.
     gLine.selectAll("line").data(segments).join("line")
@@ -390,7 +403,7 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
       (update) => update.call((c) => c.transition(t).attr("r", 5)),
       (exit) => exit.transition(t).duration(animate ? DURATION / 3 : 0).attr("r", 0).remove(),
     ).attr("cx", (d) => x(d.year)).attr("cy", (d) => y(d.median_survival_age_years))
-      .call(bindTooltip, (d) => usHtml(d, scene.general, scene.sex));
+      .call(bindTooltip, (d) => usHtml(d, scene.general));
 
     endLabel.text(fmt1(last.median_survival_age_years))
       .transition(t).attr("x", x(last.year) + 8).attr("y", y(last.median_survival_age_years) + 4).attr("opacity", usOpacity);
@@ -401,13 +414,14 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
       `<span>${color ? `<i style="background:var(${color})"></i>` : ""}${narrow ? short : long}</span>`;
     const items = [];
     if (scene.sex) {
-      items.push(item("--male", "Males with CF, US: median survival age (read off a reference chart)", "Males with CF, US"));
-      items.push(item("--female", "Females with CF, US: median survival age (read off a reference chart)", "Females with CF, US"));
+      items.push(item("--male", "Males with CF, US: median survival age (published registry studies, one pair of dots per study)", "Males with CF, US"));
+      items.push(item("--female", "Females with CF, US: median survival age (same studies)", "Females with CF, US"));
       items.push(item("--series-1", "All people with CF, US (CF Foundation registry), faded", "All people with CF, US (faded)"));
     }
     if (scene.context) {
       items.push(item("--series-1", "People with CF, US: median survival age (CF Foundation registry; the line joins years without plotting those between)", "CF, US (median survival)"));
-      items.push(item("--context", "People with CF, other countries: median survival age (published studies, placed at the end of each study period)", "CF, other countries (median survival)"));
+      COUNTRIES.forEach((c, i) => items.push(item(`--country-${i + 1}`, c, c)));
+      items.push(item(null, "Coloured dots: people with CF in other countries, median survival age from published studies, placed at the end of each study period. Hover or tap one for details.", "Coloured dots: other countries. Tap one for details.").replace("<span>", '<span class="legend-note">'));
     }
     if (scene.general) items.push(item("--series-2", "Whole US population: life expectancy at birth (CDC)", "Whole US population (life expectancy)"));
     if (scene.rates.length) items.push(item(null, "Numbers along the bottom are yearly gains in median survival (years per year), not ages.", "Bottom numbers: yearly gains, not ages").replace("<span>", '<span class="legend-note">'));
@@ -422,7 +436,7 @@ export function survivalChart(graphic, { trend, eras, studies, life, modulators,
         const d = d3.least(shown, (p) => Math.abs(p.year - year));
         crosshair.style("display", null)
           .attr("x1", x(d.year)).attr("x2", x(d.year)).attr("y1", MARGIN.top).attr("y2", plotBottom);
-        showTooltip(event, usHtml(d, scene.general, scene.sex));
+        showTooltip(event, usHtml(d, scene.general));
       })
       .on("pointerleave", (event) => {
         if (event.pointerType === "mouse") { crosshair.style("display", "none"); hideTooltip(); }
