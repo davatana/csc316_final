@@ -25,31 +25,58 @@
 .landing-steps { margin-top: calc(-1 * var(--stage-h)); pointer-events: none; }
 .landing .step, .landing .step:first-child { height: 100svh; min-height: 0; margin: 0; padding: 0; opacity: 1; background: none; border: 0; box-shadow: none; }
 
-/* ---- art */
-.landing-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.landing .zoom { transform-box: view-box; transform-origin: 0 0; transition: transform 1.1s var(--ease); }
-.landing .silhouette { transition: opacity .7s ease; }
-.landing .torso { fill: url(#landing-fade); }
-.landing .neck, .landing .head { fill: var(--body); }
-.landing .lobe { fill: var(--lung); stroke: var(--lung-edge); stroke-width: 1.4; stroke-linejoin: round; transition: fill .9s ease; }
-.landing .wall, .landing .lumen, .landing .mucus { fill: none; stroke-linecap: round; }
-.landing .wall { stroke: var(--airway); stroke-width: 5; }
-.landing .lumen { stroke: var(--surface); stroke-width: 2.2; }
-.landing .mucus { stroke: var(--mucus); stroke-width: 0; stroke-dasharray: 6 2; transition: stroke-width .5s ease; }
-.landing .trachea .wall { stroke-width: 9; }
-.landing .trachea .lumen { stroke-width: 4.6; }
-.landing .blob { fill: var(--mucus); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .3s ease; }
+/* ---- art: stacked layer SVGs (js/landing/anatomy.js) inside one camera (.scene, moved by landing.js) */
+.landing {
+  --oxy: var(--artery);     /* oxygenated blood: pulmonary veins, aorta */
+  --deoxy: var(--vein);     /* deoxygenated blood: pulmonary arteries, venae cavae */
+}
+.landing .scene { position: absolute; left: 0; top: 0; width: 600px; height: 800px; transform-origin: 0 0; transition: transform 1.2s var(--ease); }
+.landing .layer { position: absolute; inset: 0; transition: opacity .8s ease, filter .8s ease; }
+.landing .layer-svg { display: block; overflow: visible; }
+.landing-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
-/* A slow breathing pulse on each lung (off for reduced motion, below). */
-.landing .lung { transform-box: fill-box; transform-origin: 50% 40%; animation: landing-breathe 5s ease-in-out infinite; }
-@keyframes landing-breathe { 50% { transform: scale(1.03); } }
+/* body: matte clay with a cool, soft cast shadow (like the reference render) */
+.landing .layer-body { filter: drop-shadow(22px 26px 28px rgba(96, 110, 150, .2)); }
+.landing .ear { fill: #eee8e4; }
+.landing .contour { fill: none; stroke: #e0d7d1; stroke-width: 1.6; stroke-linecap: round; }
+/* diaphragm */
+.landing .dia-edge { fill: none; stroke: var(--tissue-400); stroke-width: 2.2; opacity: .55; }
+/* trachea: rings over a rounded tube */
+.landing .rings { fill: none; stroke: #e8c4bb; stroke-width: 3.2; stroke-linecap: round; }
+.landing .tube-edge { fill: none; stroke: #cf9a90; stroke-width: 1.3; }
+/* heart and great vessels */
+.landing .vessel { fill: none; stroke-linecap: round; }
+.landing .vessel.oxy { stroke: url(#an-oxy); }
+.landing .vessel.deoxy { stroke: url(#an-deoxy); }
+.landing .heart-detail { fill: none; stroke: #8b1f2b; stroke-width: 1.3; opacity: .45; }
+.landing .heart .sheen { fill: #fff; opacity: .3; }
+/* lungs */
+.landing .lung-edge { fill: none; stroke: var(--tissue-600); stroke-width: 1.4; opacity: .75; }
+.landing .lung-rim { fill: none; stroke: var(--tissue-600); stroke-width: 22; opacity: .3; }
+.landing .lobe { fill: var(--artery); opacity: 0; transition: opacity .3s ease; }
+.landing .lobe.is-hl { opacity: .16; }
+.landing .fissures path { fill: none; stroke: var(--tissue-600); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+.landing .vessels path { fill: none; stroke-linecap: round; }
+.landing .arteries path { stroke: var(--deoxy); }
+.landing .veins path { stroke: var(--oxy); }
+.landing .vessels .g4 { opacity: .8; } .landing .vessels .g5 { opacity: .6; }
+.landing .vessels .g6 { opacity: .42; } .landing .vessels .g7 { opacity: .28; }   /* capillaries fade into tissue */
+.landing .airways path { fill: none; stroke-linecap: round; }
+.landing .aw-out { stroke: #d2988e; }
+.landing .aw-in { stroke: #fff4f0; }
+.landing .airways .g6, .landing .airways .g7 { opacity: .6; }
+.landing .flow path { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2 18; opacity: 0; }
+.landing .gloss { opacity: .5; }
+/* bones lie in front of the lungs, kept faint */
+.landing .layer-bones { opacity: .42; }
+.landing .rib { fill: none; stroke: #c9bdb6; stroke-width: 5; stroke-linecap: round; }
+.landing .cartilage { fill: none; stroke: #e3dad4; stroke-width: 4; stroke-linecap: round; }
+.landing .sternum { fill: #dcd2cc; }
+.landing .clavicle { fill: none; stroke: #c9bdb6; stroke-width: 8; stroke-linecap: round; }
 
-/* Frame 1 → 2: zoom in (landing.js moves .zoom), the person fades, mucus builds up in the airways. */
-.landing:not([data-frame="0"]) .silhouette { opacity: 0; }
-.landing:not([data-frame="0"]) .lobe { fill: var(--lung-sick); }
-.landing:not([data-frame="0"]) .mucus { stroke-width: 3; transition: stroke-width 1.4s var(--ease) calc(.6s + var(--i) * .12s); }
-.landing:not([data-frame="0"]) .trachea .mucus { stroke-width: 4.2; }
-.landing:not([data-frame="0"]) .blob { transform: scale(1); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) calc(.9s + var(--i) * .14s); }
+/* Frames ≥ 1: the camera is in the chest; the body and bones fall back */
+.landing:not([data-frame="0"]) .layer-body { opacity: .35; }
+.landing:not([data-frame="0"]) .layer-bones { opacity: .12; }
 
 /* The annotation line from the frame-2 text to a mucus plug, drawn on. */
 .landing .leader { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
